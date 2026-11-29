@@ -1,5 +1,7 @@
 # Studio checkpoint — 2026-11-27
 
+**Historical snapshot as of November 27, 2026.** Build numbers, PR status, and release posture below describe that date only; do not use this file as the current release or task authority. Consult the present repository handoffs, PR checks and task queue for current status.
+
 This is a status note, not a change to protocol, priorities, task leases or release rules. Owner-approved visual and narrative work is isolated; no release or new blind review is authorized.
 
 | Project | Live / verified | Next engineering checkpoint |
