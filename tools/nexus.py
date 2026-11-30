@@ -19,16 +19,23 @@ Commands (run from the AI-nexus clone; `python3 tools/nexus.py <cmd> -h` for fla
   status                       completion per project and milestone
   deps [REPO]                  what a repo depends on and what depends on it
   recommend TASK               which agents fit a task, best first
-  handoff --repo PATH          a handoff block from a repo's real git state
+  handoff --repo PATH          a handoff block from a repo's real git state (+ last checkpoint with --task)
+  checkpoint TASK --agent A    record full SHAs + verification level on your lease ref (survives a dead workspace)
+  checkpoints TASK             every checkpoint recorded for a task
+  bundle TASK --agent A        push failed? write a git bundle + SHA-256 manifest to hand to the next session
+  resume BUNDLE --repo PATH    verify a bundle's hash and base, then recreate its branch at the exact head
   usage add|report             token / cost ledger
   outcome add                  record how a finished task went
   bench                        per-agent performance from the outcome + usage ledgers
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
+import secrets
+import shutil
 import subprocess
 import sys
 
@@ -38,6 +45,11 @@ DEFAULT_LEASE_MIN = 120
 TASK_ID = re.compile(r"^T-\d{3,}$")
 STATUSES = ("todo", "doing", "blocked", "review", "done", "cut")
 PRIORITIES = ("P0", "P1", "P2", "P3")
+CHECKPOINTS = "checkpoints.jsonl"
+# How far a commit is verified, lowest first. `bundle` = a portable file, not on GitHub.
+LEVELS = ("local", "bundle", "pushed", "ci-exact", "device", "live")
+EVIDENCE_LEVELS = ("ci-exact", "device", "live")
+BUNDLE_FORMAT = "nexus-bundle-1"
 
 
 class NexusError(Exception):
@@ -254,9 +266,21 @@ def read_lease(task, sha):
     return json.loads(body)
 
 
-def _lease_commit(lease, parent=None):
+def read_checkpoints_text(sha):
+    p = git("show", f"{sha}:{CHECKPOINTS}", check=False)
+    return p.stdout if p.returncode == 0 else ""
+
+
+def _lease_commit(lease, parent=None, checkpoints=None):
+    """One commit on the lease ref: lease.json, plus checkpoints.jsonl carried forward from the parent."""
+    if checkpoints is None and parent:
+        checkpoints = read_checkpoints_text(parent)
     blob = git("hash-object", "-w", "--stdin", input=json.dumps(lease, indent=2) + "\n").stdout.strip()
-    tree = git("mktree", input=f"100644 blob {blob}\tlease.json\n").stdout.strip()
+    entries = [f"100644 blob {blob}\tlease.json"]
+    if checkpoints:
+        cblob = git("hash-object", "-w", "--stdin", input=checkpoints).stdout.strip()
+        entries.append(f"100644 blob {cblob}\t{CHECKPOINTS}")
+    tree = git("mktree", input="\n".join(entries) + "\n").stdout.strip()
     args = ["commit-tree", tree, "-m", f"lease {lease['task']} {lease['agent']} until {lease['expires_at']}"]
     if parent:
         args[2:2] = ["-p", parent]
@@ -273,6 +297,40 @@ def _push(spec, lease_expect=None):
     return git(*args, check=False)
 
 
+def session_id(explicit=None):
+    """Which session this is: --session, else $NEXUS_SESSION, else an id generated once per clone.
+
+    A new workspace is a new clone, so it gets a new id and can't touch a live lease from a dead
+    one by accident. To resume that lease on purpose, pass the dead session's id (`locks` shows it)."""
+    if explicit:
+        return explicit
+    if os.environ.get("NEXUS_SESSION"):
+        return os.environ["NEXUS_SESSION"]
+    f = path(".nexus", "session")
+    try:
+        with open(f, encoding="utf-8") as fh:
+            sid = fh.read().strip()
+        if sid:
+            return sid
+    except OSError:
+        pass
+    sid = "s-" + secrets.token_hex(6)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "w", encoding="utf-8") as fh:
+        fh.write(sid + "\n")
+    return sid
+
+
+def _check_holder(task, cur, agent, session):
+    if cur.get("agent") != agent:
+        raise NexusError(f"{task} is leased by {cur.get('agent')}, not {agent}")
+    held = cur.get("session") or ""
+    if held and held != session:
+        raise NexusError(f"{task} is held by {agent} session {held}, not this session ({session}). "
+                         f"Resuming that workspace? pass --session {held}. Otherwise wait for it to expire "
+                         f"({cur.get('expires_at')}) and use takeover.")
+
+
 def make_lease(task, agent, minutes, branch=None, session=None, note=None):
     t = now()
     return {"task": task, "agent": agent, "session": session or "", "branch": branch or "",
@@ -282,6 +340,7 @@ def make_lease(task, agent, minutes, branch=None, session=None, note=None):
 
 def claim(task, agent, minutes=DEFAULT_LEASE_MIN, branch=None, session=None, note=None):
     _known_task(task)
+    session = session_id(session)
     sha = _lease_commit(make_lease(task, agent, minutes, branch, session, note))
     p = _push(f"{sha}:{LOCK_PREFIX}{task}")
     if p.returncode != 0:
@@ -295,13 +354,12 @@ def claim(task, agent, minutes=DEFAULT_LEASE_MIN, branch=None, session=None, not
     return sha
 
 
-def heartbeat(task, agent, minutes=DEFAULT_LEASE_MIN, note=None):
+def heartbeat(task, agent, minutes=DEFAULT_LEASE_MIN, note=None, session=None):
     held = remote_locks().get(task)
     if not held:
         raise NexusError(f"{task} has no lease; claim it first")
     cur = read_lease(task, held)
-    if cur.get("agent") != agent:
-        raise NexusError(f"{task} is leased by {cur.get('agent')}, not {agent}")
+    _check_holder(task, cur, agent, session_id(session))
     new = dict(cur, expires_at=iso(now() + dt.timedelta(minutes=minutes)))
     if note is not None:
         new["note"] = note
@@ -312,13 +370,14 @@ def heartbeat(task, agent, minutes=DEFAULT_LEASE_MIN, note=None):
     return sha
 
 
-def release(task, agent):
+def release(task, agent, session=None):
     held = remote_locks().get(task)
     if not held:
         return False
     cur = read_lease(task, held)
     if cur.get("agent") != agent:
         raise NexusError(f"{task} is leased by {cur.get('agent')}, not {agent}; not releasing")
+    _check_holder(task, cur, agent, session_id(session))
     # Release = expire now, as a fast-forward commit (works where ref deletion is not allowed,
     # e.g. some sandbox git proxies). The ref stays; claim/takeover treat it as free.
     done = dict(cur, expires_at=iso(now()), released=True, note=cur.get("note", ""))
@@ -327,7 +386,9 @@ def release(task, agent):
     if p.returncode != 0:
         raise NexusError(f"release refused, the lease changed: {p.stderr.strip()[:160]}")
     # Tidy up: delete the ref if allowed (compare-and-swap on our own release commit). Best effort.
-    _push(f":{LOCK_PREFIX}{task}", lease_expect=(LOCK_PREFIX + task, sha))
+    # Kept when it holds checkpoints: they are the task's verification history.
+    if not read_checkpoints_text(sha):
+        _push(f":{LOCK_PREFIX}{task}", lease_expect=(LOCK_PREFIX + task, sha))
     return True
 
 
@@ -340,7 +401,7 @@ def takeover(task, agent, minutes=DEFAULT_LEASE_MIN, session=None, branch=None, 
         raise NexusError(f"{task} is live: {cur['agent']} holds it until {cur['expires_at']}")
     how = "released" if cur.get("released") else f"expired {cur['expires_at']}"
     inherited = None if cur.get("released") else cur.get("branch")  # resume their branch, unless they finished
-    new = make_lease(task, agent, minutes, branch=branch or inherited, session=session,
+    new = make_lease(task, agent, minutes, branch=branch or inherited, session=session_id(session),
                      note=note or f"resumed from {cur['agent']} ({how}); their last note: {cur.get('note', '')}")
     sha = _lease_commit(new, parent=held)
     # Compare-and-swap: only replaces the exact expired lease we read.
@@ -446,35 +507,244 @@ def deps(repo=None):
     return out
 
 
+# ---------------------------------------------------------------- continuity
+
+def _safe_url(url):
+    """Drop user:password@ from a remote URL so tokens never reach a checkpoint or manifest."""
+    return re.sub(r"(?<=//)[^/@]+@", "", url or "")
+
+
+def repo_state(repo, base_ref="origin/main", fetch=True):
+    """Exact git state of a working clone: full SHAs, pushed or not, dirty files."""
+    def g(*a):
+        p = git(*a, cwd=repo, check=False)
+        return p.stdout.rstrip("\n") if p.returncode == 0 else ""
+
+    if not os.path.isdir(repo):
+        raise NexusError(f"{repo}: not a directory")
+    fetched = None
+    if fetch and "origin" in g("remote").split():
+        fetched = git("fetch", "--quiet", "--no-tags", "origin", cwd=repo, check=False).returncode == 0
+    head = g("rev-parse", "--verify", "--quiet", "HEAD")
+    if not head:
+        raise NexusError(f"{repo}: no commits yet")
+    branch = g("branch", "--show-current")
+    remote_head = g("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}") if branch else ""
+    base = g("merge-base", "HEAD", base_ref)
+    dirty = [line[3:] for line in g("status", "--porcelain").splitlines() if line]
+    return {"repo": _safe_url(g("config", "--get", "remote.origin.url")) or os.path.abspath(repo),
+            "branch": branch, "head": head, "remote_head": remote_head, "base_ref": base_ref,
+            "base": base, "pushed": bool(remote_head) and remote_head == head, "dirty": dirty,
+            "fetched": fetched}
+
+
+def _held_lease(task, agent, session):
+    held = remote_locks().get(task)
+    if not held:
+        raise NexusError(f"{task} has no lease; claim it first")
+    cur = read_lease(task, held)
+    if cur.get("released"):
+        raise NexusError(f"{task}'s lease was released; claim it again first")
+    _check_holder(task, cur, agent, session)
+    return held, cur
+
+
+def _append_checkpoint(task, held, cur, row, minutes):
+    text = read_checkpoints_text(held) + json.dumps(row, sort_keys=True) + "\n"
+    new = dict(cur, expires_at=iso(now() + dt.timedelta(minutes=minutes)),
+               note=f"checkpoint {row['level']} {row['head'][:12]}" + (f": {row['note']}" if row.get("note") else ""))
+    sha = _lease_commit(new, parent=held, checkpoints=text)
+    p = _push(f"{sha}:{LOCK_PREFIX}{task}")  # fast-forward only, like heartbeat
+    if p.returncode != 0:
+        raise NexusError(f"checkpoint refused, the lease changed: {p.stderr.strip()[:160]}")
+    return sha
+
+
+def checkpoint(task, agent, repo=".", session=None, level=None, tests=None, evidence=None, note=None,
+               base_ref="origin/main", minutes=DEFAULT_LEASE_MIN, fetch=True):
+    """Record where the work is, on the task's lease ref. Also extends the lease."""
+    session = session_id(session)
+    held, cur = _held_lease(task, agent, session)
+    st = repo_state(repo, base_ref, fetch=fetch)
+    clean_pushed = st["pushed"] and not st["dirty"]
+    lvl = level or ("pushed" if clean_pushed else "local")
+    if lvl not in LEVELS or lvl == "bundle":
+        raise NexusError(f"level must be one of {', '.join(x for x in LEVELS if x != 'bundle')} "
+                         "(bundle checkpoints come from `nexus.py bundle`)")
+    if lvl != "local" and not clean_pushed:
+        raise NexusError(f"level {lvl} needs HEAD pushed and clean: head {st['head'][:12]}, "
+                         f"origin/{st['branch'] or '?'} {st['remote_head'][:12] or 'missing'}, "
+                         f"{len(st['dirty'])} uncommitted file(s)")
+    if lvl in EVIDENCE_LEVELS and not evidence:
+        raise NexusError(f"level {lvl} needs --evidence: a link to the run/test that used {st['head'][:12]}")
+    row = dict(st, ts=iso(now()), task=task, agent=agent, session=session, level=lvl,
+               tests=list(tests or []), evidence=evidence or "", note=note or "")
+    _append_checkpoint(task, held, cur, row, minutes)
+    return row
+
+
+def checkpoints(task):
+    held = remote_locks().get(task)
+    if not held:
+        return []
+    git("fetch", "--quiet", "--no-tags", remote(), f"+{LOCK_PREFIX}{task}:refs/nexus/{task}")
+    return [json.loads(x) for x in read_checkpoints_text(held).splitlines() if x.strip()]
+
+
+def _sha256(fp):
+    h = hashlib.sha256()
+    with open(fp, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def bundle(task, agent, repo=".", out=None, session=None, base_ref="origin/main", base=None, tests=None):
+    """Write <out> (git bundle base..HEAD) and <out>.json (manifest with SHA-256).
+
+    Works offline. Records a `bundle` checkpoint on the lease ref when it can reach it.
+    Returns (manifest, recorded)."""
+    session = session_id(session)
+    st = repo_state(repo, base_ref)
+    if st["dirty"]:
+        raise NexusError(f"{len(st['dirty'])} uncommitted file(s) would not be in the bundle; "
+                         "commit them first (a local commit works offline)")
+    b = base or st["base"]
+    if not b:
+        raise NexusError(f"no merge-base with {base_ref}; pass --base <sha that exists upstream>")
+    if b == st["head"]:
+        raise NexusError("nothing to bundle: HEAD is the base")
+    ref = f"refs/heads/{st['branch']}" if st["branch"] else "HEAD"
+    out = os.path.abspath(out or f"{task}-{st['head'][:12]}.bundle")
+    git("bundle", "create", out, ref, f"^{b}", cwd=repo)
+    m = {"format": BUNDLE_FORMAT, "task": task, "agent": agent, "session": session, "repo": st["repo"],
+         "branch": st["branch"], "ref": ref, "base": b, "head": st["head"], "sha256": _sha256(out),
+         "bytes": os.path.getsize(out), "created_at": iso(now()), "tests": list(tests or [])}
+    with open(out + ".json", "w", encoding="utf-8") as f:
+        json.dump(m, f, indent=2)
+        f.write("\n")
+    try:
+        held, cur = _held_lease(task, agent, session)
+        row = dict(st, base=b, ts=m["created_at"], task=task, agent=agent, session=session, level="bundle",
+                   tests=m["tests"], evidence=f"bundle sha256 {m['sha256']}", note=os.path.basename(out))
+        _append_checkpoint(task, held, cur, row, DEFAULT_LEASE_MIN)
+        return m, True
+    except NexusError:
+        return m, False  # offline is why bundles exist; the manifest still has everything
+
+
+def resume(bundle_path, repo=".", branch=None, manifest=None):
+    """Verify a bundle against its manifest and origin, then create its branch at the exact head."""
+    mp = manifest or bundle_path + ".json"
+    try:
+        with open(mp, encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        raise NexusError(f"cannot read manifest {mp}: {e}")
+    if m.get("format") != BUNDLE_FORMAT:
+        raise NexusError(f"{mp}: not a {BUNDLE_FORMAT} manifest")
+    actual = _sha256(bundle_path)
+    if actual != m["sha256"]:
+        raise NexusError(f"bundle hash mismatch: manifest {m['sha256'][:16]}, file {actual[:16]}. "
+                         "Corrupted or tampered: do not use it.")
+    bp = os.path.abspath(bundle_path)
+    git("fetch", "--quiet", "--no-tags", "origin", cwd=repo, check=False)
+    on_origin = git("branch", "-r", "--contains", m["base"], cwd=repo, check=False)
+    if on_origin.returncode != 0 or not on_origin.stdout.strip():
+        raise NexusError(f"base {m['base'][:12]} is not on this clone's origin; clone the right repo "
+                         "(and fetch) first")
+    v = git("bundle", "verify", bp, cwd=repo, check=False)
+    if v.returncode != 0:
+        raise NexusError(f"git bundle verify failed: {v.stderr.strip()[:160]}")
+    heads = {}
+    for line in git("bundle", "list-heads", bp, cwd=repo).stdout.splitlines():
+        sha, ref = line.split(" ", 1)
+        heads[ref] = sha
+    if heads.get(m["ref"]) != m["head"]:
+        raise NexusError(f"bundle's {m['ref']} is {heads.get(m['ref'], 'missing')}, manifest says {m['head']}")
+    target = branch or m.get("branch") or f"resume/{m['task']}"
+    existing = git("rev-parse", "--verify", "--quiet", f"refs/heads/{target}", cwd=repo, check=False).stdout.strip()
+    if existing and existing != m["head"]:
+        raise NexusError(f"branch {target} already exists at {existing[:12]}; pass --branch <new name>")
+    if not existing:
+        git("fetch", "--quiet", bp, f"{m['ref']}:refs/heads/{target}", cwd=repo)
+    tip = git("rev-parse", f"refs/heads/{target}", cwd=repo).stdout.strip()
+    if tip != m["head"]:
+        raise NexusError(f"{target} ended at {tip}, expected {m['head']}")
+    return target, m
+
+
+def open_prs_naming(task):
+    """Open PR URLs that mention the task id, via `gh api`. None when gh is unavailable (skipped)."""
+    gh = os.environ.get("NEXUS_GH", "gh")
+    if not shutil.which(gh) and not os.path.isfile(gh):
+        return None
+    owner = os.environ.get("NEXUS_GH_OWNER", "duffpowell-commits")
+    try:
+        p = subprocess.run([gh, "api", "-X", "GET", "search/issues", "-f",
+                            f'q="{task}" is:pr is:open user:{owner}', "--jq", ".items[].html_url"],
+                           capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode != 0:
+        return None
+    return [x for x in p.stdout.split() if x.startswith("http")]
+
+
 # ---------------------------------------------------------------- handoff
 
-def handoff(repo_path, task=None, next_step=None, agent=None):
+def handoff(repo_path, task=None, next_step=None, agent=None, with_checkpoint=False, base_ref="origin/main"):
     def g(*a):
         p = git(*a, cwd=repo_path, check=False)
-        return p.stdout.strip() if p.returncode == 0 else ""
+        return p.stdout.rstrip("\n") if p.returncode == 0 else ""
 
+    fetched = None
+    if "origin" in g("remote").split():
+        fetched = git("fetch", "--quiet", "--no-tags", "origin", cwd=repo_path, check=False).returncode == 0
     branch = g("branch", "--show-current") or "(detached)"
-    head = g("rev-parse", "--short", "HEAD")
+    head = g("rev-parse", "HEAD")
     upstream = g("rev-parse", "--abbrev-ref", "@{upstream}")
     ahead_behind = g("rev-list", "--left-right", "--count", "@{upstream}...HEAD") if upstream else ""
-    dirty = g("status", "--porcelain")
+    base = g("merge-base", "HEAD", base_ref)
+    dirty = [x for x in g("status", "--porcelain").splitlines() if x]
     log = g("log", "-5", "--format=- %h %ad %s", "--date=short")
-    url = g("config", "--get", "remote.origin.url")
+    url = _safe_url(g("config", "--get", "remote.origin.url"))
     lines = [f"## Handoff {iso(now())}" + (f" ({agent})" if agent else ""), ""]
     if task:
         lines.append(f"- Task: {task}")
     lines += [f"- Repo: {url or repo_path}", f"- Branch: `{branch}` at `{head}`"]
+    if base:
+        lines.append(f"- Base `{base_ref}`: `{base}`")
+    if fetched is False:
+        lines.append("- Fetch FAILED: ahead/behind below may be stale")
+    ahead = "0"
     if upstream:
         behind, ahead = (ahead_behind.split() + ["?", "?"])[:2]
         lines.append(f"- Upstream `{upstream}`: {ahead} ahead, {behind} behind")
     else:
         lines.append("- Upstream: none (branch never pushed: push it before you stop)")
+    if not upstream or ahead not in ("0", "?"):
+        lines.append("- **LOCAL ONLY**: commits here are not on GitHub. Push, or run `nexus.py bundle`.")
     if dirty:
-        files = dirty.splitlines()
-        lines.append(f"- Uncommitted: {len(files)} file(s) (commit and push before you stop):")
-        lines += [f"  - `{f[3:]}`" for f in files[:15]]
+        lines.append(f"- Uncommitted: {len(dirty)} file(s) (commit and push before you stop):")
+        lines += [f"  - `{f[3:]}`" for f in dirty[:15]]
     else:
         lines.append("- Uncommitted: none")
+    if with_checkpoint and task:
+        try:
+            cps = checkpoints(task)
+        except NexusError as e:
+            lines.append(f"- Last checkpoint: unavailable ({str(e)[:100]})")
+        else:
+            if cps:
+                c = cps[-1]
+                moved = "" if c["head"] == head else " (HEAD has moved since)"
+                tests = "; ".join(c.get("tests") or []) or "none recorded"
+                lines.append(f"- Last checkpoint: {c['level']} `{c['head']}` at {c['ts']} by {c['agent']} "
+                             f"session {c.get('session') or '-'}{moved}; tests: {tests}"
+                             + (f"; evidence: {c['evidence']}" if c.get("evidence") else ""))
+            else:
+                lines.append("- Last checkpoint: none recorded")
     lines += ["- Last commits:", *["  " + x for x in log.splitlines()]]
     lines.append(f"- Next step: {next_step or 'FILL IN: the one next action, and how to check it'}")
     return "\n".join(lines) + "\n"
@@ -559,11 +829,27 @@ def main(argv=None):
         p.add_argument("--minutes", type=int, default=DEFAULT_LEASE_MIN)
         p.add_argument("--branch"); p.add_argument("--session"); p.add_argument("--note")
     p = sub.add_parser("release"); p.add_argument("task"); p.add_argument("--agent", required=True)
+    p.add_argument("--session")
     sub.add_parser("locks"); sub.add_parser("stale"); sub.add_parser("status")
     p = sub.add_parser("deps"); p.add_argument("repo", nargs="?")
     p = sub.add_parser("recommend"); p.add_argument("task")
     p = sub.add_parser("handoff"); p.add_argument("--repo", default=".")
     p.add_argument("--task"); p.add_argument("--next"); p.add_argument("--agent")
+    p.add_argument("--base-ref", default="origin/main")
+    p = sub.add_parser("checkpoint"); p.add_argument("task"); p.add_argument("--agent", required=True)
+    p.add_argument("--repo", default="."); p.add_argument("--session")
+    p.add_argument("--level", choices=[x for x in LEVELS if x != "bundle"])
+    p.add_argument("--tests", action="append", help="a real last line, e.g. 'OK' or 'TESTS PASS' (repeatable)")
+    p.add_argument("--evidence", help="link to the run that used this exact SHA (ci-exact/device/live)")
+    p.add_argument("--note"); p.add_argument("--base-ref", default="origin/main")
+    p.add_argument("--minutes", type=int, default=DEFAULT_LEASE_MIN)
+    p = sub.add_parser("checkpoints"); p.add_argument("task"); p.add_argument("--json", action="store_true")
+    p = sub.add_parser("bundle"); p.add_argument("task"); p.add_argument("--agent", required=True)
+    p.add_argument("--repo", default="."); p.add_argument("--out"); p.add_argument("--session")
+    p.add_argument("--base-ref", default="origin/main"); p.add_argument("--base")
+    p.add_argument("--tests", action="append")
+    p = sub.add_parser("resume"); p.add_argument("bundle"); p.add_argument("--repo", default=".")
+    p.add_argument("--branch"); p.add_argument("--manifest")
     p = sub.add_parser("usage"); us = p.add_subparsers(dest="ucmd", required=True)
     u = us.add_parser("add"); u.add_argument("--agent", required=True)
     u.add_argument("--source", required=True, choices=["invoice", "api-response", "app-meter", "estimate"])
@@ -599,14 +885,21 @@ def main(argv=None):
             return 0
         if a.cmd == "claim":
             sha = claim(a.task, a.agent, a.minutes, a.branch, a.session, a.note)
-            print(f"CLAIMED {a.task} for {a.agent} ({a.minutes} min) lease {sha[:8]}")
+            print(f"CLAIMED {a.task} for {a.agent} session {session_id(a.session)} ({a.minutes} min) lease {sha[:8]}")
+            prs = open_prs_naming(a.task)
+            if prs is None:
+                print("  (open-PR check skipped: gh unavailable)")
+            elif prs:
+                print(f"  WARNING open PRs mention {a.task}; make sure none is already doing it:")
+                for u in prs:
+                    print(f"    {u}")
             return 0
         if a.cmd == "heartbeat":
-            heartbeat(a.task, a.agent, a.minutes, a.note)
+            heartbeat(a.task, a.agent, a.minutes, a.note, session=a.session)
             print(f"EXTENDED {a.task} {a.minutes} min")
             return 0
         if a.cmd == "release":
-            print(f"RELEASED {a.task}" if release(a.task, a.agent) else f"{a.task} had no lease")
+            print(f"RELEASED {a.task}" if release(a.task, a.agent, a.session) else f"{a.task} had no lease")
             return 0
         if a.cmd == "takeover":
             r = takeover(a.task, a.agent, a.minutes, a.session, a.branch, a.note)
@@ -626,7 +919,7 @@ def main(argv=None):
                 print("no leases" if a.cmd == "locks" else "no stale leases")
             for l in ls:
                 print(f"{l['task']} {l['agent']} {'LIVE' if l['live'] else 'EXPIRED'} until {l['expires_at']}"
-                      f" branch={l.get('branch') or '-'} {l.get('note') or ''}".rstrip())
+                      f" session={l.get('session') or '-'} branch={l.get('branch') or '-'} {l.get('note') or ''}".rstrip())
             return 0
         if a.cmd == "status":
             print(f"{'repo':28} {'milestone':12} todo doing blocked review done  %")
@@ -644,7 +937,42 @@ def main(argv=None):
                 print(f"{aid}: {s}")
             return 0
         if a.cmd == "handoff":
-            sys.stdout.write(handoff(a.repo, a.task, a.next, a.agent))
+            sys.stdout.write(handoff(a.repo, a.task, a.next, a.agent, with_checkpoint=bool(a.task),
+                                     base_ref=a.base_ref))
+            return 0
+        if a.cmd == "checkpoint":
+            r = checkpoint(a.task, a.agent, a.repo, a.session, a.level, a.tests, a.evidence, a.note,
+                           a.base_ref, a.minutes)
+            print(f"CHECKPOINT {a.task} {r['level']} {r['head']} branch={r['branch'] or '-'} "
+                  f"pushed={'yes' if r['pushed'] else 'NO'} dirty={len(r['dirty'])}")
+            if r["fetched"] is False:
+                print("  fetch failed: pushed/base computed from the last fetch")
+            return 0
+        if a.cmd == "checkpoints":
+            rows = checkpoints(a.task)
+            if a.json:
+                print(json.dumps(rows, indent=2))
+            elif not rows:
+                print(f"no checkpoints for {a.task}")
+            for r in ([] if a.json else rows):
+                print(f"{r['ts']} {r['level']:8} {r['head']} {r['agent']}/{r.get('session') or '-'} "
+                      f"branch={r.get('branch') or '-'} {r.get('note') or ''}".rstrip())
+            return 0
+        if a.cmd == "bundle":
+            m, recorded = bundle(a.task, a.agent, a.repo, a.out, a.session, a.base_ref, a.base, a.tests)
+            out = a.out or f"{a.task}-{m['head'][:12]}.bundle"
+            print(f"BUNDLE {os.path.abspath(out)}")
+            print(f"  base {m['base']}\n  head {m['head']}\n  sha256 {m['sha256']} ({m['bytes']} bytes)")
+            print(f"  manifest {os.path.abspath(out)}.json; hand BOTH files to the next session: "
+                  f"nexus.py resume <bundle> --repo <clone>")
+            print("  recorded on the lease ref" if recorded else "  NOT recorded on the lease ref (offline?): "
+                  "the manifest is the only record, keep it with the bundle")
+            return 0
+        if a.cmd == "resume":
+            target, m = resume(a.bundle, a.repo, a.branch, a.manifest)
+            print(f"RESUMED {m['task']} on branch {target} at {m['head']} (sha256 ok, base {m['base'][:12]} on origin)")
+            print(f"  next: git checkout {target} && run the tests; then push and "
+                  f"nexus.py checkpoint {m['task']} --agent <you>")
             return 0
         if a.cmd == "usage" and a.ucmd == "add":
             print(json.dumps(usage_add(a.agent, a.source, a.task, a.tokens_in, a.tokens_out, a.usd,

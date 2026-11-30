@@ -378,6 +378,86 @@
         "Merged to main and dev APK available"
       ],
       "evidence": "https://github.com/duffpowell-commits/hunter/pull/39 (merged fab6895; build 110 green, signed APK and Pages live: https://github.com/duffpowell-commits/hunter/actions/runs/46023662594)"
+    },
+    {
+      "id": "T-021",
+      "title": "Rush: consolidated follow-up on build 130 (#56): natural cross-prep event coverage in main autoplay + UI regressions, balance preserved",
+      "repo": "Rush",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "todo",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Main autoplay asserts cross-prep (the HOLD from independent review on #56) and is seen failing once without it",
+        "Exact-head CI green and independent review PASS on the PR",
+        "itch HTML5 and Android channels checked directly, not inferred from CI"
+      ],
+      "note": "Registered from the Nov 30 studio checkpoint (https://github.com/duffpowell-commits/AI-nexus/pull/13): Claude owns it after Codex workspace failures. Claim the lease before starting; one implementation only."
+    },
+    {
+      "id": "T-022",
+      "title": "Wash, Rinse, Regret: interactive dishwashing preview",
+      "repo": "duffquest",
+      "milestone": "WRR",
+      "priority": "P1",
+      "status": "todo",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Preview PR keeps day-loop and save parity and exactly-once completion (tests seen failing once)",
+        "Exact-head CI green, independent review PASS",
+        "No public release; branding #234 and upgrade gates untouched"
+      ],
+      "note": "Registered from https://github.com/duffpowell-commits/AI-nexus/pull/13. Builds on #241 (head 775a5f6, build 1318)."
+    },
+    {
+      "id": "T-023",
+      "title": "No One Owns Tomorrow: iPhone 11 Safari intro dismissal (UI-only investigation)",
+      "repo": "chaosisthemotheroforder",
+      "milestone": "jam",
+      "priority": "P1",
+      "status": "todo",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Root cause written up with a reproduction in WebKit",
+        "UI-only fix PR, or a documented reason why not, with exact-head CI green",
+        "Narrative presentation preview left separate"
+      ],
+      "note": "Registered from https://github.com/duffpowell-commits/AI-nexus/pull/13. The repo is paused in repos.json; this is the one assigned exception."
+    },
+    {
+      "id": "T-024",
+      "title": "Harness C1 Recoverable work: checkpoint, bundle/resume, session-scoped leases, audit schedule",
+      "repo": "AI-nexus",
+      "milestone": "C1",
+      "priority": "P0",
+      "status": "doing",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "nexus.py checkpoint/checkpoints/bundle/resume and session-checked leases, each new test seen failing once; unittest OK; NEXUS VALID; harness CI green on the exact head",
+        "Real GitHub round-trip: claim, checkpoint, delete the clone, fresh-clone handoff shows the same full SHA",
+        "Real bundle round-trip between two clones with hashes printed; second-session heartbeat refused on the real remote"
+      ],
+      "approval": "AI-nexus AGENTS.md rule 7: merges need Duff's explicit OK",
+      "note": "Scope approved by Duff 2026-11-30 (tap: 'Recoverable work'). Plan: docs/harness/REVIEW_2026-11-30.md section 5. PROTOCOL wording that makes these mandatory is a separate PR for Duff's OK."
     }
   ]
 }
