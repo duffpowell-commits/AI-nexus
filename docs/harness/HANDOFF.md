@@ -2,7 +2,23 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
-## Current state (2026-11-27)
+## Studio checkpoint — 2026-11-30 22:18 UTC
+
+Current operational snapshot; the older November 27 sections below are historical. This note does not modify task authority, leases, rules, or release gates.
+
+- Rush: #53–55 merged; main b4153b7. Build 130 [#56](https://github.com/duffpowell-commits/Rush/pull/56) remains draft; exact-head CI green but independent review HOLD (missing main autoplay cross-prep assertion). AI playtester reported 8.5/10, S6 A+ 13/13, S7 A 16/16, no cross-prep observed through part of S8. Claude now owns consolidated follow-up after Codex workspace fetch problems; verify natural event coverage and UI regressions, preserve balance. Duff wants Rush live after gates; verify actual itch HTML5 and Android channels independently of CI. Prior public build 124 may be stale; current itch version unverified.
+- Wash, Rinse, Regret: isolated full-day [#241](https://github.com/duffpowell-commits/duffquest/pull/241) head 775a5f6, build 1318, CI green; owner accepted improved walk and apron on S26 Ultra. Separate fresh-install test package, not legacy upgrade proof. Claude assigned interactive dishwashing preview next; retain day-loop/save parity and exactly-once completion. Branding #234 and original upgrade gates remain open; no public release.
+- Lethemoor: live 216; [#84](https://github.com/duffpowell-commits/lethemoor/pull/84) build 218 visual-only harbor pass, 92 rules, 500-night parity, exact CI green, APK delivered; independent review and physical acceptance pending.
+- Hunter: milestone 5 build 110 signed, [#39](https://github.com/duffpowell-commits/hunter/pull/39) merged; no new milestone.
+- No One Owns Tomorrow: build 62, iPhone 11 Safari intro dismissal unresolved, Claude assigned UI-only investigation. Existing narrative presentation preview stays separate.
+- Wildmade: parked. Icon-only tasks postponed by owner.
+- Foxboard: free Blender oven proof imported into Godot (348 mobile triangles, 2652 detail triangles, animated door); no paid assets. PBR editor/GLB inspector follow-up pending; [#10](https://github.com/duffpowell-commits/Foxboard/pull/10) conflict resolution and mobile verification still needed. Complex character generation not yet replaced.
+- Nexus: #11 and #12 merged; #11 records completed T-020 and fixes ledger fixture isolation. Do not treat the older empty-ledger statement as current; inspect actual ledgers. Review current task queue and leases before changing status; do not infer completed tasks from a prompt or stale branch.
+
+### Workflow pain and next review
+Repeated Codex workspace/network failures caused reconstructed local commits and lost downloads. Claude is assigned the current Rush and WRR work; avoid parallel duplicate implementations. Assess reliable continuation from exact upstream commits, incremental GitHub checkpoints, portable verified patches/artifacts when normal pushes are unavailable, and explicit distinction between local, remote, CI-tested, device-tested and live. Keep existing approval gates and truthful usage accounting; no new subscription or paid API calls. Assess Nexus app separately from the harness: prioritize evidence-based mobile workflow, project handoffs, and a reliable task dashboard. No changes to credentials, provider authorization, or deployment without explicit owner direction.
+
+## Historical state (2026-11-27)
 - On main: H1 foundation (T-001), the Nexus app rescue (T-018), the weekly studio audit (T-009), and the
   improvement loop from PR #10 (T-019): `docs/harness/IMPROVEMENTS.md`, `tools/improvement_report.py`,
   invoice-only `bench` cost, and `validate` type checks on outcome rows. 23 tests.
