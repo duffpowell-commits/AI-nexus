@@ -532,9 +532,13 @@ def repo_state(repo, base_ref="origin/main", fetch=True):
     remote_head = g("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}") if branch else ""
     base = g("merge-base", "HEAD", base_ref)
     dirty = [line[3:] for line in g("status", "--porcelain").splitlines() if line]
+    # Only a fetch that succeeded just now proves what GitHub has. Otherwise origin/<branch> is the
+    # last cached copy: shown, labelled `cached`, and never counted as pushed.
+    remote_status = "none" if not remote_head else ("verified" if fetched else "cached")
     return {"repo": _safe_url(g("config", "--get", "remote.origin.url")) or os.path.abspath(repo),
-            "branch": branch, "head": head, "remote_head": remote_head, "base_ref": base_ref,
-            "base": base, "pushed": bool(remote_head) and remote_head == head, "dirty": dirty,
+            "branch": branch, "head": head, "remote_head": remote_head, "remote_status": remote_status,
+            "base_ref": base_ref, "base": base,
+            "pushed": remote_status == "verified" and remote_head == head, "dirty": dirty,
             "fetched": fetched}
 
 
@@ -572,8 +576,9 @@ def checkpoint(task, agent, repo=".", session=None, level=None, tests=None, evid
         raise NexusError(f"level must be one of {', '.join(x for x in LEVELS if x != 'bundle')} "
                          "(bundle checkpoints come from `nexus.py bundle`)")
     if lvl != "local" and not clean_pushed:
-        raise NexusError(f"level {lvl} needs HEAD pushed and clean: head {st['head'][:12]}, "
-                         f"origin/{st['branch'] or '?'} {st['remote_head'][:12] or 'missing'}, "
+        raise NexusError(f"level {lvl} needs HEAD pushed and clean, with the remote verified by a fetch "
+                         f"just now: head {st['head'][:12]}, origin/{st['branch'] or '?'} "
+                         f"{st['remote_head'][:12] or 'missing'} ({st['remote_status']}), "
                          f"{len(st['dirty'])} uncommitted file(s)")
     if lvl in EVIDENCE_LEVELS and not evidence:
         raise NexusError(f"level {lvl} needs --evidence: a link to the run/test that used {st['head'][:12]}")
@@ -720,10 +725,13 @@ def handoff(repo_path, task=None, next_step=None, agent=None, with_checkpoint=Fa
     ahead = "0"
     if upstream:
         behind, ahead = (ahead_behind.split() + ["?", "?"])[:2]
-        lines.append(f"- Upstream `{upstream}`: {ahead} ahead, {behind} behind")
+        cached = " (cached: fetch failed, not verified)" if fetched is False else ""
+        lines.append(f"- Upstream `{upstream}`: {ahead} ahead, {behind} behind{cached}")
     else:
         lines.append("- Upstream: none (branch never pushed: push it before you stop)")
-    if not upstream or ahead not in ("0", "?"):
+    if fetched is False:
+        lines.append("- **UNVERIFIED**: fetch failed, so nothing here is confirmed on GitHub. Retry, or run `nexus.py bundle`.")
+    elif not upstream or ahead not in ("0", "?"):
         lines.append("- **LOCAL ONLY**: commits here are not on GitHub. Push, or run `nexus.py bundle`.")
     if dirty:
         lines.append(f"- Uncommitted: {len(dirty)} file(s) (commit and push before you stop):")
@@ -944,9 +952,9 @@ def main(argv=None):
             r = checkpoint(a.task, a.agent, a.repo, a.session, a.level, a.tests, a.evidence, a.note,
                            a.base_ref, a.minutes)
             print(f"CHECKPOINT {a.task} {r['level']} {r['head']} branch={r['branch'] or '-'} "
-                  f"pushed={'yes' if r['pushed'] else 'NO'} dirty={len(r['dirty'])}")
+                  f"pushed={'yes' if r['pushed'] else 'NO'} remote={r['remote_status']} dirty={len(r['dirty'])}")
             if r["fetched"] is False:
-                print("  fetch failed: pushed/base computed from the last fetch")
+                print("  fetch FAILED: remote state is cached, not verified; recorded as local")
             return 0
         if a.cmd == "checkpoints":
             rows = checkpoints(a.task)

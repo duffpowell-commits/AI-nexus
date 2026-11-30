@@ -112,6 +112,7 @@ class Checkpoints(unittest.TestCase):
         self.assertEqual(row["remote_head"], head)
         self.assertEqual(row["base"], self.p.main_sha)
         self.assertTrue(row["pushed"])
+        self.assertEqual(row["remote_status"], "verified")
         self.assertEqual(row["tests"], ["OK"])
 
     def test_unpushed_work_is_local_and_cannot_claim_more(self):
@@ -144,6 +145,22 @@ class Checkpoints(unittest.TestCase):
         shutil.rmtree(self.p.work)
         rows = nexus.checkpoints("T-001")
         self.assertEqual([(r["head"], r["note"]) for r in rows], [(head, "first")])
+
+    def test_failed_fetch_never_reports_a_cached_remote_as_pushed(self):
+        head = self.p.commit("b.txt")
+        self.p.push()  # origin/feat/x == head, but only in the local cache from now on
+        sh("git", "remote", "set-url", "origin", "/nonexistent/remote.git", cwd=self.p.work)
+        row = nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S")
+        self.assertFalse(row["fetched"])
+        self.assertEqual(row["remote_status"], "cached")
+        self.assertEqual(row["remote_head"], head)  # still shown, labelled cached
+        self.assertFalse(row["pushed"])
+        self.assertEqual(row["level"], "local")
+        with self.assertRaisesRegex(nexus.NexusError, "verified"):
+            nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S", level="pushed")
+        out = nexus.handoff(self.p.work)
+        self.assertIn("Fetch FAILED", out)
+        self.assertIn("cached", out)
 
     def test_credentials_never_land_in_a_checkpoint(self):
         sh("git", "remote", "set-url", "--push", "origin", self.p.origin, cwd=self.p.work)
