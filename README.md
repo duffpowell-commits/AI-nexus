@@ -20,6 +20,9 @@ registry, usage/cost and outcome ledgers, and a weekly studio-wide audit. Python
 | `studio/`, `ledger/` | queue, capabilities, repos + finish order; usage and outcome ledgers |
 | `tools/nexus.py`, `tools/studio_audit.py` | the CLI and the studio scanner |
 
+Recovering work after a dead workspace or a failed push: `nexus.py checkpoint`, `checkpoints`, `bundle`,
+`resume` (see docs/harness/HANDOFF.md, "C1 Recoverable work").
+
 Harness tests: `python3 -m unittest discover -s tests -v` -> `OK` (CI workflow `harness`). The app's own
 checks below (`npm test` etc.) are separate.
 

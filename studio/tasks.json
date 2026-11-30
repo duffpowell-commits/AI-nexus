@@ -358,7 +358,7 @@
         "Independent reviewer checks the PR against PROTOCOL.md and AGENTS.md",
         "Merged PR and first weekly audit record evidence or explicit unknowns"
       ],
-      "note": "PR #10 merged on Duff's OK 2026-11-27 after Claude's independent review (https://github.com/duffpowell-commits/AI-nexus/pull/10#issuecomment-7213036105). Open item: the first Sunday audit records a weekly report with evidence or explicit unknowns. Do not duplicate T-015 data collection or the studio audit."
+      "note": "PR #10 merged on Duff's OK 2026-11-27 after Claude's independent review (https://github.com/duffpowell-commits/AI-nexus/pull/10#issuecomment-7213036105). Open item: the first Sunday audit records a weekly report with evidence or explicit unknowns. Do not duplicate T-015 data collection or the studio audit. 2026-11-30 Claude: no Sunday report found in the repo; studio-audit has 0 scheduled runs ever (cron '0 14 * * 1'); manual run dispatched. Exit condition needs Duff's call (HANDOFF next step 2)."
     },
     {
       "id": "T-020",

@@ -10,17 +10,34 @@ For any AI or person picking up the harness. Update this file in every PR here. 
 - Studio focus: **Rush** (Duff, Nov 26: "Pause all of them we'll continue on rush"). The other games are paused in
   repos.json; their own docs don't say so yet (T-013).
 
-## Waiting on Duff
+## C1 Recoverable work (2026-11-30, T-024, PR #14, not merged)
+Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes them required:
+- `checkpoint T-xxx --agent A [--tests "OK"] [--level ci-exact --evidence URL]`: fetches, then records full SHAs
+  (head, origin branch, merge-base with origin/main), pushed yes/no, dirty files, tests, verification level
+  (`local` < `bundle` < `pushed` < `ci-exact` < `device` < `live`) as `checkpoints.jsonl` on `lock/T-xxx`.
+  `checkpoints T-xxx` reads them from any fresh clone. Heartbeats keep them; release keeps a ref that has them.
+- Push failing? `bundle T-xxx --agent A --out F` writes `F` + `F.json` (SHA-256, base, head). Works offline.
+  Hand both files over; `resume F --repo <clone>` checks the hash, that the base is on origin and the exact head.
+- Leases are per **session** now: a clone gets its own id (`.nexus/session`, or `--session`/`$NEXUS_SESSION`).
+  A second session of the same agent is refused. To resume a dead workspace's live lease, pass its id (`locks` shows it).
+- `handoff --task T-xxx` prints full SHAs, the base, a LOCAL ONLY warning and the last checkpoint.
+- `claim` lists open PRs that mention the task (needs `gh`; says "skipped" otherwise).
+
 - T-016 Rush M1 verdict by Dec 1: play one service on the APK, then keep or park it (kill criteria in Rush docs/PITCH.md).
 - `duff-ok` on T-002 (Rush rule lock) once its PR is open.
 - Archive `nexus` + `Foxboard-forge` (T-008), separate GitHub identities per AI (T-010), chaos jam: unpause or cut before Dec 28 (T-014).
 
-## Next steps, in order
+## Next steps, in order (updated 2026-11-30)
+0. **Duff:** review and merge #14 (C1). Then a separate PROTOCOL PR (rule change, his OK) to make `--session`,
+   `checkpoint` after each push and `bundle` on push failure required in sections 3-5.
+   Claude: before starting T-021 (Rush) / T-022 (WRR) / T-023 (NOOT), `claim` it; one implementation each.
 1. **Codex or ChatGPT: T-002 in Rush.** Copy the `duff-ok` label guard + `rule_lock` from godot-game-starter
    into duffpowell-commits/Rush on a new branch, open a PR to Rush `main`, and show the lock failing once on
    a test edit to a locked file before you call it working. No gameplay or art changes. Claim the lease first.
-2. T-019 stays `doing` until the first Sunday audit (Nov 29) writes a weekly report with its cutoff and
-   explicit unknowns, using `improvement_report.py --as-of`. After that, mark it done with that report as evidence.
+2. T-019 is stuck: no Sunday ChatGPT report is in the repo, and the Monday `studio-audit` cron has never fired
+   (0 `schedule` events for any workflow, checked 2026-11-30; nothing in the workflow file explains it). A manual
+   run was dispatched 2026-11-30 (see log). Duff decides: keep the Sunday ChatGPT report as T-019's exit, or
+   accept the Actions audit + `improvement_report.py --as-of YYYY-MM-DDTHH:MM:SSZ` (full timestamp; a bare date crashes).
 3. Log a usage row and an outcome row at the end of every task (T-015, PROTOCOL.md section 4).
 4. Then T-003 (pre-push in duffquest + lethemoor) and T-013 (pause notes), each as its own PR.
 5. Review follow-ups from #10 (not urgent): `usage report` still prints one USD total across sources; fold
