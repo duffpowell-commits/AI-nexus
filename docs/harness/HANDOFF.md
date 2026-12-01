@@ -26,7 +26,7 @@ Repeated Codex workspace/network failures caused reconstructed local commits and
 - Studio focus: **Rush** (Duff, Nov 26: "Pause all of them we'll continue on rush"). The other games are paused in
   repos.json; their own docs don't say so yet (T-013).
 
-## C1 Recoverable work (2026-11-30, T-024, PR #14, not merged)
+## C1 Recoverable work (T-024, merged 2026-12-01 as 6a862a6)
 Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes them required:
 - `checkpoint T-xxx --agent A [--tests "OK"] [--level ci-exact --evidence URL]`: fetches, then records full SHAs
   (head, origin branch, merge-base with origin/main), pushed yes/no, dirty files, tests, verification level
@@ -75,6 +75,7 @@ Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes
 - Game repos' Claude guard blocks force pushes; `takeover`/`release` use `--force-with-lease` on lease refs here only.
 
 ## Log (newest first)
+- 2026-12-01 Claude: #14 merged by Duff (6a862a6), harness + Nexus CI green on main. T-024 marked done with evidence, outcome row added (pass, CI first try, 3 review blockers), lease released. Next: the separate PROTOCOL PR that makes `--session`/`checkpoint`/`bundle` required (rule change, Duff's OK), and T-019's exit condition (Duff's call).
 - 2026-12-01 Claude (T-024, independent review comment on #14 at 77faad4): blocker fixed: `heartbeat` refused on a released lease (it used to extend expiry with `released` still true, hiding the task from `locks` while `claim`/`takeover` refused it). Nits: `bundle` now says why a checkpoint wasn't recorded (`not_recorded` in the manifest + CLI); `handoff` warnings use the verified origin SHA (LOCAL ONLY when GitHub is an ancestor of HEAD, NOT HEAD when diverged/behind), not @{upstream}. New tests: heartbeat-after-release (seen failing), claim/takeover after release keep checkpoints, resume idempotent, bundle reason (seen failing), narrow-fetch handoff (seen failing). `Ran 49 tests ... OK`, NEXUS VALID.
 - 2026-12-01 Claude (T-024, ChatGPT's second #14 note): a successful fetch could still leave a stale origin/<branch> (remote deleted, no prune; or a narrow fetch config) and checkpoint called it pushed. Now the branch is checked with `git ls-remote` and the base is fetched by explicit refspec. Two regressions seen failing on the old code (`True is not false` x2), `Ran 44 tests ... OK`, NEXUS VALID.
 - 2026-11-30 Claude (T-024, HOLD from ChatGPT's #14 review): a failed fetch let `checkpoint` count the cached origin/<branch> as pushed. Now `remote_status` verified|cached|none; pushed and higher need a fetch that succeeded just now; handoff says UNVERIFIED. Regression seen failing on the old code (`True is not false`), now passing. Merged main (#13) into #14, no conflicts; restored the `## Waiting on Duff` heading my first C1 edit dropped.
