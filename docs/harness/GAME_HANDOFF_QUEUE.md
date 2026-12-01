@@ -10,6 +10,14 @@ These are copy-ready briefs for Claude. Read the current target repo rules, queu
 
 **Claude prompt:** Continue #244's isolated full-day grill preview. Current polish head dfcc670498fad35e8ad054babca4abef369b698c adds real-looking meat and cast iron, restrained steam and spatula flip without changing timing. Obtain exact rendered/CI evidence and signed isolated APK for phone testing. Wait for owner acceptance of realism and interaction; then build the fryer station in one focused candidate: short readable place/wait/retrieve loop with a forgiving timing window, accessible tap-only alternative, correct once-only completion, pause/background/cancel/resume, rotation, and the shared gritty kitchen palette. Preserve the dish pit, grill, route, core state, reward semantics and old public 2D production build. Test all supported sizes and route parity; provide isolated APK and before/after renders. Do not merge or publish the 3D preview before its separate acceptance requirements.
 
+**Blitzo's review fixes (Dec 1, forwarded by Duff; ready, no gate):** Work these on the existing #244 (grill, head dfcc670) / #245 (fryer, head 8925725) branches, whichever holds the code; never a new PR, never a second session on the same branch (the chat that opened #244/#245 owns them; if it is active, leave this to it).
+1. Make performance count: burns and perfect flips both give the same fixed A grade today. The scoring rule is Duff's call: post it on the PR as a proposal for his tap before shipping anything beyond a wiring fix.
+2. Fix the dish pit touch bug.
+3. Keep each station open about a second after you finish, so "ORDER UP" actually shows.
+4. An early tap on the food waits for the gold band, the same way the big button does.
+5. Export a web build of the preview so it can be played in a browser.
+Blitzo reviews the fryer once its tests pass. Evidence comment: exact head SHA + CI run, real test last lines, APK + web links.
+
 ## P1 — Lethemoor (duffpowell-commits/lethemoor)
 
 **Claude prompt:** #85 build 222, exact f10cfe75123d0fc939835096c8aa21ca5c5a3bba, has 94 rules, 500-night parity, actual independent review and browser touch/save tests. Its web/APK are already on the draft itch page. Wait for an actual fresh first-night review; ask Blitzo to report atmosphere, readability, onboarding, accessibility, pacing and desire to continue without consulting code first. If playback fails, label simulated results separately. Consolidate only observed blockers and presentation polish on a new branch from accepted baseline. Keep existing simulation, world, art, saves/signing and portal progression unchanged. Verify real input, legacy saves, text scales, first tap, web and signed APK. No second ward or scope expansion until owner approval.
