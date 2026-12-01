@@ -26,17 +26,39 @@ Repeated Codex workspace/network failures caused reconstructed local commits and
 - Studio focus: **Rush** (Duff, Nov 26: "Pause all of them we'll continue on rush"). The other games are paused in
   repos.json; their own docs don't say so yet (T-013).
 
+## C1 Recoverable work (2026-11-30, T-024, PR #14, not merged)
+Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes them required:
+- `checkpoint T-xxx --agent A [--tests "OK"] [--level ci-exact --evidence URL]`: fetches, then records full SHAs
+  (head, origin branch, merge-base with origin/main), pushed yes/no, dirty files, tests, verification level
+  (`local` < `bundle` < `pushed` < `ci-exact` < `device` < `live`) as `checkpoints.jsonl` on `lock/T-xxx`.
+  `checkpoints T-xxx` reads them from any fresh clone. Heartbeats keep them; release keeps a ref that has them.
+- Push failing? `bundle T-xxx --agent A --out F` writes `F` + `F.json` (SHA-256, base, head). Works offline.
+  Hand both files over; `resume F --repo <clone>` checks the hash, that the base is on origin and the exact head.
+- Leases are per **session** now: a clone gets its own id (`.nexus/session`, or `--session`/`$NEXUS_SESSION`).
+  A second session of the same agent is refused. To resume a dead workspace's live lease, pass its id (`locks` shows it).
+- `handoff --task T-xxx` prints full SHAs, the base, a LOCAL ONLY warning and the last checkpoint.
+- `claim` lists open PRs that mention the task (needs `gh`; says "skipped" otherwise).
+- The remote branch is read straight from origin (`git ls-remote`), never from the local `origin/<branch>` copy:
+  `verified` (origin has it), `missing` (deleted or never pushed), `cached` (origin unreachable; local copy shown),
+  `none`. Only `verified` with remote = HEAD counts as pushed; `cached_remote_head` records the local copy.
+  The base branch is fetched by explicit refspec, so a narrow fetch config can't leave it stale.
+
 ## Waiting on Duff
 - T-016 Rush M1 verdict by Dec 1: play one service on the APK, then keep or park it (kill criteria in Rush docs/PITCH.md).
 - `duff-ok` on T-002 (Rush rule lock) once its PR is open.
 - Archive `nexus` + `Foxboard-forge` (T-008), separate GitHub identities per AI (T-010), chaos jam: unpause or cut before Dec 28 (T-014).
 
-## Next steps, in order
+## Next steps, in order (updated 2026-11-30)
+0. **Duff:** review and merge #14 (C1). Then a separate PROTOCOL PR (rule change, his OK) to make `--session`,
+   `checkpoint` after each push and `bundle` on push failure required in sections 3-5.
+   Claude: before starting T-021 (Rush) / T-022 (WRR) / T-023 (NOOT), `claim` it; one implementation each.
 1. **Codex or ChatGPT: T-002 in Rush.** Copy the `duff-ok` label guard + `rule_lock` from godot-game-starter
    into duffpowell-commits/Rush on a new branch, open a PR to Rush `main`, and show the lock failing once on
    a test edit to a locked file before you call it working. No gameplay or art changes. Claim the lease first.
-2. T-019 stays `doing` until the first Sunday audit (Nov 29) writes a weekly report with its cutoff and
-   explicit unknowns, using `improvement_report.py --as-of`. After that, mark it done with that report as evidence.
+2. T-019 is stuck: no Sunday ChatGPT report is in the repo, and the Monday `studio-audit` cron has never fired
+   (0 `schedule` events for any workflow, checked 2026-11-30; nothing in the workflow file explains it). A manual
+   run was dispatched 2026-11-30 (see log). Duff decides: keep the Sunday ChatGPT report as T-019's exit, or
+   accept the Actions audit + `improvement_report.py --as-of YYYY-MM-DDTHH:MM:SSZ` (full timestamp; a bare date crashes).
 3. Log a usage row and an outcome row at the end of every task (T-015, PROTOCOL.md section 4).
 4. Then T-003 (pre-push in duffquest + lethemoor) and T-013 (pause notes), each as its own PR.
 5. Review follow-ups from #10 (not urgent): `usage report` still prints one USD total across sources; fold
@@ -53,6 +75,11 @@ Repeated Codex workspace/network failures caused reconstructed local commits and
 - Game repos' Claude guard blocks force pushes; `takeover`/`release` use `--force-with-lease` on lease refs here only.
 
 ## Log (newest first)
+- 2026-12-01 Claude (T-024, independent review comment on #14 at 77faad4): blocker fixed: `heartbeat` refused on a released lease (it used to extend expiry with `released` still true, hiding the task from `locks` while `claim`/`takeover` refused it). Nits: `bundle` now says why a checkpoint wasn't recorded (`not_recorded` in the manifest + CLI); `handoff` warnings use the verified origin SHA (LOCAL ONLY when GitHub is an ancestor of HEAD, NOT HEAD when diverged/behind), not @{upstream}. New tests: heartbeat-after-release (seen failing), claim/takeover after release keep checkpoints, resume idempotent, bundle reason (seen failing), narrow-fetch handoff (seen failing). `Ran 49 tests ... OK`, NEXUS VALID.
+- 2026-12-01 Claude (T-024, ChatGPT's second #14 note): a successful fetch could still leave a stale origin/<branch> (remote deleted, no prune; or a narrow fetch config) and checkpoint called it pushed. Now the branch is checked with `git ls-remote` and the base is fetched by explicit refspec. Two regressions seen failing on the old code (`True is not false` x2), `Ran 44 tests ... OK`, NEXUS VALID.
+- 2026-11-30 Claude (T-024, HOLD from ChatGPT's #14 review): a failed fetch let `checkpoint` count the cached origin/<branch> as pushed. Now `remote_status` verified|cached|none; pushed and higher need a fetch that succeeded just now; handoff says UNVERIFIED. Regression seen failing on the old code (`True is not false`), now passing. Merged main (#13) into #14, no conflicts; restored the `## Waiting on Duff` heading my first C1 edit dropped.
+- 2026-11-30 Claude (T-024 C1, after Duff's scope tap): session-scoped leases, `checkpoint`/`checkpoints`, `bundle`/`resume`, handoff with full SHAs + LOCAL ONLY + last checkpoint, open-PR warning on claim; fixed handoff cutting the first letter off modified file names. 18 new tests seen failing on the old nexus.py (17 errors + 1 failure), now `Ran 41 tests ... OK`, `NEXUS VALID`; mutation checks (session check off, pushed check off) each fail tests. Real GitHub: claim T-024, checkpoint `pushed` 32f8355d7ae9c7130c5242aa9d47804201a212ce, heartbeat from session `someone-else` refused; bundle of an unpushed scratch commit 68fa2c6025690504e27e54499490851fe5ae1d66 (sha256 d9b680d6...f30d84c), clone deleted, fresh clone `checkpoints` listed both rows, `resume` rebuilt the exact head. studio-audit manual run https://github.com/duffpowell-commits/AI-nexus/actions/runs/46528087863 success; the cron still has 0 scheduled runs. Not merged: waits on Duff (AGENTS.md rule 7). Lease T-024 kept until merge.
+- 2026-11-30 Claude (review only, no code/rule/lease changes): `docs/harness/REVIEW_2026-11-30.md`. Re-ran 23 harness tests OK, NEXUS VALID, app 19 tests + build + smoke green on main 299f7cc. Found: active Rush/WRR/NOOT work has no task ids or leases; leases are per agent not per session (second `claude` session could heartbeat the first's lease); handoff has no full SHAs or verification level; studio-audit cron has 0 scheduled runs so T-019 can't close. Recommends milestone C1 Recoverable work (checkpoint, bundle/resume, session leases); waits on Duff's scope OK.
 - 2026-11-27 Claude (independent review of #10, T-019): harness + Nexus CI green on head 8d46dc2; 21 tests OK and NEXUS VALID re-run here. Mutation-tested the 4 new tests: they catch window edges, the n>=3 rule, unknown blockers and source mixing, but not abandoned/reverted counted as passes (test added). Fixed two measurement bugs the loop depends on: `bench` usd_per_pass summed estimates with invoices (now invoice-only, so it stays `-` until invoice rows exist), and `validate` let hand-written outcome rows through with a bad `result`, string `ci_first_try` or negative `review_blockers` (now rejected). 23 tests OK. Follow-ups, not blockers: `usage report` still prints one USD total across sources; improvement_report.py repeats bench logic (fold into `bench --as-of` later); scorecard rows 2-7 have no automated measure yet. Merge waits on Duff's OK (AGENTS.md rule 7).
 - 2026-11-27 ChatGPT: T-019, branch `chatgpt/harness-improvement-loop`. Added IMPROVEMENTS.md, read-only weekly scorecard and four focused unit tests (all passed locally); the 17 existing harness tests also passed, 21 total `OK`, and `nexus.py validate` printed `NEXUS VALID` against the fetched branch files. Both ledger files were comment-only: performance baseline unknown. Next: independent Claude review, full harness CI, Duff's merge approval if required; keep Rush as studio focus. Sunday ChatGPT audit is scheduled separately, recommendation-only. No game changes or live provider calls.
 - 2026-11-26 23:25 UTC Claude: #6 and #7 merged on Duff's OK; harness + Nexus CI green on main; first studio-audit run succeeded (all public repos cloned). T-001, T-009, T-018 marked done.
