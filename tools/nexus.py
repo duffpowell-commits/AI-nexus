@@ -522,22 +522,36 @@ def repo_state(repo, base_ref="origin/main", fetch=True):
 
     if not os.path.isdir(repo):
         raise NexusError(f"{repo}: not a directory")
+    has_origin = "origin" in g("remote").split()
     fetched = None
-    if fetch and "origin" in g("remote").split():
-        fetched = git("fetch", "--quiet", "--no-tags", "origin", cwd=repo, check=False).returncode == 0
+    if fetch and has_origin:
+        # Fetch the base branch by explicit refspec too, so a narrow remote.origin.fetch can't leave it stale.
+        specs = []
+        if base_ref.startswith("origin/"):
+            specs = [f"+refs/heads/{base_ref[7:]}:refs/remotes/{base_ref}"]
+        fetched = git("fetch", "--quiet", "--no-tags", "origin", *specs, cwd=repo, check=False).returncode == 0
     head = g("rev-parse", "--verify", "--quiet", "HEAD")
     if not head:
         raise NexusError(f"{repo}: no commits yet")
     branch = g("branch", "--show-current")
-    remote_head = g("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}") if branch else ""
+    cached = g("rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{branch}") if branch else ""
+    # The remote branch is read directly from origin (ls-remote), never from the local origin/<branch>
+    # copy, which survives a remote delete (no prune), a narrow fetch config and a failed fetch.
+    #   verified: origin answered and has the branch   missing: origin answered, no such branch
+    #   cached: origin unreachable, local copy shown    none: unreachable and no local copy
+    remote_head, remote_status = "", "none"
+    ls = git("ls-remote", "origin", f"refs/heads/{branch}", cwd=repo, check=False) \
+        if (fetch and has_origin and branch) else None
+    if ls is not None and ls.returncode == 0:
+        hits = [x.split("\t") for x in ls.stdout.splitlines() if x.endswith(f"\trefs/heads/{branch}")]
+        remote_head, remote_status = (hits[0][0], "verified") if hits else ("", "missing")
+    elif cached:
+        remote_head, remote_status = cached, "cached"
     base = g("merge-base", "HEAD", base_ref)
     dirty = [line[3:] for line in g("status", "--porcelain").splitlines() if line]
-    # Only a fetch that succeeded just now proves what GitHub has. Otherwise origin/<branch> is the
-    # last cached copy: shown, labelled `cached`, and never counted as pushed.
-    remote_status = "none" if not remote_head else ("verified" if fetched else "cached")
     return {"repo": _safe_url(g("config", "--get", "remote.origin.url")) or os.path.abspath(repo),
             "branch": branch, "head": head, "remote_head": remote_head, "remote_status": remote_status,
-            "base_ref": base_ref, "base": base,
+            "cached_remote_head": cached, "base_ref": base_ref, "base": base,
             "pushed": remote_status == "verified" and remote_head == head, "dirty": dirty,
             "fetched": fetched}
 
@@ -720,6 +734,16 @@ def handoff(repo_path, task=None, next_step=None, agent=None, with_checkpoint=Fa
     lines += [f"- Repo: {url or repo_path}", f"- Branch: `{branch}` at `{head}`"]
     if base:
         lines.append(f"- Base `{base_ref}`: `{base}`")
+    if fetched is not None and branch != "(detached)":
+        ls = git("ls-remote", "origin", f"refs/heads/{branch}", cwd=repo_path, check=False)
+        if ls.returncode == 0:
+            hits = [x.split("\t")[0] for x in ls.stdout.splitlines() if x.endswith(f"\trefs/heads/{branch}")]
+            if not hits:
+                lines.append(f"- Remote `{branch}`: **missing on origin** (deleted or never pushed)")
+            elif hits[0] == head:
+                lines.append(f"- Remote `{branch}`: `{hits[0]}` = HEAD (verified on origin)")
+            else:
+                lines.append(f"- Remote `{branch}`: `{hits[0]}` != HEAD (verified on origin)")
     if fetched is False:
         lines.append("- Fetch FAILED: ahead/behind below may be stale")
     ahead = "0"

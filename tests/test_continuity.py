@@ -162,6 +162,41 @@ class Checkpoints(unittest.TestCase):
         self.assertIn("Fetch FAILED", out)
         self.assertIn("cached", out)
 
+    def test_remote_branch_deleted_after_push_is_not_pushed(self):
+        head = self.p.commit("b.txt")
+        self.p.push()
+        other = self.p.clone("proj-deleter")
+        sh("git", "push", "-q", "origin", "--delete", "feat/x", cwd=other)
+        # A plain fetch (no prune) succeeds and keeps the stale origin/feat/x == head.
+        row = nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S")
+        self.assertTrue(row["fetched"])
+        self.assertEqual(row["cached_remote_head"], head)
+        self.assertEqual(row["remote_status"], "missing")
+        self.assertEqual(row["remote_head"], "")
+        self.assertFalse(row["pushed"])
+        self.assertEqual(row["level"], "local")
+        self.assertIn("missing on origin", nexus.handoff(self.p.work))
+
+    def test_narrow_fetch_config_cannot_hide_a_moved_remote_branch(self):
+        head = self.p.commit("b.txt")
+        self.p.push()
+        sh("git", "config", "remote.origin.fetch", "+refs/heads/main:refs/remotes/origin/main", cwd=self.p.work)
+        other = self.p.clone("proj-mover")
+        sh("git", "checkout", "-q", "feat/x", cwd=other)
+        write(os.path.join(other, "z.txt"), "z")
+        sh("git", "add", "z.txt", cwd=other)
+        sh("git", *GIT_ID, "commit", "-qm", "moved", cwd=other)
+        sh("git", "push", "-q", "origin", "feat/x", cwd=other)
+        moved = git_out("rev-parse", "HEAD", cwd=other)
+        row = nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S")
+        self.assertTrue(row["fetched"])
+        self.assertEqual(row["cached_remote_head"], head)  # the stale local copy
+        self.assertEqual(row["remote_head"], moved)        # what origin really has
+        self.assertEqual(row["remote_status"], "verified")
+        self.assertFalse(row["pushed"])
+        with self.assertRaisesRegex(nexus.NexusError, "pushed and clean"):
+            nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S", level="pushed")
+
     def test_credentials_never_land_in_a_checkpoint(self):
         sh("git", "remote", "set-url", "--push", "origin", self.p.origin, cwd=self.p.work)
         sh("git", "config", "remote.origin.url", "https://user:tok123@example.invalid/x.git", cwd=self.p.work)

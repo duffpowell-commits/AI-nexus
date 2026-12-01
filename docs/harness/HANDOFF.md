@@ -38,8 +38,10 @@ Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes
   A second session of the same agent is refused. To resume a dead workspace's live lease, pass its id (`locks` shows it).
 - `handoff --task T-xxx` prints full SHAs, the base, a LOCAL ONLY warning and the last checkpoint.
 - `claim` lists open PRs that mention the task (needs `gh`; says "skipped" otherwise).
-- Remote state is `verified` only when a fetch succeeded just now. If the fetch fails, origin/<branch> is shown as
-  `cached`, the checkpoint is `local`, and `pushed`+ levels are refused (handoff says UNVERIFIED).
+- The remote branch is read straight from origin (`git ls-remote`), never from the local `origin/<branch>` copy:
+  `verified` (origin has it), `missing` (deleted or never pushed), `cached` (origin unreachable; local copy shown),
+  `none`. Only `verified` with remote = HEAD counts as pushed; `cached_remote_head` records the local copy.
+  The base branch is fetched by explicit refspec, so a narrow fetch config can't leave it stale.
 
 ## Waiting on Duff
 - T-016 Rush M1 verdict by Dec 1: play one service on the APK, then keep or park it (kill criteria in Rush docs/PITCH.md).
@@ -73,6 +75,7 @@ Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes
 - Game repos' Claude guard blocks force pushes; `takeover`/`release` use `--force-with-lease` on lease refs here only.
 
 ## Log (newest first)
+- 2026-12-01 Claude (T-024, ChatGPT's second #14 note): a successful fetch could still leave a stale origin/<branch> (remote deleted, no prune; or a narrow fetch config) and checkpoint called it pushed. Now the branch is checked with `git ls-remote` and the base is fetched by explicit refspec. Two regressions seen failing on the old code (`True is not false` x2), `Ran 44 tests ... OK`, NEXUS VALID.
 - 2026-11-30 Claude (T-024, HOLD from ChatGPT's #14 review): a failed fetch let `checkpoint` count the cached origin/<branch> as pushed. Now `remote_status` verified|cached|none; pushed and higher need a fetch that succeeded just now; handoff says UNVERIFIED. Regression seen failing on the old code (`True is not false`), now passing. Merged main (#13) into #14, no conflicts; restored the `## Waiting on Duff` heading my first C1 edit dropped.
 - 2026-11-30 Claude (T-024 C1, after Duff's scope tap): session-scoped leases, `checkpoint`/`checkpoints`, `bundle`/`resume`, handoff with full SHAs + LOCAL ONLY + last checkpoint, open-PR warning on claim; fixed handoff cutting the first letter off modified file names. 18 new tests seen failing on the old nexus.py (17 errors + 1 failure), now `Ran 41 tests ... OK`, `NEXUS VALID`; mutation checks (session check off, pushed check off) each fail tests. Real GitHub: claim T-024, checkpoint `pushed` 32f8355d7ae9c7130c5242aa9d47804201a212ce, heartbeat from session `someone-else` refused; bundle of an unpushed scratch commit 68fa2c6025690504e27e54499490851fe5ae1d66 (sha256 d9b680d6...f30d84c), clone deleted, fresh clone `checkpoints` listed both rows, `resume` rebuilt the exact head. studio-audit manual run https://github.com/duffpowell-commits/AI-nexus/actions/runs/46528087863 success; the cron still has 0 scheduled runs. Not merged: waits on Duff (AGENTS.md rule 7). Lease T-024 kept until merge.
 - 2026-11-30 Claude (review only, no code/rule/lease changes): `docs/harness/REVIEW_2026-11-30.md`. Re-ran 23 harness tests OK, NEXUS VALID, app 19 tests + build + smoke green on main 299f7cc. Found: active Rush/WRR/NOOT work has no task ids or leases; leases are per agent not per session (second `claude` session could heartbeat the first's lease); handoff has no full SHAs or verification level; studio-audit cron has 0 scheduled runs so T-019 can't close. Recommends milestone C1 Recoverable work (checkpoint, bundle/resume, session leases); waits on Duff's scope OK.
