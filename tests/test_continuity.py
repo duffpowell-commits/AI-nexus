@@ -196,6 +196,9 @@ class Checkpoints(unittest.TestCase):
         self.assertFalse(row["pushed"])
         with self.assertRaisesRegex(nexus.NexusError, "pushed and clean"):
             nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S", level="pushed")
+        out = nexus.handoff(self.p.work)
+        self.assertIn("!= HEAD (verified on origin)", out)
+        self.assertIn("NOT HEAD", out)
 
     def test_credentials_never_land_in_a_checkpoint(self):
         sh("git", "remote", "set-url", "--push", "origin", self.p.origin, cwd=self.p.work)
@@ -214,6 +217,36 @@ class Checkpoints(unittest.TestCase):
         self.assertIn(f"Base `origin/main`: `{self.p.main_sha}`", out)
         self.assertIn(f"Last checkpoint: pushed `{head}`", out)
         self.assertIn("LOCAL ONLY", out)
+
+
+class ReleasedLeases(unittest.TestCase):
+    def setUp(self):
+        self.sb = Sandbox()
+        self.sb.tasks([task("T-001")])
+        self.p = Project(self.sb.dir)
+        nexus.claim("T-001", "claude", session="S", branch="feat/x")
+        self.head = self.p.commit("b.txt")
+        self.p.push()
+        nexus.checkpoint("T-001", "claude", repo=self.p.work, session="S", note="before release")
+        self.assertTrue(nexus.release("T-001", "claude", session="S"))
+
+    def tearDown(self):
+        self.sb.close()
+
+    def test_heartbeat_cannot_revive_a_released_lease(self):
+        with self.assertRaisesRegex(nexus.NexusError, "released"):
+            nexus.heartbeat("T-001", "claude", session="S")
+        nexus.claim("T-001", "codex", session="C")  # still free for anyone
+
+    def test_new_claim_after_release_keeps_checkpoints(self):
+        nexus.claim("T-001", "codex", session="C")
+        self.assertEqual([r["note"] for r in nexus.checkpoints("T-001")], ["before release"])
+        nexus.checkpoint("T-001", "codex", repo=self.p.work, session="C", note="after")
+        self.assertEqual([r["note"] for r in nexus.checkpoints("T-001")], ["before release", "after"])
+
+    def test_takeover_after_release_keeps_checkpoints(self):
+        nexus.takeover("T-001", "codex", session="C")
+        self.assertEqual(len(nexus.checkpoints("T-001")), 1)
 
 
 class Handoff(unittest.TestCase):
@@ -256,6 +289,18 @@ class Bundles(unittest.TestCase):
         branch, _ = nexus.resume(self.out, repo=other)
         self.assertEqual(branch, "feat/x")
         self.assertEqual(git_out("rev-parse", "refs/heads/feat/x", cwd=other), self.head)
+
+    def test_bundle_reports_why_it_was_not_recorded(self):
+        m, recorded = nexus.bundle("T-001", "claude", repo=self.p.work, out=self.out, session="WRONG")
+        self.assertFalse(recorded)
+        self.assertIn("session S", m["not_recorded"])
+
+    def test_resume_is_idempotent_when_branch_already_at_head(self):
+        nexus.bundle("T-001", "claude", repo=self.p.work, out=self.out, session="S")
+        other = self.p.clone("proj-other")
+        nexus.resume(self.out, repo=other)
+        branch, _ = nexus.resume(self.out, repo=other)
+        self.assertEqual(git_out("rev-parse", f"refs/heads/{branch}", cwd=other), self.head)
 
     def test_tampered_bundle_is_rejected(self):
         nexus.bundle("T-001", "claude", repo=self.p.work, out=self.out, session="S")

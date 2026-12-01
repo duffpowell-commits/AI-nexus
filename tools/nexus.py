@@ -359,6 +359,9 @@ def heartbeat(task, agent, minutes=DEFAULT_LEASE_MIN, note=None, session=None):
     if not held:
         raise NexusError(f"{task} has no lease; claim it first")
     cur = read_lease(task, held)
+    if cur.get("released"):
+        # Extending a released lease would hide the task from `locks` yet block claim/takeover.
+        raise NexusError(f"{task}'s lease was released; claim it again first")
     _check_holder(task, cur, agent, session_id(session))
     new = dict(cur, expires_at=iso(now() + dt.timedelta(minutes=minutes)))
     if note is not None:
@@ -648,8 +651,13 @@ def bundle(task, agent, repo=".", out=None, session=None, base_ref="origin/main"
                    tests=m["tests"], evidence=f"bundle sha256 {m['sha256']}", note=os.path.basename(out))
         _append_checkpoint(task, held, cur, row, DEFAULT_LEASE_MIN)
         return m, True
-    except NexusError:
-        return m, False  # offline is why bundles exist; the manifest still has everything
+    except NexusError as e:
+        # Offline is why bundles exist; the manifest still has everything. Say why, though.
+        m["not_recorded"] = str(e)
+        with open(out + ".json", "w", encoding="utf-8") as f:
+            json.dump(m, f, indent=2)
+            f.write("\n")
+        return m, False
 
 
 def resume(bundle_path, repo=".", branch=None, manifest=None):
@@ -734,10 +742,12 @@ def handoff(repo_path, task=None, next_step=None, agent=None, with_checkpoint=Fa
     lines += [f"- Repo: {url or repo_path}", f"- Branch: `{branch}` at `{head}`"]
     if base:
         lines.append(f"- Base `{base_ref}`: `{base}`")
+    remote_verified = None  # sha on origin ("" = missing), None = not checked/unreachable
     if fetched is not None and branch != "(detached)":
         ls = git("ls-remote", "origin", f"refs/heads/{branch}", cwd=repo_path, check=False)
         if ls.returncode == 0:
             hits = [x.split("\t")[0] for x in ls.stdout.splitlines() if x.endswith(f"\trefs/heads/{branch}")]
+            remote_verified = hits[0] if hits else ""
             if not hits:
                 lines.append(f"- Remote `{branch}`: **missing on origin** (deleted or never pushed)")
             elif hits[0] == head:
@@ -753,8 +763,22 @@ def handoff(repo_path, task=None, next_step=None, agent=None, with_checkpoint=Fa
         lines.append(f"- Upstream `{upstream}`: {ahead} ahead, {behind} behind{cached}")
     else:
         lines.append("- Upstream: none (branch never pushed: push it before you stop)")
-    if fetched is False:
-        lines.append("- **UNVERIFIED**: fetch failed, so nothing here is confirmed on GitHub. Retry, or run `nexus.py bundle`.")
+    # The verified origin SHA wins over @{upstream} counts, which a narrow fetch config can leave stale.
+    if remote_verified == "":
+        lines.append("- **LOCAL ONLY**: this branch is not on GitHub. Push, or run `nexus.py bundle`.")
+    elif remote_verified:
+        if remote_verified != head:
+            behind_only = git("merge-base", "--is-ancestor", remote_verified, head, cwd=repo_path,
+                              check=False).returncode == 0
+            if behind_only:
+                n = g("rev-list", "--count", f"{remote_verified}..HEAD")
+                lines.append(f"- **LOCAL ONLY**: {n} commit(s) here are not on GitHub (it has `{remote_verified[:12]}`). "
+                             "Push, or run `nexus.py bundle`.")
+            else:
+                lines.append(f"- **NOT HEAD**: GitHub has `{remote_verified[:12]}`, this clone is at `{head[:12]}` "
+                             "(diverged or behind). Fetch it explicitly and compare before pushing.")
+    elif fetched is False or (fetched is not None and branch != "(detached)"):  # ls-remote did not answer
+        lines.append("- **UNVERIFIED**: GitHub could not be reached, so nothing here is confirmed there. Retry, or run `nexus.py bundle`.")
     elif not upstream or ahead not in ("0", "?"):
         lines.append("- **LOCAL ONLY**: commits here are not on GitHub. Push, or run `nexus.py bundle`.")
     if dirty:
@@ -997,8 +1021,11 @@ def main(argv=None):
             print(f"  base {m['base']}\n  head {m['head']}\n  sha256 {m['sha256']} ({m['bytes']} bytes)")
             print(f"  manifest {os.path.abspath(out)}.json; hand BOTH files to the next session: "
                   f"nexus.py resume <bundle> --repo <clone>")
-            print("  recorded on the lease ref" if recorded else "  NOT recorded on the lease ref (offline?): "
-                  "the manifest is the only record, keep it with the bundle")
+            if recorded:
+                print("  recorded on the lease ref")
+            else:
+                print(f"  NOT recorded on the lease ref: {m.get('not_recorded', '?')}")
+                print("  the manifest is the only record; keep it with the bundle")
             return 0
         if a.cmd == "resume":
             target, m = resume(a.bundle, a.repo, a.branch, a.manifest)
