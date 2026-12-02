@@ -458,6 +458,26 @@
       ],
       "approval": "AI-nexus AGENTS.md rule 7: merges need Duff's explicit OK",
       "note": "Scope approved by Duff 2026-11-30 (tap: 'Recoverable work'). Plan: docs/harness/REVIEW_2026-11-30.md section 5. PROTOCOL wording that makes these mandatory is a separate PR for Duff's OK."
+    },
+    {
+      "id": "T-025",
+      "title": "Lethemoor build 247 physical-feedback pass: oil economy, hook fights back, READ LETTER, floor/hands/thrall previews",
+      "repo": "lethemoor",
+      "milestone": "M1",
+      "priority": "P0",
+      "status": "doing",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Deterministic newcomer+expert sweep vs build 247 with parity cell; new rule tests seen failing once; tools/test.sh all pass; capture ART PASS + READ PASS",
+        "Exact-head CI green with a signed APK artifact; fresh-eyes PASS on the head",
+        "Duff's physical Android acceptance checklist (docs/FEEDBACK_PASS_247.md) passed on the S26 Ultra"
+      ],
+      "approval": "Duff reviews before merge or publish (his Dec 2 brief)",
+      "note": "Duff's Dec 2 brief (physical playtest of build 247, PR #86 head cf6145d). Lethemoor stays paused otherwise; this pass only. Branch claude/lethemoor-feedback-pass-qq5n4r."
     }
   ]
 }
