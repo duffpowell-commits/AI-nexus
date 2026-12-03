@@ -3,7 +3,7 @@
   "agent": "claude",
   "session": "s-e35833066f5d",
   "branch": "proto/cain-forms-v5",
-  "note": "v5 mesh built (4974 tris), shadow/face/organic done; full proof run in progress",
+  "note": "Draft PR hunter#43 (branch ccr-7c089055-iieth6, d6f5479): v5 model, shadow lead, organic demon; proto/test/autoplay PASS. Waiting on Duff's visual + S26 test and fresh-eyes. Handoff in hunter docs/proto/CAIN_FORMS.md.",
   "claimed_at": "2026-12-03T12:55:51Z",
-  "expires_at": "2026-12-03T17:26:39Z"
+  "expires_at": "2026-12-03T15:43:46Z"
 }
