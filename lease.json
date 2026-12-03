@@ -1,0 +1,9 @@
+{
+  "task": "HUNTER-RIG-001",
+  "agent": "claude",
+  "session": "s-e35833066f5d",
+  "branch": "proto/cain-forms-v5",
+  "note": "Cain v5 visual refinement (hunter); not in tasks.json, claimed via PROTOCOL s6 ref",
+  "claimed_at": "2026-12-03T12:55:51Z",
+  "expires_at": "2026-12-03T16:55:51Z"
+}
