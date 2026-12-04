@@ -1,3 +1,11 @@
+# SIX-LANE PILOT — 2026-12-04 12:22 UTC owner approval
+
+Owner authorized a seven-day pilot expanding up to six active builder lanes, conditional on confirmed nonoverlap, legitimate leases, dependencies, existing repository rules and independent reviewer capacity. Until those conditions are verified, retain three active builders. Independent read-only reviews are tracked separately; frozen candidates remain immutable. No protected rule change or repository-specific exception is implied.
+
+Planned Claude: WRR month prep (existing #255), frozen WRR artifact QA (read-only, not a second WRR writer), Hunter visual prototype #43. Planned Codex: Spa Day #2 generic reconnect QA, generic mobile presentation (wait for accepted baseline and separately scoped approval), Foxboard #19 fresh-evidence follow-up. Respect prior assignments and existing release gates. Current exact heads unchanged at 12:25 UTC; no new builder ACK verified. Expired public locks are not proof of an available slot. Hourly Codex :10 UTC coordination requested, actual enablement unverified. Report actual claims, evidence and blockers on existing PR/ledger. No changes to private data, spending, releases or protected rules. Measure completed milestones, review waiting and rework; revert to three if quality or overlap worsens.
+
+---
+
 # CURRENT DISPATCH CHECKPOINT — 2026-12-04 12:04 UTC
 
 This dated checkpoint supersedes stale task descriptions below for work selection, not repository rules. The private studio board remains live coordination; GitHub is the builder-readable fallback. Read current PR heads and verify leases before acting. No fourth builder lane, no duplicate claims, no protected gate or approval changes.
