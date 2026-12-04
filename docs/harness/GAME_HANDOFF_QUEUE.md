@@ -1,3 +1,15 @@
+# CURRENT DISPATCH CHECKPOINT — 2026-12-04 12:04 UTC
+
+This dated checkpoint supersedes stale task descriptions below for work selection, not repository rules. The private studio board remains live coordination; GitHub is the builder-readable fallback. Read current PR heads and verify leases before acting. No fourth builder lane, no duplicate claims, no protected gate or approval changes.
+
+- WRR: freeze #254 exact 2c8c555ff1a593087058f7e07a1a8b8cb22df018 (build1462) for independent normal-input full-day and S26 settings checks. #255 exact 42f78af17d00bc8d9fef0b6786f0e95723d70175 completed builder month-prep audit, pending independent review. Design-only follow-up: 25–40% quiet days target, roughly 3:2 positive/negative, separate optional shift income proposal (main shift $72 unchanged), configurable month, day30 self-contained arc with future continuation/fresh run. No runtime integration, save changes or protected grill gate change.
+- Spa Day: #2 5163d403d91f6d0f002c451c50e62248322c8778 frozen. Codex assigned generic mobile co-play/reconnect QA; do not duplicate. Only generic assets in public repo, no personal data or paid services. Builder claims another distinct approved task only after lease verification.
+- Hunter: #43 d6f5479fdea2ce556b92a6a1204787ca1550f1e2 visual review: four silhouettes and tutorial readability pass screenshot inspection; human facial proportions and eyes need refinement, two-line portrait caption clearance unverified. Scoped visual/UX work only, preserve existing mechanics and saves.
+- Rush #63 fe1daef75548d67b4b60e76fda21aa29664242e0 and Foxboard #19 03035bbb38bf7266a63db0684a327a65af362dbd frozen for independent review. Rush owner approved itch update only after required reviews/gates. Do not merge/release from this checkpoint.
+- Claude builder hourly :01 reported by Duet; Vig checks :25/:55. Duet can read/append private board but cannot access GitHub or dispatch unattended. Builder should record an attributed ACK, exact head, lease, tests, blocker and next step in its existing PR/ledger. Do not invent a successful scheduled run or bypass approval prompts.
+
+---
+
 # Game coding handoff queue — Dec 1, 2026
 
 These are copy-ready briefs for Claude. Read the current target repo rules, queue, and handoff, fetch current main and check for an existing live lease or active equivalent candidate before starting; do not duplicate work. If a cited PR is already superseded, reconcile it first. Each task is an isolated PR with exact-head CI, actual independent review, artifact links and updated handoff. Preserve approved art, saves, signing, package IDs and URLs. No paid assets, publishing or rule changes without applicable owner approval. The studio aims for 10/10 based on actual play, not assumed ratings.
