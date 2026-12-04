@@ -1,3 +1,9 @@
+# Session restart
+
+Read [STUDIO_MEMORY.md](STUDIO_MEMORY.md) first for durable context, source map and checkpoint recovery. This dated queue remains the current builder-readable fallback. Follow repo-specific rules and verify actual leases.
+
+---
+
 # REVIEWER PILOT — 2026-12-04 13:49 UTC
 
 Dec 4 13:49 UTC | OWNER ASSIGNMENT TORQUE-REVIEW-001: Torque reportedly has GitHub access; pilot independent gameplay/mobile usability reviewer, not builder. Owner given setup prompt for one hourly :40 UTC check if supported. Verify access and actual schedule/ACK, not assumed. One unclaimed frozen review at a time; prioritize WRR #254 normal-input full day (Blitzo partial only), Rush #63 mobile visual readability or Spa #2 generic two-client co-play if assigned, avoid duplicate reviews. Exact artifact provenance, real input, coverage, screenshot and PASS/FAIL/PARTIAL/BLOCKED; no score without play, no editing/merge/release/spending/access/gate changes. Report in PR or owner-relayed packet if inaccessible; no personal assets. Vig verifies outcomes at existing checks.
