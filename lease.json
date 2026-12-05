@@ -5,5 +5,6 @@
   "branch": "codex/rush-pending-walk",
   "note": "checkpoint pushed 7c8900391635: Rush draft #64 frozen for independent real-time mobile review; 8 exact-code pending/arrival captures.",
   "claimed_at": "2026-12-05T15:57:00Z",
-  "expires_at": "2026-12-05T18:01:04Z"
+  "expires_at": "2026-12-05T16:01:06Z",
+  "released": true
 }
