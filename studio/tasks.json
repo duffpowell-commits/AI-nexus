@@ -458,6 +458,25 @@
       ],
       "approval": "AI-nexus AGENTS.md rule 7: merges need Duff's explicit OK",
       "note": "Scope approved by Duff 2026-11-30 (tap: 'Recoverable work'). Plan: docs/harness/REVIEW_2026-11-30.md section 5. PROTOCOL wording that makes these mandatory is a separate PR for Duff's OK."
+    },
+    {
+      "id": "T-027",
+      "title": "Rush #63: distinguish current station from pending walk",
+      "repo": "Rush",
+      "milestone": "Rush station assignment readability",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "From frozen Rush #63 head fe1daef75548d67b4b60e76fda21aa29664242e0, prepare a separate presentation-only candidate. Show the current station with a solid line and the pending destination with a visibly dashed line until arrival. Keep cook initials and FIRE, RUN and DONE/no-moves labels readable.",
+        "Preserve input, turn cost, timing, economy, saves and game mechanics. Record passing tools/test.sh and tools/autoplay.sh and exact-head CI.",
+        "Provide 390px normal and high-contrast evidence including large text, multiple cooks, pending walk, arrival and a busy PASS. Record independent normal-input readability review on the exact candidate."
+      ],
+      "note": "Scope and review evidence: https://github.com/duffpowell-commits/Rush/pull/63#issuecomment-7425142435"
     }
   ]
 }
