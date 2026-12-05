@@ -549,6 +549,24 @@
         "Report both directions of outfit and movement updates, reconnect and reload identity evidence, distinguishing browser automation from human play."
       ],
       "note": "Test-only branch. Preserve the prototype owner, source and review gates. Source: https://github.com/duffpowell-commits/spa-day/issues/1"
+    },
+    {
+      "id": "T-032",
+      "title": "WRR: seal completed November prototype state",
+      "repo": "duffquest",
+      "milestone": "Month prototype correctness",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "From #256 at 4a1d79b, reproduce post-gala mutation before correcting the pure month module. Completed state and ending must survive repeated morning, choice, extra shift and end-day calls across a JSON reload.",
+        "Preserve the day 30 gala, fixed $72 ordinary shifts, existing extra-shift policy, event pacing, seed determinism and playable fresh runs. Run the module suite and obtain independent exact-head review before integration."
+      ],
+      "note": "Reproduction: https://github.com/duffpowell-commits/duffquest/pull/256#issuecomment-7444918862"
     }
   ]
 }
