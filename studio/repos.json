@@ -12,6 +12,7 @@
   ],
   "sync_dirs": ["standards"],
   "repos": [
+    {"name": "spa-day", "role": "game", "visibility": "public", "state": "prototype", "depends_on": []},
     {"name": "AI-nexus", "role": "orchestration", "visibility": "public", "state": "active", "rank": 0,
      "owns": ["studio task queue", "task leases", "agent registry", "usage + outcome ledgers", "studio audit", "shared AI protocol"],
      "depends_on": []},
