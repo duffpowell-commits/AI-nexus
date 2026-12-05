@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-59158b42b650",
   "branch": "codex/wrr-month-fold",
-  "note": "Fold independently passed terminal guard into separate #256 candidate; address reviewer test/CI notes.",
+  "note": "checkpoint ci-exact 69831cd22ef0",
   "claimed_at": "2026-12-05T21:55:58Z",
-  "expires_at": "2026-12-05T23:55:58Z"
+  "expires_at": "2026-12-06T00:00:15Z"
 }
