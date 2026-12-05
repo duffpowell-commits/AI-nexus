@@ -3,8 +3,7 @@
   "agent": "codex",
   "session": "codex-studio-builder",
   "branch": "codex/rush-pending-walk",
-  "note": "checkpoint pushed 8e5577101b8a: Blitzo follow-up: offset and clipped dashes, synchronized arrival chip, busy and pass layout. Independent normal-input recheck requested.",
-  "claimed_at": "2026-12-05T18:55:54Z",
-  "expires_at": "2026-12-05T19:01:58Z",
-  "released": true
+  "note": "PASS urgency and mobile geometry follow-up",
+  "claimed_at": "2026-12-05T20:02:47Z",
+  "expires_at": "2026-12-05T22:02:47Z"
 }
