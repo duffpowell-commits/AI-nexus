@@ -586,6 +586,25 @@
         "Exercise ordinary controls and narrow/large-text presentation, run module and runtime regressions, and request independent exact-head review before further integration."
       ],
       "note": "First separately reviewable runtime slice. No second payroll or production release."
+    },
+    {
+      "id": "T-034",
+      "title": "Rush: keep NEXT arrivals and Settings PACE readable on narrow screens",
+      "repo": "Rush",
+      "milestone": "Build 163 mobile accessibility",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On an isolated branch from build 163 at a5a8d49ad8ad0715356aaad9798470f14edbd754, show all three ordered NEXT entries with dish or BIG table identity and arrival times, and show the complete PACE row on opening Settings with DONE and lower options accessible.",
+        "Verify 360px and 390px screens at normal and large text, with and without high contrast. Preserve input, urgency, gameplay, economy, saves and protected rules.",
+        "Run Rush tests and autoplay, obtain exact-head CI and independent normal-input review. Keep #64 frozen during Torque’s review and T-028 separate."
+      ],
+      "note": "Independent QA: https://github.com/duffpowell-commits/Rush/pull/64#issuecomment-7447163213"
     }
   ]
 }
