@@ -1,10 +1,9 @@
 {
   "task": "T-027",
   "agent": "codex",
-  "session": "vig-rush-t027",
+  "session": "codex-studio-builder",
   "branch": "codex/rush-pending-walk",
-  "note": "checkpoint pushed 7c8900391635: Rush draft #64 frozen for independent real-time mobile review; 8 exact-code pending/arrival captures.",
-  "claimed_at": "2026-12-05T15:57:00Z",
-  "expires_at": "2026-12-05T16:01:06Z",
-  "released": true
+  "note": "Reproduce build 160 regression and correct station-anchor assertions in Rush PR 64",
+  "claimed_at": "2026-12-05T17:58:14Z",
+  "expires_at": "2026-12-05T19:58:14Z"
 }
