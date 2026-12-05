@@ -3,8 +3,7 @@
   "agent": "codex",
   "session": "codex-studio-builder",
   "branch": "codex/rush-pending-walk",
-  "note": "checkpoint pushed 4ed07bc3cf9c: Rush #64 4ed07bc corrects geometry assertions. Independent normal-input review requested; hosted workflow pending.",
-  "claimed_at": "2026-12-05T17:58:14Z",
-  "expires_at": "2026-12-05T18:02:48Z",
-  "released": true
+  "note": "Blitzo normal-input follow-up",
+  "claimed_at": "2026-12-05T18:55:54Z",
+  "expires_at": "2026-12-05T20:55:54Z"
 }
