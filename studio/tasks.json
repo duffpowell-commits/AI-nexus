@@ -479,6 +479,24 @@
       "note": "Scope and review evidence: https://github.com/duffpowell-commits/Rush/pull/63#issuecomment-7425142435"
     },
     {
+      "id": "T-028",
+      "title": "Rush: optional 86 It ingredient-shortage special service",
+      "repo": "Rush",
+      "milestone": "Rush optional special service",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent actual-play, phone and readability clearance for the station correction, claim the registered task and prepare a separate optional service draft. Show the affected dish and both consequences before the choice: drop the dish and its earnings, or briefly assign a cook to restock.",
+        "Demonstrate both choices through normal controls, deterministic replay and a finishable shortage. Check mobile touch, large text and high contrast. Obtain independent review on the exact candidate.",
+        "Preserve the ordinary campaign, economy, existing prices, grades, routing and saves. Keep rotating offers, specialization and cosmetic rewards separate. No integration or release from this registration."
+      ]
+    },
+    {
       "id": "T-029",
       "title": "WRR: large-text walking hint and Pass ticket heading",
       "repo": "duffquest",
