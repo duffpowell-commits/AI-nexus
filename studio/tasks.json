@@ -532,6 +532,23 @@
         "Attach exact-head tests, autoplay, visual fixtures, green CI and independent review."
       ],
       "note": "Hunter #42 at 7edf744dd410884eaafd1652f1e6d23d72f776dc changes scripts/subs.gd. Coordinate with its owner and confirm file availability before claiming implementation. Keep the #43 face candidate at c5bacce34b641bc43144a22373361e24a2bd717e under separate review."
+    },
+    {
+      "id": "T-031",
+      "title": "Spa Day generic two-browser room QA",
+      "repo": "spa-day",
+      "milestone": "Prototype QA",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Exercise PR #2 at 5163d403d91f6d0f002c451c50e62248322c8778 using artifact 15765440596, two isolated mobile browser contexts and the disposable hosted CI backend.",
+        "Report both directions of outfit and movement updates, reconnect and reload identity evidence, distinguishing browser automation from human play."
+      ],
+      "note": "Test-only branch. Preserve the prototype owner, source and review gates. Source: https://github.com/duffpowell-commits/spa-day/issues/1"
     }
   ]
 }
