@@ -513,6 +513,25 @@
         "Preserve input, scoring, fixed $72 pay and save identity. Verify at 390px, run the game tests and exact-head CI, then hand off for independent review."
       ],
       "note": "Source: https://github.com/duffpowell-commits/duffquest/pull/254#pullrequestreview-6204253103"
+    },
+    {
+      "id": "T-030",
+      "title": "Hunter responsive subtitle placement",
+      "repo": "hunter",
+      "milestone": "Subtitle accessibility",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Capture ordinary two-line speech at 390x844, 360x800 and 360x640. Check panel and glyph bounds inside the safe area, legibility on bright and dark scenes, and clearance from HUD text, touch labels and buttons.",
+        "Verify text-scale and high-contrast settings, mirrored controls, subtitle toggle and cue behavior. Preserve existing story, four forms, controls, saves and rules.",
+        "Attach exact-head tests, autoplay, visual fixtures, green CI and independent review."
+      ],
+      "note": "Hunter #42 at 7edf744dd410884eaafd1652f1e6d23d72f776dc changes scripts/subs.gd. Coordinate with its owner and confirm file availability before claiming implementation. Keep the #43 face candidate at c5bacce34b641bc43144a22373361e24a2bd717e under separate review."
     }
   ]
 }
