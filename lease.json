@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-e64c717dac30",
   "branch": "codex/wrr-first-morning",
-  "note": "checkpoint pushed 901378a448d6: Exact head 901378a, morning artifact-only hosted verification running.",
+  "note": "checkpoint ci-exact 901378a448d6: Build 1477, exact push and PR CI green, web 15958517939; independent play requested on #260.",
   "claimed_at": "2026-12-05T22:45:33Z",
-  "expires_at": "2026-12-06T00:46:32Z"
+  "expires_at": "2026-12-06T01:16:02Z"
 }
