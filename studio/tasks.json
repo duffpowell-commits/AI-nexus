@@ -605,6 +605,23 @@
         "Run Rush tests and autoplay, obtain exact-head CI and independent normal-input review. Keep #64 frozen during Torque’s review and T-028 separate."
       ],
       "note": "Independent QA: https://github.com/duffpowell-commits/Rush/pull/64#issuecomment-7447163213"
+    },
+    {
+      "id": "T-035",
+      "title": "Reconcile the Foxboard PBR Texture Studio with main",
+      "repo": "Foxboard",
+      "milestone": "Texture Studio QA",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Preserve #10's texture editor, regenerate derived site files from current main, and verify compatibility with the exact #19 inspector head in an isolated rehearsal.",
+        "Use pinned local Three.js and original fixtures to reproduce touch import, paint/undo and embedded GLB export/reimport. Record device coverage and independent review."
+      ],
+      "note": "Source: https://github.com/duffpowell-commits/Foxboard/pull/10 . Coordinate with #19 and preserve its independent inspector ownership. No merge or publication."
     }
   ]
 }
