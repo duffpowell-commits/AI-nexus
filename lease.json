@@ -5,5 +5,6 @@
   "branch": "codex/wrr-large-text-layout",
   "note": "checkpoint ci-exact a05f8f8e3727: Frozen build 1471: test, web and APK passed on a05f8f8. Artifacts 15952325850 web, 15952420368 Android. Independent play required.",
   "claimed_at": "2026-12-05T19:58:27Z",
-  "expires_at": "2026-12-05T22:32:10Z"
+  "expires_at": "2026-12-05T20:32:25Z",
+  "released": true
 }
