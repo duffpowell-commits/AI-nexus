@@ -477,6 +477,24 @@
         "Provide 390px normal and high-contrast evidence including large text, multiple cooks, pending walk, arrival and a busy PASS. Record independent normal-input readability review on the exact candidate."
       ],
       "note": "Scope and review evidence: https://github.com/duffpowell-commits/Rush/pull/63#issuecomment-7425142435"
+    },
+    {
+      "id": "T-029",
+      "title": "WRR: large-text walking hint and Pass ticket heading",
+      "repo": "duffquest",
+      "milestone": "Full-day accessibility",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On a separate candidate from #254 at 2c8c555, keep wrapped walking hints clear of MOVE and the full Pass heading clear of Step away at phone width with large text.",
+        "Preserve input, scoring, fixed $72 pay and save identity. Verify at 390px, run the game tests and exact-head CI, then hand off for independent review."
+      ],
+      "note": "Source: https://github.com/duffpowell-commits/duffquest/pull/254#pullrequestreview-6204253103"
     }
   ]
 }
