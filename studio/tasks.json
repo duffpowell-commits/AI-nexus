@@ -567,6 +567,25 @@
         "Preserve the day 30 gala, fixed $72 ordinary shifts, existing extra-shift policy, event pacing, seed determinism and playable fresh runs. Run the module suite and obtain independent exact-head review before integration."
       ],
       "note": "Reproduction: https://github.com/duffpowell-commits/duffquest/pull/256#issuecomment-7444918862"
+    },
+    {
+      "id": "T-033",
+      "title": "WRR: first playable November morning in the isolated full-day preview",
+      "repo": "duffquest",
+      "milestone": "November runtime integration",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After validation of the #259 module fold-in, stage a separate opt-in full-day runtime entry point. Show the first November morning and its real event, bill or quiet state, allow the authored option, then enter the existing full-day scene.",
+        "Verify a repeated open and JSON reload preserve the pick and apply costs and choices once. Keep month preview data isolated from existing save identity, $72 shift pay, grading, station input, and art.",
+        "Exercise ordinary controls and narrow/large-text presentation, run module and runtime regressions, and request independent exact-head review before further integration."
+      ],
+      "note": "First separately reviewable runtime slice. No second payroll or production release."
     }
   ]
 }
