@@ -5,5 +5,6 @@
   "branch": "codex/wrr-first-morning",
   "note": "checkpoint ci-exact 901378a448d6: Build 1477, exact push and PR CI green, web 15958517939; independent play requested on #260.",
   "claimed_at": "2026-12-05T22:45:33Z",
-  "expires_at": "2026-12-06T01:16:02Z"
+  "expires_at": "2026-12-05T23:16:04Z",
+  "released": true
 }
