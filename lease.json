@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "codex-studio-builder",
   "branch": "codex/rush-pending-walk",
-  "note": "PASS urgency and mobile geometry follow-up",
+  "note": "checkpoint pushed a5a8d49ad8ad: Candidate a5a8d49, full hosted CI running; retain T-027 until freeze/handoff. No T-028 claim.",
   "claimed_at": "2026-12-05T20:02:47Z",
-  "expires_at": "2026-12-05T22:02:47Z"
+  "expires_at": "2026-12-05T22:09:25Z"
 }
