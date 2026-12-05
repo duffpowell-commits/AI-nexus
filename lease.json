@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-59158b42b650",
   "branch": "codex/wrr-terminal-day",
-  "note": "checkpoint pushed d7bb339b5636: Separate module-only candidate; waiting for exact CI.",
+  "note": "checkpoint ci-exact d7bb339b5636: Exact head d7bb339 passed hosted month, daily and smoke tests; export and Pages skipped. Independent review required.",
   "claimed_at": "2026-12-05T20:48:42Z",
-  "expires_at": "2026-12-05T22:49:22Z"
+  "expires_at": "2026-12-05T22:53:27Z"
 }
