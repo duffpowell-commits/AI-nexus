@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-21414666bd4d",
   "branch": "codex/wrr-large-text-layout",
-  "note": "Separate layout candidate 64e6a83 from frozen #254; exact CI then independent review.",
+  "note": "checkpoint pushed a05f8f8e3727: Artifact-only CI running; exact reviewer handoff pending.",
   "claimed_at": "2026-12-05T19:58:27Z",
-  "expires_at": "2026-12-05T21:58:27Z"
+  "expires_at": "2026-12-05T21:59:12Z"
 }
