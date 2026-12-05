@@ -1,0 +1,9 @@
+{
+  "task": "T-027",
+  "agent": "codex",
+  "session": "vig-rush-t027",
+  "branch": "codex/rush-pending-walk",
+  "note": "Draw-only pending walk correction from Rush #63",
+  "claimed_at": "2026-12-05T15:57:00Z",
+  "expires_at": "2026-12-05T17:57:00Z"
+}
