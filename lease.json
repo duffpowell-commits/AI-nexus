@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "codex-studio-builder",
   "branch": "codex/rush-pending-walk",
-  "note": "checkpoint pushed a5a8d49ad8ad: Candidate a5a8d49, full hosted CI running; retain T-027 until freeze/handoff. No T-028 claim.",
+  "note": "checkpoint ci-exact a5a8d49ad8ad: Frozen for Torque independent normal-input/phone readability review; fresh-eyes pending. T-028 unclaimed.",
   "claimed_at": "2026-12-05T20:02:47Z",
-  "expires_at": "2026-12-05T22:09:25Z"
+  "expires_at": "2026-12-05T22:25:15Z"
 }
