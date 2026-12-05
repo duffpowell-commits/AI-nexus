@@ -75,6 +75,7 @@ Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes
 - Game repos' Claude guard blocks force pushes; `takeover`/`release` use `--force-with-lease` on lease refs here only.
 
 ## Log (newest first)
+- 2026-12-05 Codex proposed T-033 for the first isolated November morning after #259 validation.
 - 2026-12-05 Codex proposed T-032 for the post-gala state mutation in duffquest #256. Claim after registration lands.
 - 2026-12-05 Codex proposed T-029 for the two large-text layout findings on duffquest #254. Claim after registration lands.
 - 2026-12-01 Claude (T-024, independent review comment on #14 at 77faad4): blocker fixed: `heartbeat` refused on a released lease (it used to extend expiry with `released` still true, hiding the task from `locks` while `claim`/`takeover` refused it). Nits: `bundle` now says why a checkpoint wasn't recorded (`not_recorded` in the manifest + CLI); `handoff` warnings use the verified origin SHA (LOCAL ONLY when GitHub is an ancestor of HEAD, NOT HEAD when diverged/behind), not @{upstream}. New tests: heartbeat-after-release (seen failing), claim/takeover after release keep checkpoints, resume idempotent, bundle reason (seen failing), narrow-fetch handoff (seen failing). `Ran 49 tests ... OK`, NEXUS VALID.
