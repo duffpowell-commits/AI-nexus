@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "codex-studio-builder",
   "branch": "codex/rush-next-pace",
-  "note": "checkpoint pushed 98c311966786: Draft Rush #65. Independent play requested after Torque completes #64. Hosted verification running.",
+  "note": "checkpoint ci-exact 98c311966786: Rush #65 build 164 exact hosted test and Android/Web pass. Review handoff posted; independent play and formal fresh-eyes pending.",
   "claimed_at": "2026-12-05T23:02:21Z",
-  "expires_at": "2026-12-06T01:02:41Z"
+  "expires_at": "2026-12-06T01:19:46Z"
 }
