@@ -710,6 +710,24 @@
       "note": "Shared station sources at #257 a05f8f8 and #261 a6ef73d. Torque passed #257. Blitzo partially played #261."
     },
     {
+      "id": "T-042",
+      "title": "WRR: separate enlarged prep and sink headings from Step away",
+      "repo": "duffquest",
+      "milestone": "Station accessibility",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On an isolated branch from #262, reproduce and correct only the prep and sink heading collision. Preserve control behavior, grade, fixed $72 and saves.",
+        "Compare matched 360/390 Large and 125% renders, verify exact artifact-only CI and request independent play."
+      ],
+      "note": "Follow-up to Blitzo #262 and the recorded magnification defect. No grill or month integration."
+    },
+    {
       "id": "T-043",
       "title": "Rush: retain Settings row position across text size and contrast changes",
       "repo": "Rush",
