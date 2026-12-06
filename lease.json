@@ -5,5 +5,6 @@
   "branch": "codex/wrr-station-text",
   "note": "checkpoint ci-exact 03ce323a6277: Build 1481, isolated artifact 15988016474. Frozen for independent play on PR #262.",
   "claimed_at": "2026-12-06T12:01:24Z",
-  "expires_at": "2026-12-06T14:36:09Z"
+  "expires_at": "2026-12-06T12:36:12Z",
+  "released": true
 }
