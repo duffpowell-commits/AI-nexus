@@ -673,6 +673,23 @@
         "Provide a QA-only reproducible existing paid choice. Through ordinary touch at 390px, verify one charge, persistence after reload, the $8 shift wallet, and the $72 clock-out. Request independent play before acceptance."
       ],
       "note": "Source: https://github.com/duffpowell-commits/duffquest/pull/260#issuecomment-7451667616"
+    },
+    {
+      "id": "T-039",
+      "title": "Foxboard Stage 1 character reference workbench",
+      "repo": "Foxboard",
+      "milestone": "Character-quality roadmap",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Import individual front, side and back references, compare silhouettes with adjustable opacity and alignment guides in a consistent camera frame, and export versioned reference metadata.",
+        "Verify original fixture preservation, mobile touch and actual screenshots; request independent exact-head review."
+      ],
+      "note": "Separate Stage 1 increment. Preserve #20–22, protected triggers and game assets."
     }
   ]
 }
