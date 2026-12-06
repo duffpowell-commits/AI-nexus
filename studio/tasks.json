@@ -655,6 +655,24 @@
         "Reuse the existing Keep editing / Discard working copy choice for selecting a replacement GLB. Test mobile touch, cancellation, failed replacement, explicit discard and reopening; preserve original files and editor data."
       ],
       "note": "Narrow follow-up to #21 at 796af09. Preserve the frozen candidate, navigation behavior, protected rules and all workflow triggers."
+    },
+    {
+      "id": "T-038",
+      "title": "WRR: distinguish monthly funds and shift wallet in the November preview",
+      "repo": "duffquest",
+      "milestone": "November morning readability",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On a separate candidate from #260 build 1477, label the November budget and full-day wallet. Keep the two balances, saves, input, $72 payroll and authored November rules intact.",
+        "Provide a QA-only reproducible existing paid choice. Through ordinary touch at 390px, verify one charge, persistence after reload, the $8 shift wallet, and the $72 clock-out. Request independent play before acceptance."
+      ],
+      "note": "Source: https://github.com/duffpowell-commits/duffquest/pull/260#issuecomment-7451667616"
     }
   ]
 }
