@@ -622,6 +622,23 @@
         "Use pinned local Three.js and original fixtures to reproduce touch import, paint/undo and embedded GLB export/reimport. Record device coverage and independent review."
       ],
       "note": "Source: https://github.com/duffpowell-commits/Foxboard/pull/10 . Coordinate with #19 and preserve its independent inspector ownership. No merge or publication."
+    },
+    {
+      "id": "T-036",
+      "title": "Foxboard: retain or discard painted Texture Studio working copy",
+      "repo": "Foxboard",
+      "milestone": "Texture Studio QA",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Protect scrim and sheet-close paths after paint, with explicit keep-editing and discard choices. Verify mobile touch, exported paint, original GLB and editor data on an isolated candidate.",
+        "Record local frozen HTML size/load conditions and independent review. Preserve frozen #20 and existing workflow triggers."
+      ],
+      "note": "Review source: https://github.com/duffpowell-commits/Foxboard/pull/20#issuecomment-7448603381"
     }
   ]
 }
