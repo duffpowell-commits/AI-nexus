@@ -690,6 +690,24 @@
         "Verify original fixture preservation, mobile touch and actual screenshots; request independent exact-head review."
       ],
       "note": "Separate Stage 1 increment. Preserve #20–22, protected triggers and game assets."
+    },
+    {
+      "id": "T-040",
+      "title": "WRR: keep prep, fryer, salad and sink text readable at phone widths",
+      "repo": "duffquest",
+      "milestone": "Station accessibility",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Show DICED TOMATO in full, keep fryer and salad phase headers clear of Step away, and keep the post-plate sink message above the plate canvas.",
+        "Render at 360 and 390 pixels with large and huge text. Preserve input, scoring, $72 pay and saves. Request independent play of the isolated candidate."
+      ],
+      "note": "Shared station sources at #257 a05f8f8 and #261 a6ef73d. Torque passed #257. Blitzo partially played #261."
     }
   ]
 }
