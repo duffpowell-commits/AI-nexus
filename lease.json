@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-ef42c05be694",
   "branch": "codex/wrr-station-text",
-  "note": "checkpoint pushed 03ce323a6277: Four local render settings passed. Exact hosted run and independent review pending.",
+  "note": "checkpoint ci-exact 03ce323a6277: Build 1481, isolated artifact 15988016474. Frozen for independent play on PR #262.",
   "claimed_at": "2026-12-06T12:01:24Z",
-  "expires_at": "2026-12-06T14:01:42Z"
+  "expires_at": "2026-12-06T14:36:09Z"
 }
