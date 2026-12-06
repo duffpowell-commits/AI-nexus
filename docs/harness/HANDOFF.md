@@ -75,6 +75,7 @@ Duff approved the scope by tap. New, optional until a separate PROTOCOL PR makes
 - Game repos' Claude guard blocks force pushes; `takeover`/`release` use `--force-with-lease` on lease refs here only.
 
 ## Log (newest first)
+- 2026-12-06 Codex proposed T-038 for wallet labels and isolated choice QA after #260 partial play.
 - 2026-12-05 Codex proposed T-033 for the first isolated November morning after #259 validation.
 - 2026-12-05 Codex proposed T-032 for the post-gala state mutation in duffquest #256. Claim after registration lands.
 - 2026-12-05 Codex proposed T-029 for the two large-text layout findings on duffquest #254. Claim after registration lands.
