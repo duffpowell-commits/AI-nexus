@@ -639,6 +639,22 @@
         "Record local frozen HTML size/load conditions and independent review. Preserve frozen #20 and existing workflow triggers."
       ],
       "note": "Review source: https://github.com/duffpowell-commits/Foxboard/pull/20#issuecomment-7448603381"
+    },
+    {
+      "id": "T-037",
+      "repo": "Foxboard",
+      "title": "Protect painted working copy when selecting a replacement GLB",
+      "milestone": "Texture Studio QA",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Reuse the existing Keep editing / Discard working copy choice for selecting a replacement GLB. Test mobile touch, cancellation, failed replacement, explicit discard and reopening; preserve original files and editor data."
+      ],
+      "note": "Narrow follow-up to #21 at 796af09. Preserve the frozen candidate, navigation behavior, protected rules and all workflow triggers."
     }
   ]
 }
