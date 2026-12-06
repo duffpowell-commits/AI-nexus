@@ -708,6 +708,23 @@
         "Render at 360 and 390 pixels with large and huge text. Preserve input, scoring, $72 pay and saves. Request independent play of the isolated candidate."
       ],
       "note": "Shared station sources at #257 a05f8f8 and #261 a6ef73d. Torque passed #257. Blitzo partially played #261."
+    },
+    {
+      "id": "T-041",
+      "title": "Verify decision-card attribution and document measurable studio acceptance criteria",
+      "repo": "AI-nexus",
+      "milestone": "Studio handoff correctness",
+      "priority": "P0",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "In the authorized hub source, bind each actionable decision to one explicit project, task, candidate and evidence association. Quarantine missing, conflicting or ambiguous associations. Preserve existing records and approval permissions.",
+        "Exercise interleaved same-project and cross-project evidence, duplicate inputs and the duffquest display alias. Record source or access blockers and request independent review.",
+        "Add a reusable pre-claim contract covering model budgets and device measurements, UI baselines, saves, tests and independent evidence to the ordinary handoff."
+      ]
     }
   ]
 }

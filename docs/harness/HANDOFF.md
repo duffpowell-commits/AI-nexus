@@ -2,6 +2,19 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
+## Task contract for the next builder
+
+Before claiming, write down the project and task IDs, exact baseline PR/build/SHA or asset revision, and the observable change that will count as a pass. Identify the owner, overlapping files, and independent reviewer or review queue. Mark each unknown with the measurement or evidence needed to resolve it.
+
+| Deliverable | Set before work | Attach at handoff |
+|---|---|---|
+| Character model | Target and maximum triangles per character and for the full scene. Set texture count, dimensions, format, memory and exported file-size budgets. Name required rig, clips, poses and silhouette reference. | Record exported counts and bytes. Compare matched-angle silhouettes and show deformation at joints and facial features in motion. Measure four animated characters together on the named mobile device. Record scene, settings, sample duration, FPS and frame-time drops. |
+| UI or build | Give a reproducible baseline, expected result, viewport or physical device, input and accessibility settings, and save versions or states to preserve. Name the tests and independent evidence needed to pass. | Attach paired captures, save/load results, exact candidate PR/build/SHA, test commands and outcomes. Identify device versus emulator runs and link the independent review to that candidate. |
+
+Honesty’s provisional budget targets 25,000–35,000 triangles per fox, with at most 140,000 across four and a target of stable 30 FPS on mobile. Texture and file-size limits and measured four-character FPS are unknown until recorded. Revisit the budgets with device evidence.
+
+For an approval handoff, explicitly link the stable project ID, task ID, candidate identifiers where applicable, and evidence ID. A missing, ambiguous or conflicting link keeps the decision quarantined with approval disabled. A repeated record for one verified decision produces one card. Display names can change independently of repository identifiers and stored approval records.
+
 ## Studio checkpoint — 2026-11-30 22:18 UTC
 
 Current operational snapshot; the older November 27 sections below are historical. This note does not modify task authority, leases, rules, or release gates.
