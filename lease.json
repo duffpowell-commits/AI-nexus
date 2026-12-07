@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-8a3dbafcb002",
   "branch": "codex/offline-review-context",
-  "note": "",
+  "note": "checkpoint ci-exact f973b4e4735d: Draft #41, all exact-head checks green; independent review requested.",
   "claimed_at": "2026-12-07T16:38:30Z",
-  "expires_at": "2026-12-07T18:38:30Z"
+  "expires_at": "2026-12-07T18:41:48Z"
 }
