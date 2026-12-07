@@ -796,6 +796,24 @@
         "Run independent exact-head checks on root and hosted-loader routes at 360 and 390 pixels. Record emulation separately from physical Samsung S26 acceptance. Preserve existing editing, frozen candidates, workflows and release gates."
       ],
       "note": "Scope is limited to texture-image import and replacement. Review source: https://github.com/duffpowell-commits/Foxboard/pull/22#issuecomment-7487822240"
+    },
+    {
+      "id": "T-047",
+      "repo": "AI-nexus",
+      "title": "Read a bounded offline context packet for one Rush or WRR review",
+      "milestone": "Review handoff pilot",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Read only allowlisted pinned public records or synthetic fixtures for one registered Rush or duffquest task, project, full candidate SHA and snapshot date. Expose applicable rule sources separately from criteria, exact-head review evidence and unknowns. Cite source revision and path or record ID, event date if known and snapshot date.",
+        "Reuse the existing review inbox reconciliation. Honor explicit same-scope supersession and expiry. Report conflicting sources or missing evidence for broken links, unknown dates and stale heads; preserve attribution uncertainty and existing approval gates.",
+        "Output deterministic UTF-8 within 4096 bytes including citations. Prioritize blockers and conflicts, omit whole items with a count, and give a bounded error if essential conflict evidence cannot fit.",
+        "Synthetic offline regressions cover project isolation, explicit correction, conflict, expiry, stale head, unsupported handoff completion, missing evidence, budget and reproducibility with an unchanged worktree. Use stdout only, standard library and local records. No capture, service calls, permissions changes or additional queue. Request independent exact-head review."
+      ]
     }
   ]
 }
