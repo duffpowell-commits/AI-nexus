@@ -832,6 +832,23 @@
         "Synthetic tests cover five timed-out approval attempts, duplicate receipt IDs, new candidate and changed-state reset, unresolved conflicts and deterministic bounded output with zero network or writes. Log unknown when evidence is missing; independent exact-head review required.",
         "Measure duplicate attempts, unresolved incidents, accepted outcomes and owner interventions against existing receipts; no claimed savings without observed data. Preserve T-044/T-047, existing ledgers, approval gates and protected files."
       ]
+    },
+    {
+      "id": "T-049",
+      "repo": "Rush",
+      "title": "Correct Settings touch and keyboard scrolling after reload",
+      "milestone": "Phone settings usability",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Stack the one-file scripts/settings_sheet.gd correction deabf2366832ff6522c78ddea25eadba28dd7dc9 on frozen #66 at 9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b. Preserve title navigation, gameplay, saves and workflows.",
+        "Verify normal touch dragging and keyboard scrolling at 360 and 390 pixels including reloaded Large text and High Contrast. Verify the exact hosted build and artifact and request independent review."
+      ]
     }
   ]
 }
