@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-64ed883b2de0",
   "branch": "codex/review-inbox-pilot",
-  "note": "resumed from codex (released); their last note: checkpoint ci-exact 87781d9b2e43: Draft #37. Next: independent implementation review of receipt reconciliation. Rush and WRR projections both built; receipt verification pending.",
+  "note": "checkpoint ci-exact 64c2a4f15550: Both review blockers addressed; fresh independent review pending",
   "claimed_at": "2026-12-07T14:39:09Z",
-  "expires_at": "2026-12-07T16:39:09Z"
+  "expires_at": "2026-12-07T16:40:40Z"
 }
