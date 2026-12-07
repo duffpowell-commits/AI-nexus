@@ -5,5 +5,6 @@
   "branch": "private/wrr-heading-base-workflow",
   "note": "checkpoint local e148a5a7291d: Private e148a5a; matched PNGs /workspace/wrr-t042-mobile-proof; base workflow cannot host artifact-only preview on this branch. Independent mobile play outstanding.",
   "claimed_at": "2026-12-07T17:26:21Z",
-  "expires_at": "2026-12-07T19:30:35Z"
+  "expires_at": "2026-12-07T17:30:39Z",
+  "released": true
 }
