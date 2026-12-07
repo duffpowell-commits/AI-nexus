@@ -18,14 +18,22 @@ SHA = re.compile(r"[0-9a-f]{40}")
 DECISION_PREFIX = "NEXUS-DECISION "
 
 
-def blob(directory, revision, path):
-    if not SHA.fullmatch(revision):
-        raise ValueError("Expected a full revision")
-    result = subprocess.run(
-        ["git", "--no-replace-objects", "-C", directory, "cat-file", "blob", revision + "^{commit}:" + path],
+def local_object(directory, *args):
+    return subprocess.run(
+        ["git", "--no-replace-objects", "-C", directory, "cat-file", *args],
         env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""},
         capture_output=True, check=False,
     )
+
+
+class MissingCandidate(ValueError):
+    pass
+
+
+def blob(directory, revision, path):
+    if not SHA.fullmatch(revision):
+        raise ValueError("Expected a full revision")
+    result = local_object(directory, "blob", revision + "^{commit}:" + path)
     return result.stdout.decode("utf-8") if result.returncode == 0 else None
 
 
@@ -84,7 +92,8 @@ def decision_lines(raw, source, project, task, as_of):
             essential.append(f"{state} decision | {topic} | {cites}")
         else:
             row, cite = active[0]
-            optional.append(f"Decision | {topic} | {row['value']} | {row['ts']} | {cite}")
+            optional.append("Decision claim (candidate-authored source; attribution unverified; "
+                            f"owner authorization unverified) | {topic} | {row['value']} | {row['ts']} | {cite}")
     return essential, optional
 
 
@@ -115,6 +124,9 @@ def packet(args):
     if not SHA.fullmatch(args.head):
         raise ValueError("Expected full candidate SHA")
     require_origin(args.project_dir, args.project)
+    candidate = local_object(args.project_dir, "-t", args.head)
+    if candidate.returncode or candidate.stdout.strip() != b"commit":
+        raise MissingCandidate
     essential = [f"{args.project} {args.task} {args.head} | snapshot {args.as_of}"]
     optional = []
     for directory, rev, path in [(args.project_dir, args.head, "AGENTS.md"),
@@ -165,6 +177,9 @@ def main():
     parser.add_argument("--lock-rev")
     try:
         result = packet(parser.parse_args())
+    except MissingCandidate:
+        print("Unknown | candidate commit unavailable in the pinned project clone.")
+        return 1
     except (KeyError, TypeError, ValueError, AttributeError, OSError):
         print("Unknown | invalid or unavailable pinned evidence, or essential citations exceed 4096 bytes.")
         return 1

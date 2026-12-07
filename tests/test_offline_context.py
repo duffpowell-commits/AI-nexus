@@ -112,3 +112,25 @@ class OfflineContextTests(unittest.TestCase):
         rows = [dict(self.old, id=str(i)) for i in range(120)]
         self.head = self.decisions(*rows)
         self.assertIn("4096 bytes", self.invoke(ok=False))
+
+    def test_matching_checkpoint_cannot_verify_missing_commit_or_blob(self):
+        for candidate in ["e" * 40, git(self.project, "rev-parse", "HEAD:docs/DECISIONS.md")]:
+            with self.subTest(candidate=candidate):
+                self.head = candidate
+                path = self.nexus / "checkpoints.jsonl"
+                checkpoint = json.loads(path.read_text())
+                checkpoint.update(head=candidate, remote_head=candidate)
+                path.write_text(json.dumps(checkpoint))
+                self.lock = self.commit(self.nexus)
+                output = self.invoke(ok=False)
+                self.assertIn("candidate commit unavailable", output)
+                self.assertNotIn("Review |", output)
+
+    def test_candidate_decision_cannot_attest_owner_approval(self):
+        self.head = self.decisions(dict(self.old, actor="Duff", approved=True,
+                                        value="Release approved"))
+        output = self.invoke()
+        line = next(line for line in output.splitlines() if "Release approved" in line)
+        self.assertIn("candidate-authored source; attribution unverified", line)
+        self.assertIn("owner authorization unverified", line)
+        self.assertNotIn("Review | accepted", output)
