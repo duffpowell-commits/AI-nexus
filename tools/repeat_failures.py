@@ -3,7 +3,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import re
 from pathlib import Path
@@ -49,7 +49,11 @@ def project(task, head, rows, as_of):
             continue
         if row.get("task") != task["id"]:
             continue
-        if row.get("head") != head:
+        candidate = row.get("head")
+        if not isinstance(candidate, str) or not SHA.fullmatch(candidate):
+            report["missing"] += 1
+            continue
+        if candidate != head:
             report["stale"] += 1
             continue
         rid, aid, op = row.get("id"), row.get("attempt_id"), row.get("operation")
@@ -94,14 +98,14 @@ def project(task, head, rows, as_of):
                         del groups[group]
             continue
         if outcome in REPEATED:
-            groups[(op, row["failure_reason"], outcome)].append((time, rid))
-    for (op, reason, outcome), values in sorted(groups.items()):
+            groups[(op, row["failure_reason"])].append((time, rid, outcome))
+    for (op, reason), values in sorted(groups.items()):
         if len(values) >= 2:
             action = ("Reconcile the existing approval receipt and checkpoint one pending action; "
                       "do not reissue or treat expiry as consent.") if op == "approval_delivery" else (
                       "Reconcile source receipts and checkpoint the unchanged blocker; "
                       "do not retry without verified material change.")
-            report["incidents"].append(dict(operation=op, reason=reason, outcome=outcome,
+            report["incidents"].append(dict(operation=op, reason=reason, outcomes=dict(Counter(v[2] for v in values)),
                  attempts=len(values), first_receipt=values[0][1], last_receipt=values[-1][1],
                  next_action=action))
     report["state"] = "incident" if report["incidents"] else "no repeated failure"
