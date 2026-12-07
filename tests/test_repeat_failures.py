@@ -34,6 +34,24 @@ class RepeatFailureTests(unittest.TestCase):
         self.assertEqual(out["duplicates"], 1)
         self.assertIn("Reconcile", out["incidents"][0]["next_action"])
 
+    def test_mixed_failure_outcomes_form_one_incident(self):
+        data = [row(1), row(2, "failed"), row(3), row(4, "failed")]
+        for rows in (data, list(reversed(data))):
+            out = self.project(rows)
+            self.assertEqual(out["state"], "incident")
+            self.assertEqual(len(out["incidents"]), 1)
+            self.assertEqual(out["incidents"][0]["attempts"], 4)
+            self.assertEqual(out["incidents"][0]["outcomes"], {"expired": 2, "failed": 2})
+
+    def test_missing_or_invalid_candidate_is_unknown(self):
+        for head_value in (None, "", "invalid"):
+            data = [row(1), dict(row(2), head=head_value)]
+            for rows in (data, list(reversed(data))):
+                out = self.project(rows)
+                self.assertEqual(out["state"], "unknown")
+                self.assertEqual(out["missing"], 1)
+                self.assertEqual(out["stale"], 0)
+
     def test_new_head_and_productive_repair(self):
         first = row(1, "failed")
         fixed = dict(row(2, "progress"), head="b" * 40)
