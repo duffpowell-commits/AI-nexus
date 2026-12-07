@@ -1,10 +1,9 @@
 {
   "task": "T-042",
   "agent": "codex",
-  "session": "s-56eb4b4b117b",
-  "branch": "codex/wrr-heading",
-  "note": "checkpoint ci-exact 14082b9f1c70: Build 1483; exact push and PR CI passed. Frozen #263 for independent play, web artifact 16034477839.",
-  "claimed_at": "2026-12-07T05:45:46Z",
-  "expires_at": "2026-12-07T06:18:25Z",
-  "released": true
+  "session": "s-8a3dbafcb002",
+  "branch": "private/wrr-heading-base-workflow",
+  "note": "resumed from codex (released); their last note: checkpoint ci-exact 14082b9f1c70: Build 1483; exact push and PR CI passed. Frozen #263 for independent play, web artifact 16034477839.",
+  "claimed_at": "2026-12-07T17:26:21Z",
+  "expires_at": "2026-12-07T19:26:21Z"
 }
