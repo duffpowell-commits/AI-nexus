@@ -3,8 +3,8 @@
   "agent": "chatgpt",
   "session": "vig-t048-20261207",
   "branch": "vig/repeat-failure-detector",
-  "note": "Pushed verified exact 7327ff2, 70 tests passed, review and hosted CI pending.",
-  "claimed_at": "2026-12-07T16:57:45Z",
-  "expires_at": "2026-12-07T16:59:46Z",
-  "released": true
+  "note": "Reclaim for two independent HOLD corrections, same branch.",
+  "claimed_at": "2026-12-07T17:02:17Z",
+  "expires_at": "2026-12-07T19:02:17Z",
+  "released": false
 }
