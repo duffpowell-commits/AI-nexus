@@ -18,6 +18,8 @@ Current operational snapshot; the older November 27 sections below are historica
 ### Workflow pain and next review
 Repeated Codex workspace/network failures caused reconstructed local commits and lost downloads. Claude is assigned the current Rush and WRR work; avoid parallel duplicate implementations. Assess reliable continuation from exact upstream commits, incremental GitHub checkpoints, portable verified patches/artifacts when normal pushes are unavailable, and explicit distinction between local, remote, CI-tested, device-tested and live. Keep existing approval gates and truthful usage accounting; no new subscription or paid API calls. Assess Nexus app separately from the harness: prioritize evidence-based mobile workflow, project handoffs, and a reliable task dashboard. No changes to credentials, provider authorization, or deployment without explicit owner direction.
 
+T-044 proposes a read-only Rush and WRR review inbox pilot. Claim after registration lands.
+
 ## Historical state (2026-11-27)
 - On main: H1 foundation (T-001), the Nexus app rescue (T-018), the weekly studio audit (T-009), and the
   improvement loop from PR #10 (T-019): `docs/harness/IMPROVEMENTS.md`, `tools/improvement_report.py`,

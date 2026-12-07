@@ -743,6 +743,22 @@
         "On an isolated candidate based on #65 at 98c3119, preserve the activated Settings row across text-size and contrast rebuilds. Verify repeated touches at 360 and 390 pixels, Normal/Large matched evidence and unchanged PACE.",
         "Keep campaign, saves, existing controls and frozen candidates intact. Run applicable checks and request independent review."
       ]
+    },
+    {
+      "id": "T-044",
+      "repo": "AI-nexus",
+      "title": "Pilot a durable Rush and WRR review inbox",
+      "milestone": "Review handoff pilot",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Project existing task, lease and checkpoint evidence into one next action per review. Reconcile exact-head and exact-artifact receipts for ACK, verdict, acceptance and approval blocks.",
+        "Demonstrate missing evidence, stale heads, duplicate receipts, interruption and blocked approval with synthetic or public fixtures. Preserve current gates and ledgers."
+      ]
     }
   ]
 }
