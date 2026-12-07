@@ -778,6 +778,24 @@
         "Record the exact candidate SHA, static assertion results, TESTS PASS, AUTOPLAY PASS, hosted CI and independent review. Preserve fresh-eyes and rule-lock approval semantics.",
         "Record acceptance only against reviewed evidence. Track requested rework and actual owner interventions separately."
       ]
+    },
+    {
+      "id": "T-046",
+      "title": "Protect painted base color during normal photo imports",
+      "repo": "Foxboard",
+      "milestone": "Texture Studio QA",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Use a separate candidate based on #22 at a23aa884c7519aa627226ddad9d8850427ee78ad. Check encoded dimensions and budget decoded memory before full decode. Document the limits with pixel arithmetic and measured memory for ordinary and oversized photos.",
+        "Preserve painted output and undo history on picker cancellation, Keep editing, rejected size, decode failure, and edits made during pending replacement. Require an explicit choice before replacing updated painted work. Verify successful ordinary imports and source hashes.",
+        "Run independent exact-head checks on root and hosted-loader routes at 360 and 390 pixels. Record emulation separately from physical Samsung S26 acceptance. Preserve existing editing, frozen candidates, workflows and release gates."
+      ],
+      "note": "Scope is limited to texture-image import and replacement. Review source: https://github.com/duffpowell-commits/Foxboard/pull/22#issuecomment-7487822240"
     }
   ]
 }
