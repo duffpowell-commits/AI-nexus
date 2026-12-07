@@ -849,6 +849,24 @@
         "Stack the one-file scripts/settings_sheet.gd correction deabf2366832ff6522c78ddea25eadba28dd7dc9 on frozen #66 at 9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b. Preserve title navigation, gameplay, saves and workflows.",
         "Verify normal touch dragging and keyboard scrolling at 360 and 390 pixels including reloaded Large text and High Contrast. Verify the exact hosted build and artifact and request independent review."
       ]
+    },
+    {
+      "id": "T-050",
+      "repo": "hunter",
+      "title": "Close the Debt Ledger before leaving Pause on Back",
+      "milestone": "Pause menu accessibility",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Compare Hunter main with #42 at 7edf744dd410884eaafd1652f1e6d23d72f776dc using New Game → Pause → Debt Ledger → Back/Escape. Record the exact baseline and whether each build reproduces the issue reported at https://github.com/duffpowell-commits/hunter/pull/42#issuecomment-7485956751.",
+        "Capture matched before/after renders and ordinary input at 360×780 and 390×844. First Back closes only the ledger and leaves Pause visible with play suspended. Second Back resumes play. Check all five pages and the CLOSE button from Pause. Identify the input and device tested.",
+        "After independent registration review and merge, coordinate file ownership before claiming a separate UI-only candidate. Preserve #42 and #43, narrative, saves, controls and gameplay. Exclude combat, weapons, protected workflows and release. Record exact-head tests and independent review."
+      ]
     }
   ]
 }
