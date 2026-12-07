@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-56eb4b4b117b",
   "branch": "codex/wrr-heading",
-  "note": "checkpoint pushed 14082b9f1c70: Exact archived candidate pushed. Hosted build pending.",
+  "note": "checkpoint ci-exact 14082b9f1c70: Build 1483; exact push and PR CI passed. Frozen #263 for independent play, web artifact 16034477839.",
   "claimed_at": "2026-12-07T05:45:46Z",
-  "expires_at": "2026-12-07T07:46:05Z"
+  "expires_at": "2026-12-07T08:18:23Z"
 }
