@@ -867,6 +867,24 @@
         "Capture matched before/after renders and ordinary input at 360×780 and 390×844. First Back closes only the ledger and leaves Pause visible with play suspended. Second Back resumes play. Check all five pages and the CLOSE button from Pause. Identify the input and device tested.",
         "After independent registration review and merge, coordinate file ownership before claiming a separate UI-only candidate. Preserve #42 and #43, narrative, saves, controls and gameplay. Exclude combat, weapons, protected workflows and release. Record exact-head tests and independent review."
       ]
+    },
+    {
+      "id": "T-051",
+      "repo": "duffquest",
+      "title": "Keep the fryer temperature visible during DRAIN",
+      "milestone": "Station accessibility",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Use Torque's O2 on #263 at 14082b9 as the baseline. Isolate a draw-only thermostat placement correction. Preserve the frozen build and protected workflow and grill files.",
+        "Capture matched DRAIN renders at 360x800 and 390x844, Normal and Large with High Contrast. Verify the complete 350°F readout clears the handle during the lift and at rest, with the basket following its original path.",
+        "Run fryer interaction and full-day model regressions. Preserve input, timings, grades, fixed $72 pay, progression and saves. Record exact local candidate and evidence for independent review."
+      ]
     }
   ]
 }

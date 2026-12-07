@@ -136,3 +136,5 @@ create one incident; denial/pending outcomes remain separate. A different candid
 The JSON output is bounded to 4096 bytes, advisory only, and never retries, approves, or suppresses required approval.
 Synthetic paired timeout and productive-repair tests do not establish real savings. Report missing records as unknown;
 compare actual observed attempts, accepted outcomes and owner interventions before expanding the pilot.
+
+- 2026-12-07 Codex proposed T-051 for the fryer DRAIN thermostat observed in Torque review 005. T-040 covered phase headings. Claim after registration lands and ownership is free.
