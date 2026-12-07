@@ -100,3 +100,5 @@ The optional append-only review receipts in `ledger/review_receipts.jsonl` refer
 Receipts must be timestamped at or after the latest exact build checkpoint. Actor names must be nonblank strings without surrounding whitespace. Artifact digests must be exactly 64 lowercase hexadecimal characters. The CLI cannot verify receipt attribution. The accepted state records explicit owner acceptance of the candidate and grants no release authority.
 
 - 2026-12-07 Codex proposed T-045 for starter-only build permissions. Claim after registration reaches main and ownership is free.
+
+- 2026-12-07 Codex proposed T-047 for offline, task-scoped recall using the Rush/WRR review inbox. T-041 covers Home decision-card attribution. T-047 consumes existing evidence and preserves its attribution limits. Claim only after registration reaches main and ownership is free.
