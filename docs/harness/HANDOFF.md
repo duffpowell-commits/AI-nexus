@@ -102,3 +102,17 @@ Receipts must be timestamped at or after the latest exact build checkpoint. Acto
 - 2026-12-07 Codex proposed T-045 for starter-only build permissions. Claim after registration reaches main and ownership is free.
 
 - 2026-12-07 Codex proposed T-047 for offline, task-scoped recall using the Rush/WRR review inbox. T-041 covers Home decision-card attribution. T-047 consumes existing evidence and preserves its attribution limits. Claim only after registration reaches main and ownership is free.
+
+### Offline Rush/WRR context (T-047)
+
+From a local Nexus checkout, run the following with independent full commit pins and a UTC snapshot time. PROJECT is Rush or duffquest. Use reviewed public clones or synthetic fixtures only. The configured origin is a project-selection check; provenance of the supplied clones, commits and snapshot time remains the caller's responsibility.
+
+    python3 tools/offline_context.py PROJECT TASK CANDIDATE_SHA --project-dir GAME_CLONE --nexus-dir NEXUS_CLONE --nexus-rev REGISTRY_SHA --lock-rev TASK_LOCK_SHA --as-of YYYY-MM-DDTHH:MM:SSZ
+
+The reader uses local Git blobs. A missing lock pin leaves review evidence unknown. The supplied snapshots describe the selected observation; a date alone cannot reconstruct earlier lease history. The reader lists rule references, labels registry criteria, and uses T-044 reconciliation for exact-head evidence. Review attestations still require external verification. The packet fits 4096 UTF-8 bytes; essential evidence overflow produces a bounded error and a nonzero exit.
+
+For machine-readable decisions, the supported input is a line in the pinned project's docs/DECISIONS.md beginning with `NEXUS-DECISION ` followed by a JSON object. Fields are repo, task, topic, id, value and UTC ts, with optional supersedes (an earlier ID in the same group) and expires (UTC). For example, a synthetic row is:
+
+    NEXUS-DECISION {"repo":"Rush","task":"T-example","topic":"tile","id":"b","value":"teal","ts":"2026-12-02T00:00:00Z","supersedes":"a"}
+
+Existing prose-only decisions remain unknown to this reader. It does not modify source records. Conflicting decisions cite their lines for inspection. Superseded values stay historical even if their replacements expire. The output states are observations only.
