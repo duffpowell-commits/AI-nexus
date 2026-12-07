@@ -759,6 +759,25 @@
         "Project existing task, lease and checkpoint evidence into one next action per review. Reconcile exact-head and exact-artifact receipts for ACK, verdict, acceptance and approval blocks.",
         "Demonstrate missing evidence, stale heads, duplicate receipts, interruption and blocked approval with synthetic or public fixtures. Preserve current gates and ledgers."
       ]
+    },
+    {
+      "id": "T-045",
+      "repo": "godot-game-starter",
+      "title": "Restrict starter PR builds to read-only access and isolate dev publication writes",
+      "milestone": "Starter CI least privilege",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Static assertions verify effective contents: read on every PR-reachable test and artifact job and that neither same-repository nor fork PRs can schedule a repository-write job.",
+        "Preserve existing publication event and ref eligibility, signing conditions, artifact names, and APK-before-version.json upload order. Confine writes to existing authorized publication paths.",
+        "Record the exact candidate SHA, static assertion results, TESTS PASS, AUTOPLAY PASS, hosted CI and independent review. Preserve fresh-eyes and rule-lock approval semantics.",
+        "Record acceptance only against reviewed evidence. Track requested rework and actual owner interventions separately."
+      ]
     }
   ]
 }
