@@ -814,6 +814,24 @@
         "Output deterministic UTF-8 within 4096 bytes including citations. Prioritize blockers and conflicts, omit whole items with a count, and give a bounded error if essential conflict evidence cannot fit.",
         "Synthetic offline regressions cover project isolation, explicit correction, conflict, expiry, stale head, unsupported handoff completion, missing evidence, budget and reproducibility with an unchanged worktree. Use stdout only, standard library and local records. No capture, service calls, permissions changes or additional queue. Request independent exact-head review."
       ]
+    },
+    {
+      "id": "T-048",
+      "repo": "AI-nexus",
+      "title": "Detect repeated unchanged review delivery failures without retrying",
+      "milestone": "Review handoff pilot",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "Use a read-only local projection of eligible existing task/review receipts or synthetic fixtures; group distinct failed attempts by task, exact candidate, intended operation and normalized reason. Repeated receipt IDs are not new attempts. Never infer missing attempts or share private data.",
+        "Return one actionable incident and advisory next step for a repeated unchanged blocker; distinguish new verified material state changes, new operations, changed heads, expired versus denied or pending decisions, and missing evidence. Do not retry any side effect, auto-approve, change permissions or suppress a required approval.",
+        "Synthetic tests cover five timed-out approval attempts, duplicate receipt IDs, new candidate and changed-state reset, unresolved conflicts and deterministic bounded output with zero network or writes. Log unknown when evidence is missing; independent exact-head review required.",
+        "Measure duplicate attempts, unresolved incidents, accepted outcomes and owner interventions against existing receipts; no claimed savings without observed data. Preserve T-044/T-047, existing ledgers, approval gates and protected files."
+      ]
     }
   ]
 }
