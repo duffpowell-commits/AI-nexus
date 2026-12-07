@@ -120,3 +120,19 @@ For machine-readable decisions, the supported input is a line in the pinned proj
     NEXUS-DECISION {"repo":"Rush","task":"T-example","topic":"tile","id":"b","value":"teal","ts":"2026-12-02T00:00:00Z","supersedes":"a"}
 
 Existing prose-only decisions remain unknown to this reader. It does not modify source records. Conflicting decisions cite their lines for inspection. Superseded values stay historical even if their replacements expire. The output states are observations only.
+
+### T-048 advisory repeat-failure pilot
+
+Run `python3 tools/repeat_failures.py T-043 FULL_SHA --as-of YYYY-MM-DDTHH:MM:SSZ --receipts REVIEWED_JSONL`
+from Nexus. The input is an explicitly reviewed local projection of existing public receipts or synthetic fixtures,
+not a new ledger. An ordinary blocked receipt without an explicit unique attempt ID, operation, reason and outcome
+is unknown. Accepted operation names are approval_delivery, artifact_delivery, review_delivery and build_verification.
+The controlled failure reasons are timeout, permission, unavailable, missing_evidence or other. Outcomes are
+expired, denied, pending, failed, progress and accepted. A reported material change only resets the same operation
+when the caller has independently verified it and sets verified_change=true; the CLI does not authenticate it.
+The input id, attempt_id, task, full head, UTC ts and public GitHub evidence link are required. Duplicate receipt
+or attempt IDs do not count twice; conflicting IDs fail closed. Two distinct unchanged expired/failed attempts
+create one incident; denial/pending outcomes remain separate. A different candidate head is not a repeat.
+The JSON output is bounded to 4096 bytes, advisory only, and never retries, approves, or suppresses required approval.
+Synthetic paired timeout and productive-repair tests do not establish real savings. Report missing records as unknown;
+compare actual observed attempts, accepted outcomes and owner interventions before expanding the pilot.
