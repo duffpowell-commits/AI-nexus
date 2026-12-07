@@ -69,9 +69,15 @@ def project(task, lease, checkpoints, receipts, head, now):
         return block("Missing or invalid UTC receipt timestamp.", "Reconcile receipt timestamps.")
     applied = {}
     hold = None
+    build_time = nexus.parse_iso(build["ts"])
     for r in ordered:
+        if nexus.parse_iso(r["ts"]) < build_time:
+            return block("Receipt predates the exact build checkpoint: " + r["id"],
+                         "Reconcile the receipt against the current build.")
         kind, actor, digest = r.get("kind"), r.get("actor"), r.get("artifact_sha256")
-        if not actor or not public_link(r.get("evidence"), repo) or not re.fullmatch("[0-9a-f]{64}", digest or ""):
+        valid_actor = isinstance(actor, str) and bool(actor.strip()) and actor == actor.strip()
+        valid_digest = isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest)
+        if not valid_actor or not valid_digest or not public_link(r.get("evidence"), repo):
             return block("Missing public evidence, identity or artifact SHA-256.", "Verify the incomplete receipt.")
         if report["artifact_sha256"] and digest != report["artifact_sha256"]:
             return block("Artifact digest mismatch.", "Reconcile the artifact against the exact build.")

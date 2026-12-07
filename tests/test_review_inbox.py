@@ -69,3 +69,23 @@ class ReviewInboxTest(unittest.TestCase):
         self.rows[1]["actor"]="reader"
         self.rows[1]["artifact_sha256"]="d"*64
         self.assertEqual(self.view(self.rows)["state"],"blocked")
+
+    def test_receipts_cannot_predate_latest_exact_build(self):
+        for row in self.rows:
+            with self.subTest(kind=row["kind"]):
+                early = dict(row, ts="2026-12-06T00:59:59Z")
+                result = self.view([early])
+                self.assertEqual(result["state"], "blocked")
+                self.assertIn("predates", result["reason"])
+        self.rows[0]["ts"] = self.build["ts"]
+        self.assertEqual(self.view(self.rows)["state"], "accepted")
+
+    def test_invalid_actor_and_digest_are_blocked(self):
+        for field, values in [
+            ("actor", [42, {}, [], None, "", "  ", " reader", "reader\t"]),
+            ("artifact_sha256", [42, {}, [], None, "", " ", "b"*64+" ", "b "*32]),
+        ]:
+            for value in values:
+                with self.subTest(field=field, value=value):
+                    receipt = dict(self.rows[1], **{field: value})
+                    self.assertEqual(self.view([self.rows[0], receipt])["state"], "blocked")
