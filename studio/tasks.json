@@ -769,6 +769,7 @@
       "status": "todo",
       "needs": [
         "shell",
+        "godot-headless",
         "git-push"
       ],
       "done_when": [
