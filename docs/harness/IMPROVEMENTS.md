@@ -86,3 +86,26 @@ Compare like work across agents after the data exists. Retire stale guesses and 
 reviewed PR; do not overwrite approved art, release gates, studio priorities or historical logs.
 A future Nexus phone dashboard may surface this register and read-only scorecard; do not build an
 additional backend until there is useful ledger data and H2/H3 are satisfied.
+
+## Plugin-inspired studio experiments (2026-12-07)
+
+Owner-approved direction: record all seven and implement the repeat-failure detector first. This is an experiment list,
+not new policy or a second queue. No new subscription, remote service, personal data capture, or permission expansion.
+Catalog descriptions are design inspiration, not evidence that the tools fit our studio or that benefits are proven.
+
+| Idea | Pattern | Proposed Nexus increment | Evidence / success measure | Status |
+|---|---|---|---|---|
+| IMP-006 | Datadog incident grouping; harness retry budgets | Read-only repeat-failure detector keyed by task, exact candidate, intended operation and stable failure reason; distinguish a new attempt from repeated receipt and new evidence | Synthetic replay of five timed-out approval attempts; one incident, one actionable next step; no duplicate alerts or authority change | Owner approved first pilot, T-048 |
+| IMP-007 | PostHog funnel analysis | Show elapsed assignment-to-ACK-to-review-to-acceptance from existing outcome and review receipts | Spot known delayed gate; distinguish missing timestamps from zero elapsed time; compare median latency and accepted results | Proposal |
+| IMP-008 | Context7 version-specific documentation | Include exact engine/library version and linked official documentation at point of use; do not conflate production and isolated experimental versions | Fresh session selects correct version; catch intentionally stale reference | Proposal |
+| IMP-009 | Linear dependency/priority views | Rank next unblocked task using existing repo dependencies, claims, priority and reviewer capacity | Correct recommendation on synthetic blocked and parallel tasks; no new lease or queue | Proposal |
+| IMP-010 | WisdomAI governed recall | Extend the T-047 offline packet pilot using explicit sources, dates, scoped corrections and conflicts, not automatic transcript ingestion | Cold-start retention and correction accuracy; no stale decision represented as current | T-047 in progress |
+| IMP-011 | Figma and Product Design visual review | Compact owner decision card with matched before/after screenshots, exact candidate, impact and one meaningful choice | Confirm visual identity and accessibility, one owner intervention per genuine decision | Proposal |
+| IMP-012 | dbt/Alation data quality and lineage | Validate receipt freshness, source and metric definitions before displaying a green status | Deliberately stale/missing/contradictory fixtures must show unknown or hold; no invented score | Proposal |
+
+**First pilot:** T-048 is advisory, reads existing approved records or synthetic fixtures, and must never suppress an actual
+required approval, retry a side effect, change permissions, or alter repository gates. Count repeated blocked attempts
+separately from distinct operations. Reset only when an independently verified material state change is supplied.
+Record missing evidence as unknown. Compare duplicate attempts, unresolved incidents, accepted outcomes, and owner
+interventions before and after; no outcome claim without real usage data. Revert the optional reader via normal PR if it
+does not improve the workflow.

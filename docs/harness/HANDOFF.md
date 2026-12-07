@@ -2,6 +2,10 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
+## Plugin-inspired improvement pilot — 2026-12-07
+
+Duff approved logging IMP-006 through IMP-012 in IMPROVEMENTS.md and starting the advisory, read-only repeated-failure detector (T-048). No new queue, auto-retry, approval bypass, external service or data capture. Registration and independent review precede implementation; measure real results before expansion. T-047 remains independently gated.
+
 ## Studio checkpoint — 2026-11-30 22:18 UTC
 
 Current operational snapshot; the older November 27 sections below are historical. This note does not modify task authority, leases, rules, or release gates.
