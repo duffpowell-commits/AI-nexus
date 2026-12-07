@@ -708,6 +708,23 @@
         "Render at 360 and 390 pixels with large and huge text. Preserve input, scoring, $72 pay and saves. Request independent play of the isolated candidate."
       ],
       "note": "Shared station sources at #257 a05f8f8 and #261 a6ef73d. Torque passed #257. Blitzo partially played #261."
+    },
+    {
+      "id": "T-043",
+      "title": "Rush: retain Settings row position across text size and contrast changes",
+      "repo": "Rush",
+      "milestone": "Phone settings usability",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On an isolated candidate based on #65 at 98c3119, preserve the activated Settings row across text-size and contrast rebuilds. Verify repeated touches at 360 and 390 pixels, Normal/Large matched evidence and unchanged PACE.",
+        "Keep campaign, saves, existing controls and frozen candidates intact. Run applicable checks and request independent review."
+      ]
     }
   ]
 }
