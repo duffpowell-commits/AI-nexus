@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-a7f920dad6fd",
   "branch": "local/t050-ledger-back",
-  "note": "",
+  "note": "Local derivative 3c2587b05e18c91267158099a377e25106875116 of #42; native UI regression passed at 540x960, 360x780, 390x844; 93 suite tests pass. Independent reviewer requires authorized local access. Web-specific previous report remains unverified.",
   "claimed_at": "2026-12-08T15:58:46Z",
-  "expires_at": "2026-12-08T17:58:46Z"
+  "expires_at": "2026-12-08T18:01:42Z"
 }
