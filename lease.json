@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-6aaf711b5e67",
   "branch": "codex/wrr-prep-rotation",
-  "note": "Prep tubs only, from frozen #264; independent of T-052.",
+  "note": "checkpoint bundle 004dc3feafd8: T-053-source.bundle",
   "claimed_at": "2026-12-10T11:20:56Z",
-  "expires_at": "2026-12-10T13:20:56Z"
+  "expires_at": "2026-12-10T13:28:11Z"
 }
