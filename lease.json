@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-6aaf711b5e67",
   "branch": "codex/wrr-prep-rotation",
-  "note": "resumed from codex (released); their last note: checkpoint local 004dc3feafd8: PARTIAL capacity checkpoint. Geometry moves, but 390x844 inset is 95.45% dark. Visible presentation failed. Source bundle 983715c3, evidence 799a493b. Stop pending fresh allocation.",
+  "note": "checkpoint bundle c639248fc029: T-053-c639248.bundle",
   "claimed_at": "2026-12-10T15:06:08Z",
-  "expires_at": "2026-12-10T17:06:08Z"
+  "expires_at": "2026-12-10T17:18:17Z"
 }
