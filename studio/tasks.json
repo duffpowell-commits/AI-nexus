@@ -903,6 +903,24 @@
         "Through the playable shift, capture matched before/after views and test tap, drag, wrong input and both tickets. Verify reopening the station and reloading a saved shift reflect the existing progress without replaying a placement. Check that a second shift resets the visuals.",
         "Preserve the station scripts, controls and touch geometry, grill baseline, timings, grading, fixed $72 pay, economy, saves and Kitchen cam off by default. Record exact candidate, render and interaction evidence, save regression and private artifact hash for independent review. Leave #264 and protected workflows untouched."
       ]
+    },
+    {
+      "id": "T-053",
+      "repo": "duffquest",
+      "title": "WRR: show the dated prep tubs swapping places on the 3D work surface",
+      "milestone": "Full-day 3D station presentation",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "On a separate private candidate from frozen duffquest #264 c49f69818b0512f91fff3dd58fcc5a8258e76b7f, show the three dated tubs in the order of the current prep shelf. Each accepted swap moves exactly the two affected tubs. Selecting a tub, cancelling, and dropping outside a valid slot cause no swap.",
+        "Verify both shelves through the existing player controls, including tap, drag and the one-tap alternative. Reopening a shelf restores its current order at rest. Cold reload reflects the saved whole-shelf count and the existing reset of the partial shelf, without replaying old motion.",
+        "Capture matched portrait and landscape renders and interaction evidence. Preserve the original prep labels and hit areas, other stations including the separate T-052 Pass candidate, grill baseline, rules, timing, fixed $72 pay, grading, saves, economy and camera-off default. Record the exact private source and playable hash for independent review."
+      ]
     }
   ]
 }
