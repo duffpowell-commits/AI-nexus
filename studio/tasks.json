@@ -885,6 +885,24 @@
         "Capture matched DRAIN renders at 360x800 and 390x844, Normal and Large with High Contrast. Verify the complete 350°F readout clears the handle during the lift and at rest, with the basket following its original path.",
         "Run fryer interaction and full-day model regressions. Preserve input, timings, grades, fixed $72 pay, progression and saves. Record exact local candidate and evidence for independent review."
       ]
+    },
+    {
+      "id": "T-052",
+      "repo": "duffquest",
+      "title": "WRR: show each accepted Pass food item moving onto the 3D plate",
+      "milestone": "Full-day 3D station presentation",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "From frozen duffquest #264 at c49f69818b0512f91fff3dd58fcc5a8258e76b7f, isolate a Pass-only presentation change. Each accepted food item on both tickets visibly travels to its place on the 3D plate exactly once. Wrong input and ringing the bell cause no food placement.",
+        "Through the playable shift, capture matched before/after views and test tap, drag, wrong input and both tickets. Verify reopening the station and reloading a saved shift reflect the existing progress without replaying a placement. Check that a second shift resets the visuals.",
+        "Preserve the station scripts, controls and touch geometry, grill baseline, timings, grading, fixed $72 pay, economy, saves and Kitchen cam off by default. Record exact candidate, render and interaction evidence, save regression and private artifact hash for independent review. Leave #264 and protected workflows untouched."
+      ]
     }
   ]
 }
