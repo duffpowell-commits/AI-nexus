@@ -956,6 +956,25 @@
         "Verify all nine runtime files against the previously recorded manifest. Package those same bytes in fixed order, extract and recheck every name, size and SHA-256, and boot the extracted runtime over local HTTP. Record the ZIP and PCK hashes separately. No game-source edits, re-export or protected workflow changes.",
         "Verify the authorized private destination, existing reviewer access and suitability of the exact payload before transfer. Deliver runtime only, verify the immutable remote bytes and SHA-256, and record the independent receipt or exact blocker privately. No public upload, permission expansion, spending or release. Phone play and performance verdicts require separate evidence."
       ]
+    },
+    {
+      "id": "T-056",
+      "repo": "duffquest",
+      "title": "Keep the full Cold orders restore message clear of the ticket",
+      "milestone": "Single-day station accessibility",
+      "priority": "P3",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review and merge, check ownership and claim the Cold orders spacing change. Use Godot 4.8 on an isolated candidate from frozen WRR #264 at c49f69818b0512f91fff3dd58fcc5a8258e76b7f. Keep Kitchen Cam toggle investigation, Prep and Pass work separate.",
+        "Through normal station input, make a wrong ingredient selection, save and reload Cold orders. Capture matched baseline and candidate renders with Large text, High Contrast and Kitchen Cam on. Verify the complete restore message through “build it again.” is readable with zero ticket overlap at 390×844 and 844×390 across every available text size, contrast and camera setting.",
+        "Preserve ordinary station layout, controls and touch geometry. Verify drawn controls still respond at their original positions. Run six-station full-day, save/reload, replay, grade and fixed $72 pay regressions. Retain existing art, saves and protected files.",
+        "Verify the exact private runtime and checksum on the existing authorized reviewer route. Confirm receipt of those bytes before assigning independent play and record the verdict separately."
+      ]
     }
   ]
 }
