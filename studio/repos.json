@@ -44,6 +44,7 @@
     {"name": "swinglifeaway", "role": "market", "visibility": "private", "state": "active", "rank": 8,
      "note": "Private. Nothing from it may be copied into a public repo, this one included.",
      "depends_on": []},
+    {"name": "Honesty", "role": "game", "visibility": "private", "state": "active", "depends_on": []},
     {"name": "nexus", "role": "duplicate", "visibility": "public", "state": "empty", "rank": 99,
      "note": "Empty repo, duplicate of AI-nexus. Archive (Duff's tap).", "depends_on": []},
     {"name": "Foxboard-forge", "role": "duplicate", "visibility": "public", "state": "empty", "rank": 99,
