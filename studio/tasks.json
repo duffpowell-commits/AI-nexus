@@ -1015,6 +1015,26 @@
         "Check the existing free and paid states against their displayed costs, resulting meters and save behavior. Preserve rules, dialogue and assets. Keep this task separate from T-057.",
         "For a correction, record an independent receipt of the exact private runtime and a focused normal-input verdict. Keep private source, traces, artifact identifiers and evidence on the private board."
       ]
+    },
+    {
+      "id": "T-060",
+      "repo": "Honesty",
+      "title": "Apply the approved dialogue to existing episode scenes",
+      "milestone": "Private dialogue review",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review, merge and green main checks, verify the exact frozen base, exclusive ownership of the episode dialogue and the existing private reviewer route before claiming. Coordinate the text handoff with T-057.",
+        "Use approved dialogue only in the seven existing scene groups. Preserve speaker, choice-conditioned replies, mandatory player cues and existing stage actions. Defer lines that need an unavailable visual beat. Leave cast, art, animations, input handling and protected files unchanged.",
+        "Compare spoken advances and the return to control on both choice paths, both outage triggers, the three turn-consuming actions and earned return, and the player-committed ending. Preserve all five encounters, costs, deadlines, retry, saved progress and replay.",
+        "Run the existing Godot 4.8 regressions and compare normal-input phone-sized dialogue, skip, reduced motion, checkpoint resume and retry on the exact candidate. Keep test results separate from independent dialogue and device acceptance.",
+        "Create a distinct private runtime from the dialogue candidate. Record its source, checksum, reviewer receipt and independent dialogue verdict on the private board. The open input and cast reviews retain their own decisions."
+      ]
     }
   ]
 }
