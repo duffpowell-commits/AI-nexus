@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-e3ee6ad66370",
   "branch": "review/t055-wrr48-c49f698",
-  "note": "Exact runtime packaging for the independent private review slot.",
+  "note": "checkpoint local c49f69818b05: Runtime packaging and remote byte verification complete. Private evidence and independent receipt request recorded on Nexus. Awaiting reviewer ACK; physical play separate.",
   "claimed_at": "2026-12-11T02:43:47Z",
-  "expires_at": "2026-12-11T04:43:47Z"
+  "expires_at": "2026-12-11T04:47:37Z"
 }
