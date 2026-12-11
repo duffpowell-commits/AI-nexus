@@ -975,6 +975,26 @@
         "Preserve ordinary station layout, controls and touch geometry. Verify drawn controls still respond at their original positions. Run six-station full-day, save/reload, replay, grade and fixed $72 pay regressions. Retain existing art, saves and protected files.",
         "Verify the exact private runtime and checksum on the existing authorized reviewer route. Confirm receipt of those bytes before assigning independent play and record the verdict separately."
       ]
+    },
+    {
+      "id": "T-057",
+      "repo": "Honesty",
+      "title": "Correct Slop Wars cast presentation, framing and dialogue",
+      "milestone": "Private presentation review",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review, merge and green main checks, verify ownership and claim only in an authorized workspace holding the approved quartet. Use the frozen base recorded on the private board.",
+        "Verify all four approved models, original surface materials and textures during startup and state transitions. Capture actual Godot 4.8 mobile gameplay and dialogue framing with faces and feet visible and controls clear.",
+        "Verify rig capabilities before sequencing animation. Demonstrate grounded steps, turns, expressive acting and prop contact in real playback, and measure visible scene geometry and frame times on the recorded test setup.",
+        "Check the approved seven-scene script and player cues against actual state through all five existing encounters. Regress controls, costs, save, reload and replay.",
+        "Record exact private runtime receipt and independent Torque art and dialogue review on the private board. Keep source, asset identities and evidence private."
+      ]
     }
   ]
 }
