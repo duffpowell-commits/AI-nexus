@@ -995,6 +995,26 @@
         "Check the approved seven-scene script and player cues against actual state through all five existing encounters. Regress controls, costs, save, reload and replay.",
         "Record exact private runtime receipt and independent Torque art and dialogue review on the private board. Keep source, asset identities and evidence private."
       ]
+    },
+    {
+      "id": "T-058",
+      "repo": "Honesty",
+      "title": "Reconcile mobile input on the reviewer launch surface",
+      "milestone": "Private gameplay recovery",
+      "priority": "P0",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After registration review, merge and green main checks, confirm exclusive ownership and take the task lease. Use the frozen Godot 4.8 runtime and existing private reviewer route recorded on the private board.",
+        "Compare one existing reviewer trace with the standalone evidence. Record viewport, screenshot dimensions, canvas bounds and backing size, pixel ratio, embed or fullscreen state, tap coordinates and resulting action. Record missing measurements explicitly.",
+        "If the mismatch is demonstrated, correct only the verified input or presentation layer. Otherwise checkpoint the discrepancy. Verify visible title, menu tabs and close control, both action rows before and after reflow, and recovery on the original launch surface at the three recorded phone sizes.",
+        "Check the existing free and paid states against their displayed costs, resulting meters and save behavior. Preserve rules, dialogue and assets. Keep this task separate from T-057.",
+        "For a correction, record an independent receipt of the exact private runtime and a focused normal-input verdict. Keep private source, traces, artifact identifiers and evidence on the private board."
+      ]
     }
   ]
 }
