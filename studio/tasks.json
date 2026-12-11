@@ -1015,6 +1015,25 @@
         "Check the existing free and paid states against their displayed costs, resulting meters and save behavior. Preserve rules, dialogue and assets. Keep this task separate from T-057.",
         "For a correction, record an independent receipt of the exact private runtime and a focused normal-input verdict. Keep private source, traces, artifact identifiers and evidence on the private board."
       ]
+    },
+    {
+      "id": "T-059",
+      "repo": "Rush",
+      "title": "Rush acceptance checklist: one machine-readable list of approved criteria, pinned evidence and independent acceptance",
+      "milestone": "Rush acceptance evidence",
+      "priority": "P1",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Proposal (docs/harness/proposals/T-059_RUSH_ACCEPTANCE.md + .json, draft in this registration PR) reviewed by Vig. Every criterion has a stable RUSH-AC id, its approved source, a full 40-hex commit and an evidence requirement. Unverified stays unverified; the author never sets reviewer ACK, verdict or accepted.",
+        "After registration review and merge, claim the lease. Put the reviewed checklist in Rush on a new branch from current origin/main. Reuse existing checks (tools/test.sh, tools/autoplay.sh, tests/*.gd, seeded campaign diffs, fresh-eyes status, review_inbox states). Do not touch frozen candidates #63 fe1daef, #64 a5a8d49, #65 98c3119, #66 9a28d16, #67 deabf23 or the rule-lock PR #38.",
+        "Any change to workflows, guard.py, AGENTS.md, standards/ or nexus.py validate is a protected rule change: bring it to Duff before implementation. Independent review of the exact head before merge."
+      ],
+      "note": "Assigned by Vig (Dec 11). Claude author; reviewer must be a different agent. Draft only; no Rush changes from this registration."
     }
   ]
 }
