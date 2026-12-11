@@ -1055,6 +1055,27 @@
         "Run the existing six-station day, save/reload and replay checks. Preserve recipes, consequences, grades, fixed $72 pay, hit areas, layout, mechanics, saves and signing. Use existing assets without generation purchases or placeholders.",
         "Keep source, study and evidence private. Verify the candidate runtime checksum and independent receiver receipt on the authorized private route before assigning independent visual play review. Record the verdict separately."
       ]
+    },
+    {
+      "id": "T-062",
+      "repo": "Honesty",
+      "title": "Clarify the tutorial and refine two late-scene exchanges",
+      "milestone": "Private first-player tutorial review",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review, merge, green main checks and a separate go-ahead, verify the frozen T-060 Godot 4.8 source and private reviewer route. Confirm exclusive ownership before claiming one source lane.",
+        "Derive live coaching and Continue feedback from the same saved encounter state. Show what remains after the brief or either proof is complete, and visibly label how to advance dialogue without delaying input or Skip.",
+        "Show Scan's encounter-specific Context and turn cost before commitment. When Verify is blocked only by its cost, show 'Needs 1 Context' at the role choice. Teach Coffee as an ordinary resource decision, including the extra Context spent on the scheduled sync after paid turn two. Preserve free prebrief Verify, partial proof verification and all existing charges and outcomes.",
+        "Limit dialogue edits to the approved Backlog and Scope exchanges and repeat barks in the private director brief. Remove the stale Tick reference when none remain. Retain the approved lines, player choice and its consequences, opening, outage and finale. Preserve all five encounters, assets, rules, input behavior and saves.",
+        "On the separate candidate, use visible ordinary taps in portrait and landscape with normal and large text. Cover Skip, both patty orders, early Coffee, zero-Context Verify and Coffee recovery, reload/Continue and Retry. Compare each cue and quoted cost with the actual next state and meters, including later Scans. Recheck both late scenes and the zero-Tick case against the private brief.",
+        "Keep the frozen preview intact. Record the exact private candidate, independent runtime receipt and unprompted tutorial and dialogue review separately from developer checks on the private board."
+      ]
     }
   ]
 }
