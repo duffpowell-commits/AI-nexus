@@ -1,6 +1,6 @@
 {
- "_doc": "DRAFT for Vig's round-2 review (T-059). Nothing here is accepted and nothing is enforced in CI. Classes: 'implemented-unverified' (present on main 5234059, no independent gate evidence on that head), 'approved-not-implemented' (approved requirement absent from main: status NOT IMPLEMENTED), 'legacy-regression' (independently reviewed on an unmerged frozen candidate head: a regression baseline, never acceptance of main or a later head), 'acceptance-gate' (build-wide gates). Each criterion keeps five gates apart: builder_tests, independent_code_review, actual_play, physical_device, release; every gate has the current-head status on main 5234059 and a separate list of historical rows with their own full commits. Author-run and CI rows are builder evidence only. Only a reviewer other than the author may fill a gate's current-head PASS; acceptance needs that reviewer, or Duff where marked. Owner decisions: only those on record are cited as sources; anything else is in proposed_decisions and is not treated as approved.",
- "revision": "round 2, 2026-12-11, after Vig's HOLD (PR #56 review 6301765427); made by the Duet thread on Duff's pick 'Fix it here' (2026-12-11 15:51 UTC). Round 1 was by another Claude session.",
+ "_doc": "DRAFT for Vig's round-2 review (T-059). Nothing here is accepted and nothing is enforced in CI. Classes: 'implemented-unverified' (present on main 5234059, no independent gate evidence on that head), 'approved-not-implemented' (approved requirement absent from main: status NOT IMPLEMENTED), 'legacy-regression' (independently reviewed on an unmerged frozen candidate head: a regression baseline, never acceptance of main or a later head), 'acceptance-gate' (build-wide gates), 'deferred-direction' (approved later direction, not a current release requirement). Each criterion keeps five gates apart: builder_tests, independent_code_review, actual_play, physical_device, release; every gate has the current-head status on main 5234059 and a separate list of historical rows with their own full commits. Author-run and CI rows are builder evidence only. Only a reviewer other than the author may fill a gate's current-head PASS; acceptance needs that reviewer, or Duff where marked. Owner decisions: only those on record are cited as sources; anything else is in proposed_decisions and is not treated as approved.",
+ "revision": "round 2, 2026-12-11, after Vig's HOLD (PR #56 review 6301765427); made by the Duet thread on Duff's pick 'Fix it here' (2026-12-11 15:51 UTC). Round 1 was by another Claude session. Round 3, 2026-12-11: Vig's two round-2 refinements (RUSH-AC-108 deferred direction; RUSH-AC-111 unverified, not absent) on Duff's pick 'Fix then merge' (16:31 UTC).",
  "repo": "duffpowell-commits/Rush",
  "pinned_commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
  "pinned_note": "main = dev release build 158. Same git tree (988eefd8) as PR #62 head 09c6635052c024fed89843f3c6898a5096fe61d6.",
@@ -2953,7 +2953,7 @@
   },
   {
    "id": "RUSH-AC-108",
-   "class": "approved-not-implemented",
+   "class": "deferred-direction",
    "area": "direction",
    "requirement": "2D stays the production foundation now; an expressive 3D kitchen later, keeping turn-based readability.",
    "source": {
@@ -3017,14 +3017,14 @@
      "note": "direction only"
     }
    },
-   "status": "NOT IMPLEMENTED",
-   "blocked_on": "Owner scoping",
+   "status": "DEFERRED (later direction; not a current release requirement)",
+   "blocked_on": "Owner scoping before any 3D work",
    "acceptance": {
     "by": null,
     "at": null,
     "evidence": null
    },
-   "notes": "Direction only per the lock: not authorization to build. docs/PITCH.md L31 lists 3D under 'not in this game' (doc drift, S6)."
+   "notes": "Round 3 (Vig round-2 refinement): direction only per the lock, not authorization to build and not a release requirement now. docs/PITCH.md L31 lists 3D under 'not in this game' (doc drift, S6)."
   },
   {
    "id": "RUSH-AC-109",
@@ -3184,7 +3184,7 @@
   },
   {
    "id": "RUSH-AC-111",
-   "class": "approved-not-implemented",
+   "class": "implemented-unverified",
    "area": "voice",
    "requirement": "Authentically dry line-cook humor in kitchen language, second to tactics.",
    "source": {
@@ -3194,7 +3194,8 @@
    },
    "existing_checks": [],
    "evidence_required": [
-    "copy guide or voice pass reviewed by Duff"
+    "full 40-hex commit for every evidence row",
+    "an independent reviewer's play note on whether the kitchen-language humor reads as dry and authentic on the exact build"
    ],
    "gates": {
     "builder_tests": {
@@ -3247,14 +3248,14 @@
      "note": "writing"
     }
    },
-   "status": "NOT IMPLEMENTED",
-   "blocked_on": "No task registered",
+   "status": "UNVERIFIED",
+   "blocked_on": null,
    "acceptance": {
     "by": null,
     "at": null,
     "evidence": null
    },
-   "notes": "Kitchen terms are used today; no voice pass or copy guide exists."
+   "notes": "Round 3 (Vig round-2 refinement): humor quality is unverified, not absent. Kitchen terms are used on main; no reviewer has judged the humor. A separate voice pass or copy guide would be a new requirement only if Duff scopes one."
   },
   {
    "id": "RUSH-AC-201",

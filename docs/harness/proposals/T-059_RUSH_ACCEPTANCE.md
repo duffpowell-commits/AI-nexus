@@ -1,11 +1,17 @@
-# T-059 draft: Rush acceptance checklist (round 2, for Vig's review)
+# T-059 draft: Rush acceptance checklist (round 3, for Vig's review)
 
 Status: **draft proposal**. Nothing is accepted and nothing is enforced in CI. No Rush file changed. Data: `T-059_RUSH_ACCEPTANCE.json` (this file is generated from it).
+
+## What changed in round 3 (Vig's round-2 review 6302018554: proposal PASS with two refinements)
+
+- RUSH-AC-108 (future expressive 3D) is now **deferred-direction**: later direction, not a current release requirement.
+- RUSH-AC-111 (dry line-cook humor) is now **implemented-unverified**: humor quality is unchecked, not absent; a voice pass would be a new requirement only if Duff scopes one.
+- Main merged again (keeps T-061). Made on Duff's pick "Fix then merge" (2026-12-11 16:31 UTC).
 
 ## What changed in round 2 (Vig's HOLD, PR #56 review 6301765427)
 
 1. Merged current `main` into this branch; the T-060 entry is kept, T-059 sits before it.
-2. Every criterion now has a class: **approved-not-implemented** (status NOT IMPLEMENTED), **implemented-unverified** (on main, no independent evidence on that head), **legacy-regression** (reviewed on an unmerged frozen head; a baseline, never acceptance of main) or **acceptance-gate**.
+2. Every criterion now has a class: **approved-not-implemented** (status NOT IMPLEMENTED), **implemented-unverified** (on main, no independent evidence on that head), **legacy-regression** (reviewed on an unmerged frozen head; a baseline, never acceptance of main), **acceptance-gate** or **deferred-direction** (later direction, not a release requirement now).
 3. Five gates are kept apart on every criterion: builder tests, independent code review, actual play, physical device, release. Each gate shows its status on main `5234059` and, separately, historical rows with their own full commits.
 4. The reviewed candidates #63-#67 are reconciled as RUSH-AC-201..204 with each verdict, reviewer, time and link, and none counts as current-head acceptance.
 5. The round-1 line that Duff confirmed five answers on Dec 11 is removed as a source; no record of it was found. Those five items are now proposed decisions P1-P5. Only decisions on record (D-1..D-5) are cited.
@@ -18,7 +24,7 @@ Rush `main` `5234059b00df89de56a8311ea54ad9805c88b5b8` (main = dev release build
 
 ## Counts
 
-39 criteria: 18 implemented-unverified, 11 approved-not-implemented, 6 acceptance-gate, 4 legacy-regression. Status: 24 UNVERIFIED, 11 NOT IMPLEMENTED, 4 UNVERIFIED on main. Accepted: 0.
+39 criteria: 19 implemented-unverified, 9 approved-not-implemented, 6 acceptance-gate, 1 deferred-direction, 4 legacy-regression. Status: 25 UNVERIFIED, 9 NOT IMPLEMENTED, 1 DEFERRED (later direction; not a current release requirement), 4 UNVERIFIED on main. Accepted: 0.
 
 ## Decisions on record (cited as sources)
 
@@ -83,10 +89,10 @@ Historical behaviors, not bugs against their old spec (Vig, board 2026-12-11 15:
 | 105 | approved-not-implemented | Escalation through orders/events and fatigue/ingredient shortages that stays achievable... | not built | not built | not built | not built | not built | NOT IMPLEMENTED |
 | 106 | approved-not-implemented | Saturday is a memorable, rotating finale. | not built | not built | not built | not built | not built | NOT IMPLEMENTED |
 | 107 | implemented-unverified | Free to build an audience; no ads and no payment timers. | none | none | n/a | n/a | none | UNVERIFIED |
-| 108 | approved-not-implemented | 2D stays the production foundation now; an expressive 3D kitchen later, keeping turn-ba... | n/a | n/a | n/a | n/a | n/a | NOT IMPLEMENTED |
+| 108 | deferred-direction | 2D stays the production foundation now; an expressive 3D kitchen later, keeping turn-ba... | n/a | n/a | n/a | n/a | n/a | DEFERRED (later direction; not a current release requirement) |
 | 109 | approved-not-implemented | Rotating equipment store (deterministic, week-seeded, nonessential offers; essentials p... | not built | not built | not built | not built | not built | NOT IMPLEMENTED |
 | 110 | approved-not-implemented | Cosmetic rewards for completed weeks give no power and stay separate from permanent cre... | not built | not built | not built | not built | not built | NOT IMPLEMENTED |
-| 111 | approved-not-implemented | Authentically dry line-cook humor in kitchen language, second to tactics. | n/a | n/a | none | n/a | n/a | NOT IMPLEMENTED |
+| 111 | implemented-unverified | Authentically dry line-cook humor in kitchen language, second to tactics. | n/a | n/a | none | n/a | n/a | UNVERIFIED |
 | 201 | legacy-regression | Station assignment readability: current station solid, pending walk dashed until arriva... | not on main (+1 hist.) | not on main (+1 hist.) | not on main (+3 hist.) | none | n/a (draft candidate, not published) | UNVERIFIED on main (not merged); historical verdict: scoped PASS |
 | 202 | legacy-regression | All three NEXT arrivals keep dish/BIG identity and times; the full PACE row shows when ... | not on main (+1 hist.) | not on main (+1 hist.) | not on main (+2 hist.) | none | n/a (draft candidate, not published) | UNVERIFIED on main (not merged); historical verdict: scoped PASS |
 | 203 | legacy-regression | The activated Settings row stays under the same tap across text-size and contrast rebui... | not on main (+1 hist.) | not on main (+1 hist.) | not on main (+2 hist.) | none | n/a (draft candidate, not published) | UNVERIFIED on main (not merged); historical verdict: FAIL |
@@ -143,10 +149,9 @@ Settings list scrolls by touch drag and keyboard (PageDown/End) at 360 and 390, 
 - RUSH-AC-104: Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet
 - RUSH-AC-105: Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet
 - RUSH-AC-106: Owner pick of the finale rule (not on record)
-- RUSH-AC-108: Owner scoping
+- RUSH-AC-108: Owner scoping before any 3D work
 - RUSH-AC-109: Station-correction gates; no task registered
 - RUSH-AC-110: No task registered
-- RUSH-AC-111: No task registered
 
 ## Protected-rule boundary
 Phase 1 (no protected change): the reviewed JSON goes into Rush as a doc plus a hand-run validator. Phase 2 (protected, Duff's call before anyone builds it): running that validator in CI or in nexus.py validate. CI enforcement and protected rules are unchanged by this draft.
