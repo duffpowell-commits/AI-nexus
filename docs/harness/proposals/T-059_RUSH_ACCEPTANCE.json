@@ -1,5 +1,5 @@
 {
-  "_doc": "DRAFT for Vig's review (T-059). Proposal only: nothing here is accepted. Status ladder reused from tools/review_inbox.py: unverified -> built -> artifact verified -> reviewer ACK -> verdict -> accepted. The author may set at most 'built' and only with ci-exact evidence; reviewer ACK/verdict need a different agent; accepted needs the independent reviewer, or Duff where the criterion says so. 'author-run' and 'ci-exact(unread)' rows are leads, not acceptance.",
+  "_doc": "DRAFT for Vig's review (T-059). Proposal only: nothing here is accepted. Status ladder reused from tools/review_inbox.py: unverified -> built -> artifact verified -> reviewer ACK -> verdict -> accepted. The author may set at most 'built' and only with ci-exact evidence; reviewer ACK/verdict need a different agent; accepted needs the independent reviewer, or Duff where the criterion says so. 'author-run' and 'ci-exact(unread)' rows are leads, not acceptance. Updated Dec 11 with Duff's confirmed answers; still a draft, nothing accepted, not enforced in CI.",
   "repo": "duffpowell-commits/Rush",
   "pinned_commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
   "pinned_note": "main; tree identical to PR #62 head 09c6635052c024fed89843f3c6898a5096fe61d6",
@@ -162,7 +162,8 @@
         "40-hex commit",
         "exact command and its real last line (or artifact URL + sha256)",
         "level: ci-exact or better; author-run alone never moves status",
-        "one played (not scripted) quit observed by a reviewer"
+        "one played (not scripted) quit observed by a reviewer",
+        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
       ],
       "existing_checks": [
         "test_kitchen_burn_refires",
@@ -287,7 +288,8 @@
         "40-hex commit",
         "exact command and its real last line (or artifact URL + sha256)",
         "level: ci-exact or better; author-run alone never moves status",
-        "blind first-timer play note on the exact build"
+        "blind first-timer play note on the exact build",
+        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
       ],
       "existing_checks": [
         "test_guided_opening",
@@ -580,7 +582,7 @@
     {
       "id": "RUSH-AC-014",
       "area": "week",
-      "requirement": "Mon-Sat week with a Saturday finale; a won week offers KEEP COOKING (endless).",
+      "requirement": "Mon-Sat week; Saturday finale uses rule A (rotating, meaningful Saturday challenges at achievable difficulty; B's Last Call table is a later variant); a won week offers KEEP COOKING.",
       "source": {
         "file": "docs/HANDOFF.md",
         "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
@@ -589,7 +591,8 @@
       "evidence_required": [
         "40-hex commit",
         "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
+        "level: ci-exact or better; author-run alone never moves status",
+        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
       ],
       "existing_checks": [
         "test_saturday_win_goes_endless",
@@ -614,13 +617,13 @@
         }
       ],
       "status": "unverified",
-      "blocked_on_decision": "Duff: Saturday rule A or B (docs/WEEK_FINALE_PROPOSAL.md) is still open.",
+      "blocked_on_decision": null,
       "acceptance": {
         "by": null,
         "at": null,
         "evidence": null
       },
-      "notes": "No reviewer has played Wed-Sat (Blitzo stalled at Tue)."
+      "notes": "Rule A per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'). Not yet built or checked against rule A; no reviewer has played Wed-Sat."
     },
     {
       "id": "RUSH-AC-015",
@@ -738,7 +741,7 @@
     {
       "id": "RUSH-AC-018",
       "area": "verdict",
-      "requirement": "Of 5 testers, at least 2 start a second service unasked; fun at least 6/10 after two fix rounds; turns not busywork.",
+      "requirement": "Of 5 human testers, at least 2 start a second service unasked; fun at least 6/10 after two fix rounds; turns not busywork.",
       "source": {
         "file": "docs/PITCH.md",
         "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
@@ -748,23 +751,15 @@
         "named human testers, dated notes, build id"
       ],
       "existing_checks": [],
-      "evidence_on_record": [
-        {
-          "level": "reviewer-play",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "AI reviews 7-8/10 (docs/reviews, Blitzo)",
-          "by": "ai reviewers",
-          "link": null
-        }
-      ],
+      "evidence_on_record": [],
       "status": "unverified",
-      "blocked_on_decision": "Duff: do AI play reviews count as 'testers', or humans only?",
+      "blocked_on_decision": null,
       "acceptance": {
         "by": null,
         "at": null,
         "evidence": null
       },
-      "notes": ""
+      "notes": "Humans only per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'). AI sessions are QA evidence, never tester evidence. No human tester data on record."
     },
     {
       "id": "RUSH-AC-019",
@@ -824,13 +819,13 @@
         }
       ],
       "status": "unverified",
-      "blocked_on_decision": "Vig/Duff: does a fresh same-family context count as independent for acceptance, or must it be a different agent (Torque, Blitzo)?",
+      "blocked_on_decision": null,
       "acceptance": {
         "by": null,
         "at": null,
         "evidence": null
       },
-      "notes": "That reviewer was a fresh Claude context, same model family as the builder."
+      "notes": "Per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'): a fresh-context Claude review counts as independent CODE review. It never substitutes for actual play or phone acceptance."
     },
     {
       "id": "RUSH-AC-021",
@@ -842,7 +837,8 @@
         "ref": "Done means: installed or live"
       },
       "evidence_required": [
-        "Duff or a phone reviewer on the exact APK sha256"
+        "Duff or a phone reviewer on the exact APK sha256",
+        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
       ],
       "existing_checks": [
         "CI apksigner verify step"
@@ -887,7 +883,7 @@
     "source": {
       "file": "Duff's director creative lock, Dec 10 2026",
       "commit": null,
-      "ref": "not recorded in Rush; needs a dated entry in docs/DECISIONS.md before these can be locked"
+      "ref": "Per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'): record in Rush docs/DECISIONS.md. Proposed entry: T-059_DECISIONS_ENTRY.md. Lands in Rush only after T-059 registration is reviewed, merged and claimed."
     },
     "items": [
       "RUSH-AC-101 max 3 active cooks",
@@ -895,13 +891,12 @@
       "RUSH-AC-103 understaffed: the shop offers a randomized new hire with a distinct personality and specialty",
       "RUSH-AC-104 escalating orders, fatigue and shortages, always achievable",
       "RUSH-AC-105 a variable, memorable Saturday finale",
-      "RUSH-AC-106 free, to build an audience",
-      "RUSH-AC-107 later expressive 3D without losing tactical readability; no wholesale rewrite or 3D conversion yet"
+      "RUSH-AC-106 free, to build an audience (supersedes PITCH.md premium price)",
+      "RUSH-AC-107 2D first; expressive 3D later without losing tactical readability; no wholesale rewrite or 3D conversion now (supersedes PITCH.md 'no 3D')"
     ],
-    "conflicts_for_duff": [
-      "PITCH.md says 'Premium ~$4.99 to $6.99' vs lock 'free to build an audience' (106)",
-      "PITCH.md 'Not in this game: 3D' vs lock 'eventually expressive 3D' (107)",
-      "PITCH.md side test ended Dec 1 and T-016 verdict is open, while Rush has been the studio focus since Nov 26"
+    "conflicts_for_duff": [],
+    "resolved": [
+      "Pricing and 3D: latest direction wins (Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'))."
     ]
   }
 }
