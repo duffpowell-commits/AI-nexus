@@ -938,6 +938,23 @@
         "Compare Compatibility import, warnings, startup, export size, peak memory, frame-time median/p95/p99 and six-station behavior, fixed $72, saves, touch/orientation and animation evidence under identical conditions. Separate Android and physical-device coverage. Mobile streaming is optional only on supported hardware after baseline validation.",
         "Use only verified private runtime-only delivery with privacy preflight. Record independent play or its blocker, proposal for engine choice and limits; no production change, release or spending."
       ]
+    },
+    {
+      "id": "T-055",
+      "repo": "duffquest",
+      "title": "Package the exact WRR Godot 4.8 single-day runtime for private phone review",
+      "milestone": "Private single-day phone review",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review, merge and confirmation of an available independent phone reviewer, claim the task. Use the existing T-054 Godot 4.8 Web export from WRR #264 at c49f69818b0512f91fff3dd58fcc5a8258e76b7f. Preserve the frozen 4.7.2, Prep and Pass candidates.",
+        "Verify all nine runtime files against the previously recorded manifest. Package those same bytes in fixed order, extract and recheck every name, size and SHA-256, and boot the extracted runtime over local HTTP. Record the ZIP and PCK hashes separately. No game-source edits, re-export or protected workflow changes.",
+        "Verify the authorized private destination, existing reviewer access and suitability of the exact payload before transfer. Deliver runtime only, verify the immutable remote bytes and SHA-256, and record the independent receipt or exact blocker privately. No public upload, permission expansion, spending or release. Phone play and performance verdicts require separate evidence."
+      ]
     }
   ]
 }
