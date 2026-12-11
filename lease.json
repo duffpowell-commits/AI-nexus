@@ -3,7 +3,7 @@
   "agent": "codex",
   "session": "s-ffbbfa09284e",
   "branch": "local/wrr-godot48-benchmark",
-  "note": "",
+  "note": "checkpoint local c49f69818b05: Matched local Compatibility comparison complete. Both Web exports booted, six stations and bidirectional save checks passed. Evidence manifest SHA-256 50a9455dd0245c005fbf363ea455375ec32933daa9629a341a6cfec08ec51511. Independent play and physical Android checks open.",
   "claimed_at": "2026-12-11T01:02:14Z",
-  "expires_at": "2026-12-11T03:02:14Z"
+  "expires_at": "2026-12-11T03:20:15Z"
 }
