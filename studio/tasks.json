@@ -1035,6 +1035,26 @@
         "Run the existing Godot 4.8 regressions and compare normal-input phone-sized dialogue, skip, reduced motion, checkpoint resume and retry on the exact candidate. Keep test results separate from independent dialogue and device acceptance.",
         "Create a distinct private runtime from the dialogue candidate. Record its source, checksum, reviewer receipt and independent dialogue verdict on the private board. The open input and cast reviews retain their own decisions."
       ]
+    },
+    {
+      "id": "T-061",
+      "repo": "duffquest",
+      "title": "Show the same layered club sandwich in the order tile, hand and plate",
+      "milestone": "Single-day station art fidelity",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "After independent registration review, merge and green main checks, confirm exclusive ownership before claiming. Base the isolated Godot 4.8 art candidate on the frozen T-056 source recorded on the private board. Coordinate with the separate Pass placement review and preserve its motion and the Prep candidate.",
+        "Reuse the approved triple-decker geometry for the actual Table 4 CLUB tile and the existing held and plated views. Show toasted crust and distinct filling layers at game scale. Verify cut-face orientation, hand or tool contact during handling, and contact with the plate after release. Preserve the existing sandwich identity, other foods and accessible fallback.",
+        "Use normal station input and compare matched baseline and candidate views at 390x844 and 844x390 in Standard and Large text with standard and high contrast. Capture the offered tile, held sandwich and plated result. Check readability, orientation and contact through the actual interaction.",
+        "Run the existing six-station day, save/reload and replay checks. Preserve recipes, consequences, grades, fixed $72 pay, hit areas, layout, mechanics, saves and signing. Use existing assets without generation purchases or placeholders.",
+        "Keep source, study and evidence private. Verify the candidate runtime checksum and independent receiver receipt on the authorized private route before assigning independent visual play review. Record the verdict separately."
+      ]
     }
   ]
 }
