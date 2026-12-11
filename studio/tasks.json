@@ -921,6 +921,23 @@
         "Verify both shelves through the existing player controls, including tap, drag and the one-tap alternative. Reopening a shelf restores its current order at rest. Cold reload reflects the saved whole-shelf count and the existing reset of the partial shelf, without replaying old motion.",
         "Capture matched portrait and landscape renders and interaction evidence. Preserve the original prep labels and hit areas, other stations including the separate T-052 Pass candidate, grill baseline, rules, timing, fixed $72 pay, grading, saves, economy and camera-off default. Record the exact private source and playable hash for independent review."
       ]
+    },
+    {
+      "id": "T-054",
+      "repo": "duffquest",
+      "title": "Compare Godot 4.8 and 4.7.2 on the frozen WRR six-station preview",
+      "milestone": "Isolated engine evaluation",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless"
+      ],
+      "done_when": [
+        "Use exact c49f69818b0512f91fff3dd58fcc5a8258e76b7f in isolated local copies. Freeze editor, matching template hashes, settings, input traces and commands. No game repo push or protected workflow change.",
+        "Compare Compatibility import, warnings, startup, export size, peak memory, frame-time median/p95/p99 and six-station behavior, fixed $72, saves, touch/orientation and animation evidence under identical conditions. Separate Android and physical-device coverage. Mobile streaming is optional only on supported hardware after baseline validation.",
+        "Use only verified private runtime-only delivery with privacy preflight. Record independent play or its blocker, proposal for engine choice and limits; no production change, release or spending."
+      ]
     }
   ]
 }
