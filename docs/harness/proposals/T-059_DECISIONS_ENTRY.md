@@ -1,29 +1,30 @@
-# Proposed entry for Rush docs/DECISIONS.md (T-059 draft, not yet applied)
+# Proposed entry for Rush docs/DECISIONS.md (T-059 draft, PROPOSED, not applied)
 
-Applied to Rush only after T-059 registration is reviewed, merged and claimed. Text below is the entry.
+Round 2 (Dec 11): this is proposal P1 in `T-059_RUSH_ACCEPTANCE.json`. It is not on record as approved. It lands in Rush only after T-059 is reviewed, merged and claimed, and after Duff approves the wording. Round 1 said Duff confirmed this on Dec 11; no record of that was found, so that line is removed.
 
 ---
 
-## 2026-12-10: Director creative lock (Duff); confirmed with checklist answers 2026-12-11
+## 2026-12-10: Director creative lock (Duff, via Vig on the studio board)
 
-Duff's creative lock for Rush (Dec 10), recorded on Dec 11 after Duff confirmed Vig's checklist answers ("Yes, all five").
+Source on record: the studio board entry "RUSH DIRECTOR CREATIVE LOCK", 2026-12-10 08:05 UTC, owner-approved per that entry.
 
-**Locked**
-- Demanding, fair turn-based kitchen tactics with authentic humor, heavy replayability and a crew players care about.
+**Locked (as the lock states it)**
+- Tactics first, dry line-cook humor second. The ticket rail is the enemy; one-thumb turn-based service with readable forecasts and fair pressure.
 - At most 3 active cooks.
-- Survivors keep their progression between weeks. A cook who quits is gone for that campaign.
-- When understaffed, the shop offers a randomized new hire with a distinct personality and specialty.
-- Orders, fatigue and shortages escalate, always within achievable bounds.
-- Saturday finale: rule A (docs/WEEK_FINALE_PROPOSAL.md): rotating, meaningful Saturday challenges at achievable difficulty. Rule B's Last Call table may come back later as a variant.
-- Free, to build an audience.
-- 2D first. Expressive 3D later, without losing tactical readability. No wholesale rewrite or 3D conversion now.
+- Surviving cooks keep their progression across weeks. A cook who quits is gone for that campaign.
+- When under the cap, the shop always offers a random new cook with a distinct personality and specialty. Hiring is a decision, not free resurrection.
+- Exact prices, the hire pool, progression curves and save migration need a scoped design and acceptance first. No automatic balance changes.
+- Orders/events, fatigue and ingredient shortages escalate, always achievable, telegraphed and learnable.
+- Saturday is a memorable rotating finale.
+- Free, to build an audience; no ads or payment timers.
+- 2D is the production foundation now; an expressive 3D kitchen later, keeping turn-based readability. Direction only, not authorization to build.
+- Keep the approved 86 It isolated prototype, the equipment/station decisions and cosmetics (cosmetics give no power). Preserve frozen candidates, saves, phone usability and the 8.5 internal gate.
 
-**Supersedes in docs/PITCH.md**
-- "Premium ~$4.99 to $6.99 with the first service free" → free.
-- "Not in this game: 3D" → 2D now, expressive 3D later.
+**Supersedes in this repo (docs edits are proposed separately, P2)**
+- docs/PITCH.md: "Premium ~$4.99 to $6.99" becomes free.
+- docs/PITCH.md: "3D" under "not in this game" becomes 2D now, expressive 3D later.
 
-**Acceptance rules (Dec 11)**
-- Kill-criteria testers are real people. AI play sessions are QA evidence, not tester evidence.
-- A fresh-context Claude review counts as independent code review under docs/FRESH_EYES.md. It never replaces actual play or a phone check.
-
-**Still open:** Duff's keep-or-park verdict (T-016), human tester round, 86 event (T-028).
+**Not decided here (open, flagged as proposed in T-059)**
+- Saturday finale rule A or B (P3).
+- Whether only human testers count for the kill criteria (P4).
+- Whether a fresh-context Claude review counts as independent code review (P5).

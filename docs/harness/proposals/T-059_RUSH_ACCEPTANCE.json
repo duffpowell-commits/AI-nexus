@@ -1,902 +1,3712 @@
 {
-  "_doc": "DRAFT for Vig's review (T-059). Proposal only: nothing here is accepted. Status ladder reused from tools/review_inbox.py: unverified -> built -> artifact verified -> reviewer ACK -> verdict -> accepted. The author may set at most 'built' and only with ci-exact evidence; reviewer ACK/verdict need a different agent; accepted needs the independent reviewer, or Duff where the criterion says so. 'author-run' and 'ci-exact(unread)' rows are leads, not acceptance. Updated Dec 11 with Duff's confirmed answers; still a draft, nothing accepted, not enforced in CI.",
-  "repo": "duffpowell-commits/Rush",
-  "pinned_commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-  "pinned_note": "main; tree identical to PR #62 head 09c6635052c024fed89843f3c6898a5096fe61d6",
-  "frozen_untouched": {
-    "#63": "fe1daef75548d67b4b60e76fda21aa29664242e0",
-    "#64": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
-    "#65": "98c311966786bfdb86709bb4dbb0168a04870ec8",
-    "#66": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
-    "#67": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
-    "#38 rule-lock": "1f9ef883b705daeae410582b61666dc1e462f30f"
+ "_doc": "DRAFT for Vig's round-2 review (T-059). Nothing here is accepted and nothing is enforced in CI. Classes: 'implemented-unverified' (present on main 5234059, no independent gate evidence on that head), 'approved-not-implemented' (approved requirement absent from main: status NOT IMPLEMENTED), 'legacy-regression' (independently reviewed on an unmerged frozen candidate head: a regression baseline, never acceptance of main or a later head), 'acceptance-gate' (build-wide gates). Each criterion keeps five gates apart: builder_tests, independent_code_review, actual_play, physical_device, release; every gate has the current-head status on main 5234059 and a separate list of historical rows with their own full commits. Author-run and CI rows are builder evidence only. Only a reviewer other than the author may fill a gate's current-head PASS; acceptance needs that reviewer, or Duff where marked. Owner decisions: only those on record are cited as sources; anything else is in proposed_decisions and is not treated as approved.",
+ "revision": "round 2, 2026-12-11, after Vig's HOLD (PR #56 review 6301765427); made by the Duet thread on Duff's pick 'Fix it here' (2026-12-11 15:51 UTC). Round 1 was by another Claude session.",
+ "repo": "duffpowell-commits/Rush",
+ "pinned_commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+ "pinned_note": "main = dev release build 158. Same git tree (988eefd8) as PR #62 head 09c6635052c024fed89843f3c6898a5096fe61d6.",
+ "frozen_untouched": {
+  "#63": "fe1daef75548d67b4b60e76fda21aa29664242e0",
+  "#64": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
+  "#65": "98c311966786bfdb86709bb4dbb0168a04870ec8",
+  "#66": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
+  "#67": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
+  "#38 rule-lock": "1f9ef883b705daeae410582b61666dc1e462f30f"
+ },
+ "decisions_on_record": [
+  {
+   "id": "D-1",
+   "what": "Rush director creative lock",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   }
   },
-  "criteria": [
-    {
-      "id": "RUSH-AC-001",
-      "area": "rules",
-      "requirement": "Tickets carry clocks; one turn is one minute of service; tables walk when the clock runs out.",
-      "source": {
-        "file": "docs/PITCH.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Pillar 2; Q NOW M1 item 1"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "rule test asserting clock decrement per turn and walkout at zero"
-      ],
-      "existing_checks": [
-        "tests/run_tests.gd: test_kitchen_fire_to_table, test_kitchen_walks_and_stress, test_walkout_limit_exact"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_fire_to_table, test_walkout_limit_exact",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-002",
-      "area": "rules",
-      "requirement": "Stations plus PASS; stations open by service (grill+fry S1, saute S2, cold S3).",
-      "source": {
-        "file": "CLAUDE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Nov 25 stations by service (Duff's pick)"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
-      ],
-      "existing_checks": [
-        "test_kitchen_stations_open",
-        "autoplay STATIONS PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_stations_open",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        },
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/autoplay.sh -> AUTOPLAY PASS, 0 FAIL lines; includes STATIONS PASS",
-          "by": "claude",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-003",
-      "area": "rules",
-      "requirement": "Each cook has 3 actions a turn (crew_ap default 3); invalid actions spend nothing.",
-      "source": {
-        "file": "docs/PITCH.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Pillar 2"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
-      ],
-      "existing_checks": [
-        "test_invalid_actions_never_spend",
-        "test_own_station_tap_feedback_spends_nothing",
-        "autoplay ZERO AP PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_invalid_actions_never_spend",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-004",
-      "area": "rules",
-      "requirement": "Burns, stress and walkouts: a burnt pan refires, stress past the cap makes a cook quit (first one takes five), a quit cook is gone for the night.",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 1"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "one played (not scripted) quit observed by a reviewer",
-        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
-      ],
-      "existing_checks": [
-        "test_kitchen_burn_refires",
-        "test_quit_warning_matches_end_turn",
-        "test_second_wind_and_ramp",
-        "test_gone_for_the_night"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_burn_refires, test_gone_for_the_night",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Blitzo (PR #62) never reached a real quit in play; scripted tests only."
-    },
-    {
-      "id": "RUSH-AC-005",
-      "area": "rail",
-      "requirement": "The rail shows what is coming next (next 3) readably.",
-      "source": {
-        "file": "docs/PITCH.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Pillar 1"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "render at 360 and 390 px, Normal and Large text, all three NEXT entries visible"
-      ],
-      "existing_checks": [
-        "guidance_render.gd",
-        "autoplay RAIL PAGE PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/autoplay.sh -> AUTOPLAY PASS, 0 FAIL lines; includes RAIL PAGE PASS",
-          "by": "claude",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Known gap: T-034 (NEXT arrivals cut on narrow screens) is open on frozen #65; do not count until that lands or is rejected."
-    },
-    {
-      "id": "RUSH-AC-006",
-      "area": "screen",
-      "requirement": "Playable screen: rail, line, crew, FIRE / PLATE / RUN (plus PREP, RUSH), END TURN.",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 2"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
-      ],
-      "existing_checks": [
-        "autoplay TAP PASS, PLAY PASS, FLOW PASS, WINDOW PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/autoplay.sh -> AUTOPLAY PASS, 0 FAIL lines; includes TAP PASS, PLAY PASS",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-007",
-      "area": "teaching",
-      "requirement": "First minute teaches a new player (guided Monday, coach hints, KEY card).",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 2 (first-minute hint)"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "blind first-timer play note on the exact build",
-        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
-      ],
-      "existing_checks": [
-        "test_guided_opening",
-        "test_coach_hints_short",
-        "autoplay COACH PASS, GUIDE PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_guided_opening",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-008",
-      "area": "screen",
-      "requirement": "End-of-service grade screen whose points add up.",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 6"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
-      ],
-      "existing_checks": [
-        "test_kitchen_grade",
-        "autoplay GRADE PASS, GRADE FIT PASS",
-        "tests/build145_polish.gd"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_grade",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        },
-        {
-          "level": "reviewer-play",
-          "commit": "325f4b367a831dfb5fe6ba96ffcb5a0be3a278f3",
-          "what": "Blitzo build 153: sheet read 97 of 100, parts add up (earlier head, not 09c6635)",
-          "by": "blitzo",
-          "link": "https://github.com/duffpowell-commits/Rush/pull/62#issuecomment-7307639334"
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "QUEUE.md still shows this unticked while tasks/todo.md ticks it: doc drift to fix in the Rush PR."
-    },
-    {
-      "id": "RUSH-AC-009",
-      "area": "events",
-      "requirement": "Service events: a 12-top push, an 86, a refire call-out.",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 5; Pillar 3"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "each event seen in a seeded service by normal input"
-      ],
-      "existing_checks": [
-        "test_kitchen_events (PARTY OF 12)",
-        "test_kitchen_burn_refires (REFIRE call-out)"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_events",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "86 is not built: T-028 is registered and waits. Split into 009a/b/c in the Rush PR so two parts can pass without the third."
-    },
-    {
-      "id": "RUSH-AC-010",
-      "area": "art-sound",
-      "requirement": "Real art and sound for one service.",
-      "source": {
-        "file": "QUEUE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "NOW M1 item 4"
-      },
-      "evidence_required": [
-        "owner approval of art on a card (PROTOCOL 8)",
-        "assets/audio/SOURCES.md lists every clip"
-      ],
-      "existing_checks": [
-        "autoplay SOUND PASS, MUSIC PASS, INK PASS"
-      ],
-      "evidence_on_record": [],
-      "status": "unverified",
-      "blocked_on_decision": "Duff: does the current sprite set count as 'real art' for M1?",
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Sound and the PR #41 cook sprites exist; no owner art acceptance found on record."
-    },
-    {
-      "id": "RUSH-AC-011",
-      "area": "controls",
-      "requirement": "Tap a cook to select, tap a reachable station to walk, the action button acts; repeated station taps never act or swap cooks.",
-      "source": {
-        "file": "docs/DECISIONS.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "2026-11-27 approved plan PR #41"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "native touch at 360x640, 390x780, 960x540"
-      ],
-      "existing_checks": [
-        "tests/mobile_touch.gd",
-        "tests/four_service_inputs.gd",
-        "test_tap_command",
-        "autoplay TAP COMMAND PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_tap_command",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-012",
-      "area": "controls",
-      "requirement": "A drag previews destination and cost; invalid release, cancel, resize, pause and focus loss spend nothing.",
-      "source": {
-        "file": "docs/DECISIONS.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "2026-11-27 approved plan PR #41"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status"
-      ],
-      "existing_checks": [
-        "test_drag_command",
-        "autoplay DRAG COMMAND PASS, CANCEL PASS, INTERRUPT PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_drag_command",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-013",
-      "area": "saves",
-      "requirement": "A save resumes the same minute; older save versions migrate.",
-      "source": {
-        "file": "CLAUDE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Nov 25 save carries the service in progress"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "web: tools/web_save_check.py in Chromium on the exact web artifact"
-      ],
-      "existing_checks": [
-        "test_kitchen_save_resumes_same_service",
-        "test_save_migrates_v1/v2",
-        "test_v9_active_run_migration",
-        "test_v10_week_migration",
-        "tests/launch_save.gd",
-        "tools/web_save_check.py"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_save_resumes_same_service, test_v10_week_migration",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-014",
-      "area": "week",
-      "requirement": "Mon-Sat week; Saturday finale uses rule A (rotating, meaningful Saturday challenges at achievable difficulty; B's Last Call table is a later variant); a won week offers KEEP COOKING.",
-      "source": {
-        "file": "docs/HANDOFF.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Dec 1 build 135 candidate (merged via #61)"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
-      ],
-      "existing_checks": [
-        "test_saturday_win_goes_endless",
-        "test_week_grade_and_stars",
-        "tests/week_render.gd",
-        "autoplay WEEK PASS, STARS PASS"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_saturday_win_goes_endless",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Rule A per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'). Not yet built or checked against rule A; no reviewer has played Wed-Sat."
-    },
-    {
-      "id": "RUSH-AC-015",
-      "area": "balance",
-      "requirement": "Difficulty stays inside approved bounds: service 2 bot loss at or under 55%, and the 40 seeded campaigns match the recorded baseline unless a change is approved.",
-      "source": {
-        "file": "CLAUDE.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Nov 25 audit; build 135 campaign"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "CI campaign diff vs docs/benchmarks/combined-campaign.txt"
-      ],
-      "existing_checks": [
-        "test_kitchen_service_curve",
-        "test_kitchen_progression_balance",
-        "CI campaign/benchmark diff steps"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_kitchen_service_curve",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-016",
-      "area": "mobile",
-      "requirement": "Readable and usable at 360 and 390 px, Large/Huge text and High Contrast, Settings included.",
-      "source": {
-        "file": "standards/06-controls.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "+ T-034/T-043/T-049"
-      },
-      "evidence_required": [
-        "40-hex commit",
-        "exact command and its real last line (or artifact URL + sha256)",
-        "level: ci-exact or better; author-run alone never moves status",
-        "render set per size and text option"
-      ],
-      "existing_checks": [
-        "tests/*_render.gd",
-        "tests/build145_polish.gd",
-        "test_touch_targets"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "author-run",
-          "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-          "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; includes test_touch_targets",
-          "by": "claude",
-          "link": null
-        },
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Open fixes sit on frozen #65/#66/#67; criterion cannot pass on main until they resolve."
-    },
-    {
-      "id": "RUSH-AC-017",
-      "area": "verdict",
-      "requirement": "Duff's keep-or-park verdict after playing one service on his phone.",
-      "source": {
-        "file": "docs/PITCH.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Kill criteria 1; T-016"
-      },
-      "evidence_required": [
-        "Duff's dated verdict in Rush QUEUE.md"
-      ],
-      "existing_checks": [],
-      "evidence_on_record": [],
-      "status": "unverified",
-      "blocked_on_decision": "Only Duff. T-016 is still todo.",
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-018",
-      "area": "verdict",
-      "requirement": "Of 5 human testers, at least 2 start a second service unasked; fun at least 6/10 after two fix rounds; turns not busywork.",
-      "source": {
-        "file": "docs/PITCH.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Kill criteria 2-4"
-      },
-      "evidence_required": [
-        "named human testers, dated notes, build id"
-      ],
-      "existing_checks": [],
-      "evidence_on_record": [],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Humans only per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'). AI sessions are QA evidence, never tester evidence. No human tester data on record."
-    },
-    {
-      "id": "RUSH-AC-019",
-      "area": "gate",
-      "requirement": "Exact-head CI green: ALL PASS, AUTOPLAY PASS and the repo's render/benchmark steps.",
-      "source": {
-        "file": "AGENTS.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Before every push / Done means"
-      },
-      "evidence_required": [
-        "CI run id on the exact head, log lines quoted"
-      ],
-      "existing_checks": [
-        "build.yml test + android jobs"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "ci-exact(unread)",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "CI run #157 (id 46655041196) on 09c6635, reported green by the PR #62 fresh-eyes review; not re-read by Claude",
-          "by": "ci",
-          "link": null
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    },
-    {
-      "id": "RUSH-AC-020",
-      "area": "gate",
-      "requirement": "Fresh-eyes PASS from a reviewer with a fresh context on the exact head.",
-      "source": {
-        "file": "docs/FRESH_EYES.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Steps 1-4"
-      },
-      "evidence_required": [
-        "PR review body 'FRESH-EYES REVIEW: PASS <sha>' + fresh-eyes status success on that sha"
-      ],
-      "existing_checks": [
-        "fresh_eyes.yml"
-      ],
-      "evidence_on_record": [
-        {
-          "level": "reviewer",
-          "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
-          "what": "FRESH-EYES REVIEW: PASS 09c6635, status success",
-          "by": "fresh Claude subagent",
-          "link": "https://github.com/duffpowell-commits/Rush/pull/62#pullrequestreview-6132380961"
-        }
-      ],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'): a fresh-context Claude review counts as independent CODE review. It never substitutes for actual play or phone acceptance."
-    },
-    {
-      "id": "RUSH-AC-021",
-      "area": "release",
-      "requirement": "Signed APK installs and updates over the previous build on Duff's phone; launcher icon looks right.",
-      "source": {
-        "file": "standards/00-core.md",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "Done means: installed or live"
-      },
-      "evidence_required": [
-        "Duff or a phone reviewer on the exact APK sha256",
-        "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
-      ],
-      "existing_checks": [
-        "CI apksigner verify step"
-      ],
-      "evidence_on_record": [],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": "Fresh-eyes on #62 says a physical install was not checked."
-    },
-    {
-      "id": "RUSH-AC-022",
-      "area": "release",
-      "requirement": "itch HTML5 and Android channels serve the exact build, checked directly (not inferred from CI).",
-      "source": {
-        "file": "AI-nexus studio/tasks.json",
-        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
-        "ref": "T-021 done_when 3"
-      },
-      "evidence_required": [
-        "channel URL, build label read from the live page or APK, timestamp"
-      ],
-      "existing_checks": [
-        "butler push step"
-      ],
-      "evidence_on_record": [],
-      "status": "unverified",
-      "blocked_on_decision": null,
-      "acceptance": {
-        "by": null,
-        "at": null,
-        "evidence": null
-      },
-      "notes": ""
-    }
-  ],
-  "pending_source_owner_lock": {
-    "source": {
-      "file": "Duff's director creative lock, Dec 10 2026",
-      "commit": null,
-      "ref": "Per Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'): record in Rush docs/DECISIONS.md. Proposed entry: T-059_DECISIONS_ENTRY.md. Lands in Rush only after T-059 registration is reviewed, merged and claimed."
-    },
-    "items": [
-      "RUSH-AC-101 max 3 active cooks",
-      "RUSH-AC-102 survivors keep progression between weeks; a cook who quits is gone for that campaign",
-      "RUSH-AC-103 understaffed: the shop offers a randomized new hire with a distinct personality and specialty",
-      "RUSH-AC-104 escalating orders, fatigue and shortages, always achievable",
-      "RUSH-AC-105 a variable, memorable Saturday finale",
-      "RUSH-AC-106 free, to build an audience (supersedes PITCH.md premium price)",
-      "RUSH-AC-107 2D first; expressive 3D later without losing tactical readability; no wholesale rewrite or 3D conversion now (supersedes PITCH.md 'no 3D')"
-    ],
-    "conflicts_for_duff": [],
-    "resolved": [
-      "Pricing and 3D: latest direction wins (Duff, Dec 11 2026 08:2x: confirmed Vig's five answers ('Yes, all five'))."
-    ]
+  {
+   "id": "D-2",
+   "what": "86 It as a bounded optional special-service prototype after the station correction clears its gates",
+   "source": {
+    "file": "Nexus board (private): OWNER APPROVAL RUSH-86-001",
+    "commit": null,
+    "ref": "2026-12-05 08:17 UTC"
+   }
+  },
+  {
+   "id": "D-3",
+   "what": "Rotating equipment store, station specialization, non-power cosmetic rewards",
+   "source": {
+    "file": "Nexus board (private): OWNER APPROVAL RUSH-SHOP-001",
+    "commit": null,
+    "ref": "2026-12-05 08:19 UTC"
+   }
+  },
+  {
+   "id": "D-4",
+   "what": "Week stars (C) and week grade (D) built; Saturday rule A/B left open",
+   "source": {
+    "file": "docs/WEEK_FINALE_PROPOSAL.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Duff, Dec 1: 'Do d and c like you suggested.'"
+   }
+  },
+  {
+   "id": "D-5",
+   "what": "Fresh-eyes gate: a fresh-context reviewer's 'FRESH-EYES REVIEW: PASS' on the exact head",
+   "source": {
+    "file": "docs/FRESH_EYES.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "whole file"
+   }
   }
+ ],
+ "proposed_decisions": [
+  {
+   "id": "P1",
+   "what": "Record the Dec 10 lock in Rush docs/DECISIONS.md (text: T-059_DECISIONS_ENTRY.md)",
+   "status": "proposed"
+  },
+  {
+   "id": "P2",
+   "what": "Rewrite docs/PITCH.md price and 3D lines to match the lock (the lock itself is on record; the doc edit is proposed)",
+   "status": "proposed"
+  },
+  {
+   "id": "P3",
+   "what": "Saturday finale rule A",
+   "status": "proposed: not on record"
+  },
+  {
+   "id": "P4",
+   "what": "Only real people count as kill-criteria testers; AI play is QA evidence",
+   "status": "proposed: not on record"
+  },
+  {
+   "id": "P5",
+   "what": "A fresh-context Claude review counts as independent code review and never as play or phone acceptance",
+   "status": "proposed: not on record"
+  },
+  {
+   "id": "P6",
+   "what": "Vig's human playtest protocol for RUSH-AC-018 (board 2026-12-11 15:06 UTC)",
+   "status": "proposed by Vig"
+  }
+ ],
+ "unverified_claims_removed": [
+  "Round 1 said Duff confirmed five answers on Dec 11 ('Yes, all five'). No record of that was found by the round-2 editor (the authoring chat is not readable from here). It is no longer cited as a source; the five items are P1-P5."
+ ],
+ "superseded_behaviors": [
+  {
+   "id": "S1",
+   "where": "scripts/game.gd ~L838-845 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "A house cook is marked gone only if another house cook remains; the last one always returns next service",
+   "superseded_by": "RUSH-AC-102"
+  },
+  {
+   "id": "S2",
+   "where": "scripts/game.gd retry_service ~L3314 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "RETRY brings walked-out cooks back",
+   "superseded_by": "RUSH-AC-102"
+  },
+  {
+   "id": "S3",
+   "where": "scripts/game.gd ~L1007 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "NEW WEEK clears the save (no campaign carry-over)",
+   "superseded_by": "RUSH-AC-103"
+  },
+  {
+   "id": "S4",
+   "where": "scripts/game.gd ~L893-895 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "A served Saturday switches the run to endless (KEEP COOKING)",
+   "superseded_by": "RUSH-AC-103 / RUSH-AC-106"
+  },
+  {
+   "id": "S5",
+   "where": "scripts/game.gd ~L868-870 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "Only DEV, MO and JO gain persistent XP",
+   "superseded_by": "RUSH-AC-103 / RUSH-AC-104"
+  },
+  {
+   "id": "S6",
+   "where": "docs/PITCH.md L26, L31 @ 5234059b00df89de56a8311ea54ad9805c88b5b8",
+   "behavior": "Premium price; 3D listed as not in this game",
+   "superseded_by": "RUSH-AC-107 / RUSH-AC-108"
+  }
+ ],
+ "superseded_note": "Historical behaviors, not bugs against their old spec (Vig, board 2026-12-11 15:06 UTC, line refs on #67 deabf23; re-located on main by the round-2 editor). They are NOT regression criteria: no test may lock them in.",
+ "protected_boundary": "Phase 1 (no protected change): the reviewed JSON goes into Rush as a doc plus a hand-run validator. Phase 2 (protected, Duff's call before anyone builds it): running that validator in CI or in nexus.py validate. CI enforcement and protected rules are unchanged by this draft.",
+ "criteria": [
+  {
+   "id": "RUSH-AC-001",
+   "class": "implemented-unverified",
+   "area": "rules",
+   "requirement": "Tickets carry clocks; one turn is one minute of service; tables walk when the clock runs out.",
+   "source": {
+    "file": "docs/PITCH.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Pillar 2; Q NOW M1 item 1"
+   },
+   "existing_checks": [
+    "tests/run_tests.gd: test_kitchen_fire_to_table, test_kitchen_walks_and_stress, test_walkout_limit_exact"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "rule test asserting clock decrement per turn and walkout at zero"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-002",
+   "class": "implemented-unverified",
+   "area": "rules",
+   "requirement": "Stations plus PASS; stations open by service (grill+fry S1, saute S2, cold S3).",
+   "source": {
+    "file": "CLAUDE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Nov 25 stations by service (Duff's pick)"
+   },
+   "existing_checks": [
+    "test_kitchen_stations_open",
+    "autoplay STATIONS PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-003",
+   "class": "implemented-unverified",
+   "area": "rules",
+   "requirement": "Each cook has 3 actions a turn (crew_ap default 3); invalid actions spend nothing.",
+   "source": {
+    "file": "docs/PITCH.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Pillar 2"
+   },
+   "existing_checks": [
+    "test_invalid_actions_never_spend",
+    "test_own_station_tap_feedback_spends_nothing",
+    "autoplay ZERO AP PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-004",
+   "class": "implemented-unverified",
+   "area": "rules",
+   "requirement": "Burns refire and stress is previewed: a burnt pan refires; END TURN warns before a cook breaks or walks; the first breaking cook in a service takes five.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 1"
+   },
+   "existing_checks": [
+    "test_kitchen_burn_refires",
+    "test_quit_warning_matches_end_turn",
+    "test_second_wind_and_ramp",
+    "test_gone_for_the_night"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "one played (not scripted) burn and stress warning observed by a reviewer"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Rewritten in round 2: 'a quit cook is gone for the night' is a historical behavior superseded by the Dec 10 lock (see RUSH-AC-102 and superseded_behaviors). Blitzo never reached a real quit in play on #62."
+  },
+  {
+   "id": "RUSH-AC-005",
+   "class": "implemented-unverified",
+   "area": "rail",
+   "requirement": "The rail shows what is coming next (next 3) readably.",
+   "source": {
+    "file": "docs/PITCH.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Pillar 1"
+   },
+   "existing_checks": [
+    "guidance_render.gd",
+    "autoplay RAIL PAGE PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Main still drops NEXT arrivals on narrow screens; the fix lives only on candidate #65 (RUSH-AC-202)."
+  },
+  {
+   "id": "RUSH-AC-006",
+   "class": "implemented-unverified",
+   "area": "screen",
+   "requirement": "Playable screen: rail, line, crew, FIRE / PLATE / RUN (plus PREP, RUSH), END TURN.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 2"
+   },
+   "existing_checks": [
+    "autoplay TAP PASS, PLAY PASS, FLOW PASS, WINDOW PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-007",
+   "class": "implemented-unverified",
+   "area": "teaching",
+   "requirement": "First minute teaches a new player (guided Monday, coach hints, KEY card).",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 2 (first-minute hint)"
+   },
+   "existing_checks": [
+    "test_guided_opening",
+    "test_coach_hints_short",
+    "autoplay COACH PASS, GUIDE PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "blind first-timer play note on the exact build"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-008",
+   "class": "implemented-unverified",
+   "area": "screen",
+   "requirement": "End-of-service grade screen whose points add up.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 6"
+   },
+   "existing_checks": [
+    "test_kitchen_grade",
+    "autoplay GRADE PASS, GRADE FIT PASS",
+    "tests/build145_polish.gd"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "QUEUE.md still shows this unticked: doc drift. Round 1 cited a Blitzo build-153 play note by short SHA only; dropped until a full commit is found."
+  },
+  {
+   "id": "RUSH-AC-009a",
+   "class": "implemented-unverified",
+   "area": "events",
+   "requirement": "PARTY OF 12 (big table) event lands mid-service and is telegraphed.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 5; Pillar 3"
+   },
+   "existing_checks": [
+    "test_kitchen_events (PARTY OF 12)"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "seen in a seeded service by normal input"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Split from RUSH-AC-009 in round 2."
+  },
+  {
+   "id": "RUSH-AC-009b",
+   "class": "approved-not-implemented",
+   "area": "events",
+   "requirement": "86 It: optional ingredient-shortage special service; both choices and consequences shown before the choice; finishable; ordinary campaign, economy and saves unchanged.",
+   "source": {
+    "file": "Nexus board (private): OWNER APPROVAL RUSH-86-001",
+    "commit": null,
+    "ref": "2026-12-05 08:17 UTC; studio/tasks.json T-028"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "both choices by normal controls",
+    "deterministic replay",
+    "touch, large text and high contrast"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "T-028 gate (independent play, phone and readability clearance of the station correction)",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Isolated prototype exists per the lock; not on main. T-028 stays gated behind the station-readability gates."
+  },
+  {
+   "id": "RUSH-AC-009c",
+   "class": "implemented-unverified",
+   "area": "events",
+   "requirement": "Refire call-out after a burn.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 5; Pillar 3"
+   },
+   "existing_checks": [
+    "test_kitchen_burn_refires"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Split from RUSH-AC-009 in round 2."
+  },
+  {
+   "id": "RUSH-AC-010",
+   "class": "implemented-unverified",
+   "area": "art-sound",
+   "requirement": "Real art and sound for one service.",
+   "source": {
+    "file": "QUEUE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "NOW M1 item 4"
+   },
+   "existing_checks": [
+    "autoplay SOUND PASS, MUSIC PASS, INK PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": "Owner art approval (PROTOCOL 8); none on record",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Sound and the PR #41 cook sprites exist; no owner art acceptance found on record."
+  },
+  {
+   "id": "RUSH-AC-011",
+   "class": "implemented-unverified",
+   "area": "controls",
+   "requirement": "Tap a cook to select, tap a reachable station to walk, the action button acts; repeated station taps never act or swap cooks.",
+   "source": {
+    "file": "docs/DECISIONS.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "2026-11-27 approved plan PR #41"
+   },
+   "existing_checks": [
+    "tests/mobile_touch.gd",
+    "tests/four_service_inputs.gd",
+    "test_tap_command",
+    "autoplay TAP COMMAND PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "native touch at 360x640, 390x780, 960x540"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-012",
+   "class": "implemented-unverified",
+   "area": "controls",
+   "requirement": "A drag previews destination and cost; invalid release, cancel, resize, pause and focus loss spend nothing.",
+   "source": {
+    "file": "docs/DECISIONS.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "2026-11-27 approved plan PR #41"
+   },
+   "existing_checks": [
+    "test_drag_command",
+    "autoplay DRAG COMMAND PASS, CANCEL PASS, INTERRUPT PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-013",
+   "class": "implemented-unverified",
+   "area": "saves",
+   "requirement": "A save resumes the same minute; older save versions migrate.",
+   "source": {
+    "file": "CLAUDE.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Nov 25 save carries the service in progress"
+   },
+   "existing_checks": [
+    "test_kitchen_save_resumes_same_service",
+    "test_save_migrates_v1/v2",
+    "test_v9_active_run_migration",
+    "test_v10_week_migration",
+    "tests/launch_save.gd",
+    "tools/web_save_check.py"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "web: tools/web_save_check.py in Chromium on the exact web artifact"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-014",
+   "class": "implemented-unverified",
+   "area": "week",
+   "requirement": "Mon-Sat week frame: day strip, SATURDAY FINALE card, week grade and 1-3 stars on the victory card.",
+   "source": {
+    "file": "docs/HANDOFF.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Dec 1 build 135 candidate; Duff 'Do d and c' (C stars, D week grade) as quoted there"
+   },
+   "existing_checks": [
+    "test_saturday_win_goes_endless",
+    "test_week_grade_and_stars",
+    "tests/week_render.gd",
+    "autoplay WEEK PASS, STARS PASS"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Round 2: the Saturday rule (A or B) is NOT on record as decided; see RUSH-AC-105 and proposed_decisions. 'Won week goes to endless (KEEP COOKING)' is superseded by the lock's campaign carry-over (superseded_behaviors). No reviewer has played Wed-Sat on any head."
+  },
+  {
+   "id": "RUSH-AC-015",
+   "class": "implemented-unverified",
+   "area": "balance",
+   "requirement": "Difficulty stays inside approved bounds: service 2 bot loss at or under 55%, and the 40 seeded campaigns match the recorded baseline unless a change is approved.",
+   "source": {
+    "file": "CLAUDE.md + lock",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Nov 25 audit curve; lock 2026-12-10: no automatic balance changes"
+   },
+   "existing_checks": [
+    "test_kitchen_service_curve",
+    "test_kitchen_progression_balance",
+    "CI campaign/benchmark diff steps"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-021 for the build as a whole."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": ""
+  },
+  {
+   "id": "RUSH-AC-016",
+   "class": "implemented-unverified",
+   "area": "mobile",
+   "requirement": "Readable and usable at 360 and 390 px, Large/Huge text and High Contrast, Settings included.",
+   "source": {
+    "file": "standards/06-controls.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "+ T-034/T-043/T-049"
+   },
+   "existing_checks": [
+    "tests/*_render.gd",
+    "tests/build145_polish.gd",
+    "test_touch_targets"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not required for this criterion; a reviewer may still add play evidence."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Covered by RUSH-AC-022 for the build as a whole."
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Main lacks the #64-#67 readability and Settings fixes; those are tracked as RUSH-AC-201..204 on their candidate heads."
+  },
+  {
+   "id": "RUSH-AC-017",
+   "class": "acceptance-gate",
+   "area": "verdict",
+   "requirement": "Duff's keep-or-park verdict after playing one service on his phone.",
+   "source": {
+    "file": "docs/PITCH.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Kill criteria 1; T-016"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "Duff's dated verdict in Rush QUEUE.md"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "owner verdict"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "owner verdict"
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "owner verdict"
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": "Only Duff. T-016 is still todo.",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Only Duff. T-016 todo. A Dec 4 board row reading 'Same for rush' names no build and no writer; not recorded as evidence."
+  },
+  {
+   "id": "RUSH-AC-018",
+   "class": "acceptance-gate",
+   "area": "verdict",
+   "requirement": "Of 5 human testers, at least 2 start a second service unasked; fun at least 6/10 after two fix rounds; turns not busywork.",
+   "source": {
+    "file": "docs/PITCH.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Kill criteria 2-4"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "named human testers, dated notes, build id"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "human testers"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "human testers"
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "human testers"
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": "Owner-approved external playtest (none yet)",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "No human tester data on record. 'Humans only' is a PROPOSED decision (proposed_decisions P4), not on record. Vig's 2026-12-11 15:06 UTC board note proposes a protocol: after the jam, five consenting people, one exact private candidate, count a voluntarily started distinct second service (not retry or resume), anonymized outcome, 0-10 fun."
+  },
+  {
+   "id": "RUSH-AC-019",
+   "class": "acceptance-gate",
+   "area": "gate",
+   "requirement": "Exact-head CI green: ALL PASS, AUTOPLAY PASS and the repo's render/benchmark steps.",
+   "source": {
+    "file": "AGENTS.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Before every push / Done means"
+   },
+   "existing_checks": [
+    "build.yml test + android jobs"
+   ],
+   "evidence_required": [
+    "CI run id on the exact head, log lines quoted"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "builder-pass (not acceptance)",
+      "evidence": [
+       {
+        "level": "author-run",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "claude (T-059 author session)",
+        "what": "tools/test.sh -> ALL PASS (78), TESTS PASS; tools/autoplay.sh -> AUTOPLAY PASS (as reported by the author session, not re-run in round 2)"
+       },
+       {
+        "level": "ci-exact(conclusion read)",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "build.yml run 47139219823: test=success, android=success (check-run conclusions read via the API on Dec 11; logs not read)"
+       }
+      ]
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "CI gate"
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "CI gate"
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "CI gate"
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "CI gate"
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Run 47139219823 conclusions read; job logs not read, so ALL PASS / AUTOPLAY PASS lines are not quoted yet."
+  },
+  {
+   "id": "RUSH-AC-020",
+   "class": "acceptance-gate",
+   "area": "gate",
+   "requirement": "Fresh-eyes PASS from a reviewer with a fresh context on the exact head.",
+   "source": {
+    "file": "docs/FRESH_EYES.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Steps 1-4"
+   },
+   "existing_checks": [
+    "fresh_eyes.yml"
+   ],
+   "evidence_required": [
+    "PR review body 'FRESH-EYES REVIEW: PASS <sha>' + fresh-eyes status success on that sha"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "review gate"
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none (fresh-eyes status on main not applicable; see historical)",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "09c6635052c024fed89843f3c6898a5096fe61d6",
+       "result": "PASS (code)",
+       "by": "PR #62 review posted from the shared owner account, body says fresh-context reviewer",
+       "at": "2026-12-01T13:39:51Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/62",
+       "note": "Same git tree as main 5234059 (988eefd8). Independence of that reviewer is not proven (shared account). Recorded as history, not as current-head acceptance."
+      }
+     ]
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "review gate"
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "review gate"
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "review gate"
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "docs/FRESH_EYES.md (on record) accepts a fresh-context reviewer for the fresh-eyes status. Whether that counts as independent studio review, and that it never replaces play or phone acceptance, is PROPOSED (proposed_decisions P5), not on record. Fresh-eyes status is pending on every open Rush head #63-#67."
+  },
+  {
+   "id": "RUSH-AC-021",
+   "class": "acceptance-gate",
+   "area": "release",
+   "requirement": "Signed APK installs and updates over the previous build on Duff's phone; launcher icon looks right.",
+   "source": {
+    "file": "standards/00-core.md",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "Done means: installed or live"
+   },
+   "existing_checks": [
+    "CI apksigner verify step"
+   ],
+   "evidence_required": [
+    "Duff or a phone reviewer on the exact APK sha256",
+    "actual play or phone check by someone other than the author; a code review alone does not satisfy this"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "device gate"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "device gate"
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "device gate"
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "device gate"
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "No physical-device evidence on record for any Rush head. Fresh-eyes on #62 says a physical install was not checked."
+  },
+  {
+   "id": "RUSH-AC-022",
+   "class": "acceptance-gate",
+   "area": "release",
+   "requirement": "itch HTML5 and Android channels serve the exact build, checked directly (not inferred from CI).",
+   "source": {
+    "file": "AI-nexus studio/tasks.json",
+    "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+    "ref": "T-021 done_when 3"
+   },
+   "existing_checks": [
+    "butler push step"
+   ],
+   "evidence_required": [
+    "channel URL, build label read from the live page or APK, timestamp"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "release gate"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "release gate"
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "release gate"
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "release gate"
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": [
+       {
+        "level": "builder-side publication record",
+        "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+        "by": "ci",
+        "what": "GitHub dev release says 'Last: build 158 (5234059)': Rush.apk 35,379,114 bytes, Rush_web.zip 16,815,331 bytes (2026-12-03). itch channels not checked directly in round 2."
+       }
+      ]
+     },
+     "historical": []
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Release gate needs a direct read of the live channel; a dev-release record alone is not it."
+  },
+  {
+   "id": "RUSH-AC-101",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "Roster cap of three active cooks, enforced as a rule across hire, retry, load and app kill.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Today partial: DEV + MO plus a bought third cook (kitchen.gd TEMPS L69, hires L133 at 5234059); the cap is implicit and never checked."
+  },
+  {
+   "id": "RUSH-AC-102",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "A cook who quits is gone for the rest of that campaign; RETRY, CONTINUE and a new week never bring them back.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Conflicts with main today (superseded_behaviors S1, S2)."
+  },
+  {
+   "id": "RUSH-AC-103",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "Surviving cooks keep their identity and progression across weeks; personalities and specialties evolve through service.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Conflicts with main today (superseded_behaviors S3, S4, S5)."
+  },
+  {
+   "id": "RUSH-AC-104",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "Under the cap, the shop always offers one random new cook with a distinct personality and specialty; hiring is a decision, not free resurrection.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Missing today: fixed names only (kitchen.gd TEMPS)."
+  },
+  {
+   "id": "RUSH-AC-105",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "Escalation through orders/events and fatigue/ingredient shortages that stays achievable, telegraphed and learnable.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Scoped crew design + acceptance (lock: prices, hire pool, curves and save migration need scoped design first); no task registered for it yet",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Partial today: ticket curve and twists grow; no fatigue across services; shortages only in the isolated 86 It prototype (RUSH-AC-009b)."
+  },
+  {
+   "id": "RUSH-AC-106",
+   "class": "approved-not-implemented",
+   "area": "campaign",
+   "requirement": "Saturday is a memorable, rotating finale.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "new rule tests seen failing first",
+    "normal-input play by an independent reviewer at 360 and 390"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Owner pick of the finale rule (not on record)",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Today the Saturday rules equal service 6 (game.gd is_finale). Rule A vs B (docs/WEEK_FINALE_PROPOSAL.md) is NOT on record as decided: listed as proposed P3."
+  },
+  {
+   "id": "RUSH-AC-107",
+   "class": "implemented-unverified",
+   "area": "business",
+   "requirement": "Free to build an audience; no ads and no payment timers.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [
+    "code search for payment/ad SDKs (none known)"
+   ],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "store page and build checked for ads/payments by an independent reviewer"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "business rule"
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "business rule"
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    }
+   },
+   "status": "UNVERIFIED",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "No payment code known on main. Doc drift: docs/PITCH.md L26 at 5234059 still says premium $4.99-$6.99 (superseded by the lock; S6)."
+  },
+  {
+   "id": "RUSH-AC-108",
+   "class": "approved-not-implemented",
+   "area": "direction",
+   "requirement": "2D stays the production foundation now; an expressive 3D kitchen later, keeping turn-based readability.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "owner scoping before any 3D work"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "direction only"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "direction only"
+    },
+    "actual_play": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "direction only"
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "direction only"
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "direction only"
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Owner scoping",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Direction only per the lock: not authorization to build. docs/PITCH.md L31 lists 3D under 'not in this game' (doc drift, S6)."
+  },
+  {
+   "id": "RUSH-AC-109",
+   "class": "approved-not-implemented",
+   "area": "shop",
+   "requirement": "Rotating equipment store (deterministic, week-seeded, nonessential offers; essentials pinned), viable station investment paths, no paid unlocks.",
+   "source": {
+    "file": "Nexus board (private): OWNER APPROVAL RUSH-SHOP-001",
+    "commit": null,
+    "ref": "2026-12-05 08:19 UTC"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "save regression",
+    "several normal-input runs show no single forced build"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "Station-correction gates; no task registered",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Staged after the station correction and 86 It per that approval."
+  },
+  {
+   "id": "RUSH-AC-110",
+   "class": "approved-not-implemented",
+   "area": "shop",
+   "requirement": "Cosmetic rewards for completed weeks give no power and stay separate from permanent crew progression.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    },
+    "release": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not implemented",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Not implemented on main; nothing to test yet."
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "No task registered",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Also in RUSH-SHOP-001 (2026-12-05 08:19 UTC)."
+  },
+  {
+   "id": "RUSH-AC-111",
+   "class": "approved-not-implemented",
+   "area": "voice",
+   "requirement": "Authentically dry line-cook humor in kitchen language, second to tactics.",
+   "source": {
+    "file": "Nexus board (private): RUSH DIRECTOR CREATIVE LOCK",
+    "commit": null,
+    "ref": "2026-12-10 08:05 UTC, owner-approved per that entry (Duff via Vig)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "copy guide or voice pass reviewed by Duff"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "writing"
+    },
+    "independent_code_review": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "writing"
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": []
+    },
+    "physical_device": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "writing"
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "writing"
+    }
+   },
+   "status": "NOT IMPLEMENTED",
+   "blocked_on": "No task registered",
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Kitchen terms are used today; no voice pass or copy guide exists."
+  },
+  {
+   "id": "RUSH-AC-201",
+   "class": "legacy-regression",
+   "area": "mobile",
+   "requirement": "Station assignment readability: current station solid, pending walk dashed until arrival; initials and FIRE/RUN/DONE readable; turn cost, timing, economy and saves unchanged.",
+   "source": {
+    "file": "AI-nexus studio/tasks.json",
+    "commit": null,
+    "ref": "T-027 done_when (registered scope)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "the historical verdict re-run or carried by the reviewer onto whatever head integrates it"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
+       "result": "builder CI test/android/gate success",
+       "by": "ci",
+       "at": null,
+       "where": "https://github.com/duffpowell-commits/Rush/actions/runs/47563711123",
+       "note": "conclusions read via API Dec 11"
+      }
+     ]
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
+       "result": "PASS (code, no play)",
+       "by": "Blitzo",
+       "at": "2026-12-05T20:40:14Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/64#issuecomment-7445010741",
+       "note": ""
+      }
+     ],
+     "note": "fresh-eyes status is pending on this head: no 'FRESH-EYES REVIEW: PASS' PR review exists."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
+       "result": "PASS: Monday + Tuesday full, 390x844, Large + High Contrast; Wednesday not played",
+       "by": "Torque",
+       "at": "2026-12-06T05:06:26Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/64#issuecomment-7452013587",
+       "note": ""
+      },
+      {
+       "commit": "a5a8d49ad8ad0715356aaad9798470f14edbd754",
+       "result": "PARTIAL (interim)",
+       "by": "Torque",
+       "at": "2026-12-05T22:55:26Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/64#issuecomment-7447163213",
+       "note": ""
+      },
+      {
+       "commit": "fe1daef75548d67b4b60e76fda21aa29664242e0",
+       "result": "8/10 partial play, desktop window (not 390), not accepted",
+       "by": "Blitzo",
+       "at": "2026-12-04T21:47:24Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/63#issuecomment-7425142435",
+       "note": "#63 is the parent change carried inside #64"
+      }
+     ]
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "No physical-device evidence on any head."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a (draft candidate, not published)",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Web artifact 15950573684 (CI run 47563711123); SHA-256 not recorded in a public comment."
+    }
+   },
+   "status": "UNVERIFIED on main (not merged); historical verdict: scoped PASS",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "#63 fe1daef is contained in #64. The historical verdicts listed for this criterion are regression baselines on their own heads and never count as acceptance of main or of a later head."
+  },
+  {
+   "id": "RUSH-AC-202",
+   "class": "legacy-regression",
+   "area": "mobile",
+   "requirement": "All three NEXT arrivals keep dish/BIG identity and times; the full PACE row shows when Settings opens; 360 and 390, normal/large, with/without high contrast.",
+   "source": {
+    "file": "AI-nexus studio/tasks.json",
+    "commit": null,
+    "ref": "T-034 done_when (registered scope)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "the historical verdict re-run or carried by the reviewer onto whatever head integrates it"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "98c311966786bfdb86709bb4dbb0168a04870ec8",
+       "result": "builder CI test/android/gate success",
+       "by": "ci",
+       "at": null,
+       "where": "https://github.com/duffpowell-commits/Rush/actions/runs/47580229739",
+       "note": "conclusions read via API Dec 11"
+      }
+     ]
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "98c311966786bfdb86709bb4dbb0168a04870ec8",
+       "result": "PASS with notes (code, no play)",
+       "by": "Blitzo",
+       "at": "2026-12-05T23:37:12Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/65#issuecomment-7447712539",
+       "note": ""
+      }
+     ],
+     "note": "fresh-eyes status is pending on this head: no 'FRESH-EYES REVIEW: PASS' PR review exists."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "98c311966786bfdb86709bb4dbb0168a04870ec8",
+       "result": "PASS: 390x844 and 360x844 normal inputs (board: Mon/Tue full, Wed readability only)",
+       "by": "Torque",
+       "at": "2026-12-06T12:54:56Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/65#issuecomment-7457740096",
+       "note": "artifact 15958621588, 16,863,731 bytes, SHA-256 7b34f0e4...95ca5 per Torque"
+      },
+      {
+       "commit": "98c311966786bfdb86709bb4dbb0168a04870ec8",
+       "result": "7.5/10 partial play at 500x1030; 390/360 not tested",
+       "by": "Blitzo",
+       "at": "2026-12-06T05:50:42Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/65#issuecomment-7452569593",
+       "note": ""
+      }
+     ]
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "No physical-device evidence on any head."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a (draft candidate, not published)",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Web artifact 15958621588."
+    }
+   },
+   "status": "UNVERIFIED on main (not merged); historical verdict: scoped PASS",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Stacked on #64. The historical verdicts listed for this criterion are regression baselines on their own heads and never count as acceptance of main or of a later head."
+  },
+  {
+   "id": "RUSH-AC-203",
+   "class": "legacy-regression",
+   "area": "mobile",
+   "requirement": "The activated Settings row stays under the same tap across text-size and contrast rebuilds at 360 and 390; PACE unchanged.",
+   "source": {
+    "file": "AI-nexus studio/tasks.json",
+    "commit": null,
+    "ref": "T-043 done_when (registered scope)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "the historical verdict re-run or carried by the reviewer onto whatever head integrates it"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
+       "result": "builder CI test/android/gate success",
+       "by": "ci",
+       "at": null,
+       "where": "https://github.com/duffpowell-commits/Rush/actions/runs/47756134990",
+       "note": "conclusions read via API Dec 11"
+      }
+     ]
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
+       "result": "PASS (code, no play)",
+       "by": "Blitzo",
+       "at": "2026-12-07T05:42:02Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/66#issuecomment-7473011260",
+       "note": ""
+      }
+     ],
+     "note": "fresh-eyes status is pending on this head: no 'FRESH-EYES REVIEW: PASS' PR review exists."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
+       "result": "FAIL: row retention (T-043 core) passed; blocking D2 = after reload at Large + HC the Settings list does not scroll",
+       "by": "Torque",
+       "at": "2026-12-07 08:40 UTC (02:40 CST)",
+       "where": "Nexus board (private), entry 2026-12-07 02:40 CST",
+       "note": "D3 (title buttons at 360) was later attributed to a reviewer harness error (board 2026-12-08 07:52 UTC); D2 stands. HOLD-66-001."
+      },
+      {
+       "commit": "9a28d16a2d4d3d7f357c6701646875a9e3c1ba7b",
+       "result": "partial play, Settings only, no rating",
+       "by": "Blitzo",
+       "at": "2026-12-07T06:41:10Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/66#issuecomment-7474104255",
+       "note": "artifact 16033130286, SHA-256 218e4dfe...5612"
+      }
+     ]
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "No physical-device evidence on any head."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a (draft candidate, not published)",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Web artifact 16033130286."
+    }
+   },
+   "status": "UNVERIFIED on main (not merged); historical verdict: FAIL",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Stacked on #65. Historical FAIL stands; D2 is addressed on #67 (RUSH-AC-204). The historical verdicts listed for this criterion are regression baselines on their own heads and never count as acceptance of main or of a later head."
+  },
+  {
+   "id": "RUSH-AC-204",
+   "class": "legacy-regression",
+   "area": "mobile",
+   "requirement": "Settings list scrolls by touch drag and keyboard (PageDown/End) at 360 and 390, including after reload at Large text + High Contrast; title navigation, gameplay and saves unchanged.",
+   "source": {
+    "file": "AI-nexus studio/tasks.json",
+    "commit": null,
+    "ref": "T-049 done_when (registered scope)"
+   },
+   "existing_checks": [],
+   "evidence_required": [
+    "full 40-hex commit for every evidence row",
+    "exact command and its real last line, or artifact URL + SHA-256 + bytes",
+    "each gate recorded separately: builder tests, independent code review, actual play, physical device, release",
+    "the historical verdict re-run or carried by the reviewer onto whatever head integrates it"
+   ],
+   "gates": {
+    "builder_tests": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
+       "result": "builder CI test/android/gate success",
+       "by": "ci",
+       "at": null,
+       "where": "https://github.com/duffpowell-commits/Rush/actions/runs/47879762489",
+       "note": "conclusions read via API Dec 11"
+      }
+     ]
+    },
+    "independent_code_review": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
+       "result": "PASS with notes (code; build was still running at review time)",
+       "by": "Blitzo",
+       "at": "2026-12-07T17:36:33Z",
+       "where": "https://github.com/duffpowell-commits/Rush/pull/67#issuecomment-7490619863",
+       "note": ""
+      }
+     ],
+     "note": "fresh-eyes status is pending on this head: no 'FRESH-EYES REVIEW: PASS' PR review exists."
+    },
+    "actual_play": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "not on main",
+      "evidence": []
+     },
+     "historical": [
+      {
+       "commit": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
+       "result": "scoped PASS (settings scroll + Credits at 360/390, Large + HC after reload); O1 open: scrollbar thumb not reliably draggable (minor)",
+       "by": "Torque",
+       "at": "2026-12-08 07:52 UTC",
+       "where": "Nexus board (private), entry 2026-12-08 07:52 UTC",
+       "note": "Corrected from PARTIAL after D4 was traced to a reviewer harness input error."
+      },
+      {
+       "commit": "deabf2366832ff6522c78ddea25eadba28dd7dc9",
+       "result": "intro rendered and one normal tap advanced (not full play)",
+       "by": "Vig",
+       "at": "2026-12-11, before 02:37 UTC",
+       "where": "Nexus board (private), entry Vig, Dec 11 (Rush #67 artifact recovered)",
+       "note": "artifact 16087921600, 16,866,496 bytes, SHA-256 80783dcb...1151, integrity PASS; restricted private preview"
+      }
+     ]
+    },
+    "physical_device": {
+     "required": true,
+     "current_head": {
+      "commit": "5234059b00df89de56a8311ea54ad9805c88b5b8",
+      "status": "none",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "No physical-device evidence on any head."
+    },
+    "release": {
+     "required": false,
+     "current_head": {
+      "commit": null,
+      "status": "n/a (draft candidate, not published)",
+      "evidence": []
+     },
+     "historical": [],
+     "note": "Web artifact 16087921600."
+    }
+   },
+   "status": "UNVERIFIED on main (not merged); historical verdict: scoped PASS",
+   "blocked_on": null,
+   "acceptance": {
+    "by": null,
+    "at": null,
+    "evidence": null
+   },
+   "notes": "Stacked on #66, so its tree carries #64-#66 too. The historical verdicts listed for this criterion are regression baselines on their own heads and never count as acceptance of main or of a later head."
+  }
+ ]
 }
