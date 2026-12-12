@@ -1116,6 +1116,26 @@
         "Verify the existing camera and input behavior on these routes. Run the six-station day and save, restore and replay regressions on the exact candidate. Confirm the fixed $72 shift pay.",
         "Deliver only the runtime through the approved restricted private route. Record the exact source, ZIP SHA-256 and Torque’s actual successful-open receipt for this ZIP on the private board. The T-056 receipt applies only to that earlier build. Public upload is outside scope."
       ]
+    },
+    {
+      "id": "T-064",
+      "repo": "chaosisthemotheroforder",
+      "title": "Present one complete No One Owns Tomorrow Chapter 1 for private review",
+      "milestone": "Chapter 1 presentation",
+      "priority": "P2",
+      "status": "todo",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Before claiming or dispatch, verify the designated builder actually received 6.3 Astra at xhigh effort, an approved writable private workspace, exclusive ownership and an independent reviewer who can open the approved restricted runtime route. Verify official Godot 4.8 and matching templates in that builder workspace. Record evidence privately.",
+        "Keep #45 Build 79 at 036fe69f2267fca4eb67d7d4306c6d9378c368f6 frozen as the comparison. Pin a per-scene manifest of the actual approved visuals, dialogue and audio with rights and provenance. Resolve creative sign-off for unfinished material before integration.",
+        "Deliver one complete Chapter 1 following the approved private outline. Preserve save-before-opening, first-frame Skip and the same destination after natural completion. Establish the public forecast and everyday district, show a distinct consequence for trust, leverage and lying, and retain the optional ledger-aware dream. Stage the Anchor and Teodor chapter close in the approved order with a visible payoff for the saved choice.",
+        "Demonstrate the opening, dream and Teodor scenes through rendered play on all three decision paths. Verify readable captions and controls in both orientations, Pause/Continue and fresh reload. Preserve legacy save identity, choice state, the five existing ending outcomes and all game mechanics. Keep later chapters, epilogue, the paused T-014 jam and the T-023 UI task outside this scope.",
+        "Record the exact candidate commit, private runtime checksum and independent successful-open receipt. Verify opening, Skip and Continue on real iPhone Safari and an in-place Android upgrade retaining an existing save. Keep emulated, physical and independent approvals separate. No public release."
+      ]
     }
   ]
 }

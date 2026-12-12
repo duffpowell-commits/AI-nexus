@@ -2,6 +2,10 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
+## No One Owns Tomorrow Chapter 1 registration — 2026-12-12
+
+T-064 proposes private Chapter 1 presentation review against frozen #45, Build 79. Independent registration review comes first. The designated session must verify model admission, private workspace and reviewer access, asset approvals and rights, and its own 4.8 editor and templates before taking a lease. Keep T-014 paused and T-023 separate.
+
 ## WRR three-zone registration — 2026-12-12
 
 T-063 is proposed for the existing Sonnet session. Independent registration review is next. Once the registration lands, that session verifies private reviewer access and takes the exclusive lease. The base is duffquest #264; the #231 outdoor port has its own checkpoint. Torque’s successful-open receipt for the new runtime remains pending.
