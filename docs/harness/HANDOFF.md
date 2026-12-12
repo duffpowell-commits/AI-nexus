@@ -2,6 +2,10 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
+## WRR three-zone registration — 2026-12-12
+
+T-063 is proposed for the existing Sonnet session. Independent registration review is next. Once the registration lands, that session verifies private reviewer access and takes the exclusive lease. The base is duffquest #264; the #231 outdoor port has its own checkpoint. Torque’s successful-open receipt for the new runtime remains pending.
+
 ## Plugin-inspired improvement pilot — 2026-12-07
 
 Duff approved logging IMP-006 through IMP-012 in IMPROVEMENTS.md and starting the advisory, read-only repeated-failure detector (T-048). No new queue, auto-retry, approval bypass, external service or data capture. Registration and independent review precede implementation; measure real results before expansion. T-047 remains independently gated.
