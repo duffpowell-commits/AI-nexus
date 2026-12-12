@@ -1095,6 +1095,27 @@
         "On the separate candidate, use visible ordinary taps in portrait and landscape with normal and large text. Cover Skip, both patty orders, early Coffee, zero-Context Verify and Coffee recovery, reload/Continue and Retry. Compare each cue and quoted cost with the actual next state and meters, including later Scans. Recheck both late scenes and the zero-Tick case against the private brief.",
         "Keep the frozen preview intact. Record the exact private candidate, independent runtime receipt and unprompted tutorial and dialogue review separately from developer checks on the private board."
       ]
+    },
+    {
+      "id": "T-063",
+      "repo": "duffquest",
+      "title": "Connect the grocery, Seen Café and Club Cloud 9 in the WRR single-day preview",
+      "milestone": "Three-zone walkable preview",
+      "priority": "P2",
+      "status": "todo",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Only the existing Sonnet session builds this preview. After registration lands, verify private reviewer access and acquire the exclusive T-063 lease before game edits.",
+        "Start from frozen duffquest #264 at c49f69818b0512f91fff3dd58fcc5a8258e76b7f using official Godot 4.8 and matching export templates. Port the outdoor areas from #231 at c310fe613fc3d8222571733aaed63d6d327a7b36 as a separately labeled step with its own source checkpoint.",
+        "Use the approved visual references for the grocery, Seen Café and Club Cloud 9. Walk continuous routes between the three locations with ordinary player controls and capture the approaches, entries and exits. Identify any missing piano or microphone asset explicitly and exclude placeholders from art acceptance. Keep full November simulation outside this single-day task.",
+        "Verify the existing camera and input behavior on these routes. Run the six-station day and save, restore and replay regressions on the exact candidate. Confirm the fixed $72 shift pay.",
+        "Deliver only the runtime through the approved restricted private route. Record the exact source, ZIP SHA-256 and Torque’s actual successful-open receipt for this ZIP on the private board. The T-056 receipt applies only to that earlier build. Public upload is outside scope."
+      ]
     }
   ]
 }
