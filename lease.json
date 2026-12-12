@@ -3,7 +3,7 @@
   "agent": "claude",
   "session": "session_01V3sbxLebTsZb1Wysx5BTSE",
   "branch": "duff/gifted-wright-ufu42n",
-  "note": "Base #264 c49f6981, Godot 4.8, local no-publish export. Step 1 install 4.8 + templates; step 2 port #231 outdoor as labeled checkpoint; then 3 venues. Nothing built yet.",
+  "note": "Godot 4.8 + templates installed; branch at #264 c49f6981 + #231 port (c8807d02,7f95d1ed). 4.8 import + baseline test_day_scene run on staged project OK. Writing town_day/town_scene/street/3 interiors next.",
   "claimed_at": "2026-12-12T20:14:20Z",
-  "expires_at": "2026-12-12T22:14:20Z"
+  "expires_at": "2026-12-12T22:25:51Z"
 }
