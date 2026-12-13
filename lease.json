@@ -3,7 +3,7 @@
   "agent": "claude",
   "session": "session_01V3sbxLebTsZb1Wysx5BTSE",
   "branch": "duff/gifted-wright-ufu42n",
-  "note": "Candidate source 4ed9b150 (PR head f43d0b2e). Godot 4.8 local no-publish ZIP 102627391 bytes sha256 a25c3a52...5b62 in builder sandbox only. Builder tests 135/135 at both sizes, root suite pass. Waiting on private delivery route to Torque; no independent QA yet.",
+  "note": "Fix round 1 for Torque PARTIAL: door prompt radius root cause fixed, test_town_doors red then green (20/20), bus stop labels. Full walk-through + new export next. a25c3a52 ZIP left untouched.",
   "claimed_at": "2026-12-12T20:14:20Z",
-  "expires_at": "2026-12-12T23:11:13Z"
+  "expires_at": "2026-12-13T14:48:58Z"
 }
