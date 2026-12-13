@@ -3,7 +3,7 @@
   "agent": "claude",
   "session": "session_01V3sbxLebTsZb1Wysx5BTSE",
   "branch": "duff/gifted-wright-ufu42n",
-  "note": "Fix round 1 for Torque PARTIAL: door prompt radius root cause fixed, test_town_doors red then green (20/20), bus stop labels. Full walk-through + new export next. a25c3a52 ZIP left untouched.",
+  "note": "Fix round 1 frozen: source da99494d, ZIP 102629064 bytes sha256 8438187d...ac8e (builder sandbox + user attachment only). a25c3a52 untouched. Waiting on private delivery + Torque receipt.",
   "claimed_at": "2026-12-12T20:14:20Z",
-  "expires_at": "2026-12-13T14:48:58Z"
+  "expires_at": "2026-12-13T14:51:49Z"
 }
