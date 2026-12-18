@@ -1,0 +1,30 @@
+{
+  "_doc": "Model + effort routing for Claude seats (delegation plan 2026-12-17, registry #12). Every job type pins one model and one effort. Opus goes first on every job. Fable is the scarce top tier: it only takes a job type listed as fable_eligible, and only after `escalation.after_failures` failed Opus attempts on the same task (ledger/outcomes.jsonl rows with result fail|reverted and model = the opus tier). `nexus.py route JOB --task T-xxx` applies this; `nexus.py validate` enforces it. Changing a pin is a rule change: Duff's OK.",
+  "tiers": {
+    "opus":  {"model": "claude-opus-5-5",  "role": "default first attempt on every job type"},
+    "fable": {"model": "claude-fable-5-2", "role": "scarce top tier; escalation only"}
+  },
+  "efforts": ["low", "medium", "high", "xhigh", "max"],
+  "escalation": {
+    "from": "opus",
+    "to": "fable",
+    "after_failures": 2,
+    "count_results": ["fail", "reverted"],
+    "fable_efforts": ["high", "xhigh"]
+  },
+  "job_types": {
+    "audit":              {"opus_effort": "high",   "fable_eligible": true,  "fable_effort": "xhigh", "what": "repo/studio audits, security and drift sweeps"},
+    "appeal":             {"opus_effort": "high",   "fable_eligible": true,  "fable_effort": "high",  "what": "second look when a verdict is disputed"},
+    "root-cause":         {"opus_effort": "high",   "fable_eligible": true,  "fable_effort": "xhigh", "what": "diagnosing a failure that a fix did not hold"},
+    "scope-draft":        {"opus_effort": "high",   "fable_eligible": true,  "fable_effort": "high",  "what": "drafting a scope contract for Duff to own"},
+    "build":              {"opus_effort": "high",   "fable_eligible": false, "what": "implementation in a game or harness repo"},
+    "writing":            {"opus_effort": "medium", "fable_eligible": false, "what": "dialogue, copy, docs"},
+    "first-pass-verdict": {"opus_effort": "high",   "fable_eligible": false, "what": "first review verdict on a PR (CLAUDE-REVIEW)"},
+    "deterministic-run":  {"opus_effort": "low",    "fable_eligible": false, "what": "tests, validate, headless runs, CI reruns"},
+    "receipt":            {"opus_effort": "low",    "fable_eligible": false, "what": "review receipts and ledger rows"},
+    "handoff":            {"opus_effort": "low",    "fable_eligible": false, "what": "handoff blocks and status posts"},
+    "triage":             {"opus_effort": "medium", "fable_eligible": false, "what": "sorting inbox items, hook surfacings"},
+    "screenshot-pass":    {"opus_effort": "medium", "fable_eligible": false, "what": "capturing and checking renders/screenshots"}
+  },
+  "never_fable": ["first-pass-verdict", "deterministic-run", "receipt", "handoff", "triage", "screenshot-pass"]
+}

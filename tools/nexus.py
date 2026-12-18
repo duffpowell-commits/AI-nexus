@@ -19,6 +19,7 @@ Commands (run from the AI-nexus clone; `python3 tools/nexus.py <cmd> -h` for fla
   status                       completion per project and milestone
   deps [REPO]                  what a repo depends on and what depends on it
   recommend TASK               which agents fit a task, best first
+  route JOB [--task T]         pinned model + effort for a job type (Opus first; Fable after 2 failed attempts)
   handoff --repo PATH          a handoff block from a repo's real git state (+ last checkpoint with --task)
   checkpoint TASK --agent A    record full SHAs + verification level on your lease ref (survives a dead workspace)
   checkpoints TASK             every checkpoint recorded for a task
@@ -183,6 +184,14 @@ def validate():
             if d not in ids:
                 errs.append(f"tasks.json: {t.get('id')} depends on unknown task {d}")
 
+    routing, rerrs = _load_routing()
+    errs += rerrs
+    job_types = set((routing or {}).get("job_types", {}))
+    models = {t.get("model") for t in (routing or {}).get("tiers", {}).values()}
+    for t in tasks.get("tasks", []):
+        if "job_type" in t and routing is not None and t["job_type"] not in job_types:
+            errs.append(f"tasks.json: {t.get('id')}: unknown job_type {t['job_type']} (see studio/routing.json)")
+
     for rel, need in (("ledger/usage.jsonl", ("ts", "agent", "source")),
                       ("ledger/outcomes.jsonl", ("ts", "agent", "task", "result"))):
         try:
@@ -197,6 +206,8 @@ def validate():
                         errs.append(f"{rel} row {i}: result must be one of {', '.join(OUTCOME_RESULTS)}")
                     if "ci_first_try" in row and not isinstance(row["ci_first_try"], bool):
                         errs.append(f"{rel} row {i}: ci_first_try must be true or false")
+                    if "model" in row and routing is not None and row["model"] not in models:
+                        errs.append(f"{rel} row {i}: model {row['model']} is not a tier in studio/routing.json")
                     rb = row.get("review_blockers")
                     if "review_blockers" in row and (isinstance(rb, bool) or not isinstance(rb, int) or rb < 0):
                         errs.append(f"{rel} row {i}: review_blockers must be a whole number >= 0")
@@ -433,6 +444,98 @@ def all_leases():
 def _known_task(task):
     if not any(t["id"] == task for t in load_json("studio/tasks.json")["tasks"]):
         raise NexusError(f"unknown task {task} (add it to studio/tasks.json first)")
+
+
+# ---------------------------------------------------------------- model routing
+
+ROUTING = "studio/routing.json"
+
+
+def _load_routing():
+    """(routing dict or None if the file is absent, list of problems)."""
+    if not os.path.exists(path(ROUTING)):
+        return None, []
+    try:
+        r = load_json(ROUTING)
+    except (OSError, json.JSONDecodeError) as e:
+        return None, [f"routing.json: cannot read: {e}"]
+    errs = []
+    tiers = r.get("tiers", {})
+    efforts = r.get("efforts", [])
+    esc = r.get("escalation", {})
+    for name in ("opus", "fable"):
+        if not (tiers.get(name) or {}).get("model"):
+            errs.append(f"routing.json: tier {name} needs a model")
+    if esc.get("from") != "opus" or esc.get("to") != "fable":
+        errs.append("routing.json: escalation must go from opus to fable")
+    n = esc.get("after_failures")
+    if isinstance(n, bool) or not isinstance(n, int) or n < 2:
+        errs.append("routing.json: escalation.after_failures must be a whole number >= 2 (Opus first)")
+    for res in esc.get("count_results", []):
+        if res not in OUTCOME_RESULTS:
+            errs.append(f"routing.json: escalation counts unknown result {res}")
+    if not esc.get("count_results"):
+        errs.append("routing.json: escalation.count_results must name at least one result")
+    fable_efforts = esc.get("fable_efforts", [])
+    never = set(r.get("never_fable", []))
+    jobs = r.get("job_types", {})
+    if not jobs:
+        errs.append("routing.json: no job_types")
+    for j in never:
+        if j not in jobs:
+            errs.append(f"routing.json: never_fable names unknown job type {j}")
+    for j, spec in jobs.items():
+        if "model" in spec or "tier" in spec:
+            errs.append(f"routing.json: {j}: do not pin a tier; every job starts on opus")
+        if spec.get("opus_effort") not in efforts:
+            errs.append(f"routing.json: {j}: opus_effort must be one of {efforts}")
+        if not isinstance(spec.get("fable_eligible"), bool):
+            errs.append(f"routing.json: {j}: fable_eligible must be true or false")
+        if spec.get("fable_eligible"):
+            if j in never:
+                errs.append(f"routing.json: {j} is in never_fable but marked fable_eligible")
+            if spec.get("fable_effort") not in fable_efforts:
+                errs.append(f"routing.json: {j}: fable_effort must be one of {fable_efforts}")
+        elif "fable_effort" in spec:
+            errs.append(f"routing.json: {j}: fable_effort set on a job that is not fable_eligible")
+    return r, errs
+
+
+def failed_attempts(task, model):
+    """Failed outcome rows recorded for this task on this model (escalation evidence)."""
+    r, _ = _load_routing()
+    counted = set((r or {}).get("escalation", {}).get("count_results", ("fail", "reverted")))
+    return [row for row in load_jsonl("ledger/outcomes.jsonl")
+            if row.get("task") == task and row.get("model") == model and row.get("result") in counted]
+
+
+def route(job, task=None):
+    """The pinned model + effort for a job type, applying the Opus-first escalation rule."""
+    r, errs = _load_routing()
+    if r is None:
+        raise NexusError(f"{ROUTING} is missing")
+    if errs:
+        raise NexusError("routing.json is invalid: " + "; ".join(errs))
+    jobs = r["job_types"]
+    if job not in jobs:
+        raise NexusError(f"unknown job type {job} (one of: {', '.join(sorted(jobs))})")
+    spec, esc, tiers = jobs[job], r["escalation"], r["tiers"]
+    need = esc["after_failures"]
+    fails = len(failed_attempts(task, tiers["opus"]["model"])) if task else 0
+    out = {"job_type": job, "task": task, "opus_failures": fails, "needed_for_fable": need,
+           "fable_eligible": spec["fable_eligible"]}
+    if spec["fable_eligible"] and fails >= need:
+        out.update(tier="fable", model=tiers["fable"]["model"], effort=spec["fable_effort"],
+                   why=f"{fails} failed Opus attempts on {task} (rule: Fable after {need})")
+    else:
+        out.update(tier="opus", model=tiers["opus"]["model"], effort=spec["opus_effort"])
+        if not spec["fable_eligible"]:
+            out["why"] = f"{job} never escalates to Fable"
+        elif not task:
+            out["why"] = f"Opus first; pass --task to count failed attempts (Fable after {need})"
+        else:
+            out["why"] = f"Opus first: {fails} of {need} failed Opus attempts on {task}"
+    return out
 
 
 def agent_caps(agent):
@@ -837,13 +940,13 @@ def usage_report():
 
 
 def outcome_add(agent, task, result, ci_first_try=None, review_blockers=None, minutes=None,
-                pr=None, note=None):
+                pr=None, note=None, model=None):
     agent_caps(agent)
     if result not in OUTCOME_RESULTS:
         raise NexusError("result must be pass, fail, abandoned or reverted")
     row = {"ts": iso(now()), "agent": agent, "task": task, "result": result}
     for k, v in (("ci_first_try", ci_first_try), ("review_blockers", review_blockers),
-                 ("minutes", minutes), ("pr", pr), ("note", note)):
+                 ("minutes", minutes), ("pr", pr), ("note", note), ("model", model)):
         if v is not None:
             row[k] = v
     append_jsonl("ledger/outcomes.jsonl", row)
@@ -918,6 +1021,9 @@ def main(argv=None):
     o.add_argument("--result", required=True); o.add_argument("--ci-first-try", choices=["yes", "no"])
     o.add_argument("--review-blockers", type=int); o.add_argument("--minutes", type=int)
     o.add_argument("--pr"); o.add_argument("--note")
+    o.add_argument("--model", help="model that made this attempt (a tier model in studio/routing.json)")
+    p = sub.add_parser("route"); p.add_argument("job"); p.add_argument("--task")
+    p.add_argument("--json", action="store_true")
     sub.add_parser("bench")
     a = ap.parse_args(argv)
 
@@ -1048,7 +1154,15 @@ def main(argv=None):
         if a.cmd == "outcome":
             cft = None if a.ci_first_try is None else a.ci_first_try == "yes"
             print(json.dumps(outcome_add(a.agent, a.task, a.result, cft, a.review_blockers,
-                                         a.minutes, a.pr, a.note)))
+                                         a.minutes, a.pr, a.note, a.model)))
+            return 0
+        if a.cmd == "route":
+            r = route(a.job, a.task)
+            if a.json:
+                print(json.dumps(r, indent=2))
+            else:
+                print(f"ROUTE {r['job_type']}: {r['model']} effort={r['effort']} ({r['tier']})")
+                print(f"  {r['why']}")
             return 0
         if a.cmd == "bench":
             b = bench_rows()
