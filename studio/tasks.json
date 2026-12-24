@@ -460,6 +460,27 @@
       "note": "Scope approved by Duff 2026-11-30 (tap: 'Recoverable work'). Plan: docs/harness/REVIEW_2026-11-30.md section 5. PROTOCOL wording that makes these mandatory is a separate PR for Duff's OK."
     },
     {
+      "id": "T-026",
+      "title": "WRR #253 retest: Text/Contrast reset after ?station= reload (build 1455), unfinished-ticket slip proof, HC patty",
+      "repo": "duffquest",
+      "milestone": "WRR",
+      "priority": "P0",
+      "status": "review",
+      "owner": "claude",
+      "needs": [
+        "shell",
+        "godot-headless",
+        "git-push"
+      ],
+      "done_when": [
+        "Root cause shown on the exact 1455 artifact (b2b9ef0) and a regression test seen failing on it before the fix",
+        "Exact-head CI green with web + .retest253 test APK artifacts; settings survive instant and throttled ?station= reloads on the packaged web build",
+        "Packaged-web fresh full day: grade card, fixed $72, Replay, settings after reload; Blitzo's targeted retest; fresh-eyes PASS on the head"
+      ],
+      "approval": "No merge or release without Duff. HC patty needs his call on the grill byte gate (grill_station.gd pinned to dfcc670).",
+      "note": "PR duffquest#254 (draft, base integration/wrr-consolidation = #253 b2b9ef0). Retest build 7f80869b8e83ab60aaa579145c189f7efb4a5af2: CI push run 1459 green (byte gate held), web artifact 15791285184, test APK 15790418080 (.retest253). Head 2c8c555 adds docs only. Cause: settings written only to user://, async IndexedDB flush lost on a fast ?station= reload (1455: 4/4 instant + 1/1 6x-throttle resets; fix: 4/4 + 1/1 kept). Fix c98514c: localStorage mirror, newer wins; test_day_scene 4 new checks seen failing on b2b9ef0. 7f80869 web full day: Grade S, +$72 fixed, Replay fresh 7 AM, settings kept through reload; pass reload no slip. Evidence duffquest docs/renders/wrr_253_retest/. HC patty: patch + renders in docs/renders/wrr_hc_patty/, not applied (grill byte gate; Duff's call). Android not device-tested. Builder evidence only; awaits Blitzo retest + fresh-eyes. Lease not taken: this session may push only its own branch, and nexus.py claim pushes lock/T-026. Dec 4: Torque independent QA PASS on head 2c8c555 (CI run 1462, web artifact 15797650593): full fresh day with normal inputs, Grade S, +$72 fixed, Replay fresh 7 AM, Text/Contrast kept through an immediate reload and through Replay. Minor follow-ups (not blocking, pre-existing): station titles and resume text clipped at 390px. fresh-eyes still pending; Blitzo retest not yet posted. Dec 5: Blitzo FRESH-EYES REVIEW: PASS 2c8c555 (fresh-eyes status success; combined status success). Play-based 8/10 on build 1462: settings persistence holds; below the 8.5 bar for issues outside this PR: HC grill patty (now handled on #251, a4309dc repoints its grill check to the approved patty commit 77af5f3), large-text walking hint overflowing onto the MOVE joystick, and Pass heading clipped. PR stays draft/do-not-merge; S26 phone check is Duff's."
+    },
+    {
       "id": "T-027",
       "title": "Rush #63: distinguish current station from pending walk",
       "repo": "Rush",
