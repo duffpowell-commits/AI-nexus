@@ -290,6 +290,95 @@ class Handoff(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class Routing(unittest.TestCase):
+    """studio/routing.json: pinned model + effort per job type, Opus first, Fable after 2 failures."""
+
+    def setUp(self):
+        self.sb = Sandbox()
+        self.rp = os.path.join(self.sb.root, "studio", "routing.json")
+        self.sb.tasks([task("T-001", job_type="audit")])
+
+    def tearDown(self):
+        self.sb.close()
+
+    def edit(self, fn):
+        with open(self.rp) as f:
+            r = json.load(f)
+        fn(r)
+        with open(self.rp, "w") as f:
+            json.dump(r, f)
+
+    def fail(self, model, result="fail", task_id="T-001"):
+        nexus.outcome_add("claude", task_id, result, model=model)
+
+    def test_every_job_type_starts_on_opus(self):
+        for job in nexus.load_json("studio/routing.json")["job_types"]:
+            r = nexus.route(job, "T-001")
+            self.assertEqual((r["tier"], r["model"]), ("opus", "claude-opus-5-5"), job)
+
+    def test_fable_only_after_two_failed_opus_attempts(self):
+        self.fail("claude-opus-5-5")
+        self.assertEqual(nexus.route("audit", "T-001")["tier"], "opus")
+        self.fail("claude-opus-5-5", result="pass")          # a pass is not a failure
+        self.fail("claude-opus-5-5", task_id="T-002")        # another task does not count
+        self.fail("claude-fable-5-2")                        # only Opus attempts count
+        self.assertEqual(nexus.route("audit", "T-001")["tier"], "opus")
+        self.fail("claude-opus-5-5", result="reverted")
+        r = nexus.route("audit", "T-001")
+        self.assertEqual((r["tier"], r["model"], r["effort"]), ("fable", "claude-fable-5-2", "xhigh"))
+        self.assertEqual(nexus.validate(), [])
+
+    def test_never_fable_jobs_stay_on_opus_after_failures(self):
+        self.fail("claude-opus-5-5")
+        self.fail("claude-opus-5-5")
+        for job in ("first-pass-verdict", "deterministic-run", "receipt", "handoff", "triage",
+                    "screenshot-pass", "build"):
+            self.assertEqual(nexus.route(job, "T-001")["tier"], "opus", job)
+
+    def test_fable_jobs_and_efforts_match_the_plan(self):
+        jobs = nexus.load_json("studio/routing.json")["job_types"]
+        self.assertEqual({j for j, s in jobs.items() if s["fable_eligible"]},
+                         {"audit", "appeal", "root-cause", "scope-draft"})
+        for j, s in jobs.items():
+            if s["fable_eligible"]:
+                self.assertIn(s["fable_effort"], ("high", "xhigh"), j)
+
+    def test_no_task_means_opus(self):
+        self.assertEqual(nexus.route("root-cause")["tier"], "opus")
+
+    def test_validate_rejects_weakened_rules(self):
+        def bad(r):
+            r["escalation"]["after_failures"] = 1
+            r["job_types"]["triage"]["fable_eligible"] = True
+            r["job_types"]["triage"]["fable_effort"] = "high"
+            r["job_types"]["audit"]["fable_effort"] = "max"
+            r["job_types"]["build"]["opus_effort"] = "turbo"
+            r["job_types"]["writing"]["model"] = "claude-fable-5-2"
+        self.edit(bad)
+        errs = "\n".join(nexus.validate())
+        for needle in ("after_failures must be a whole number >= 2", "triage is in never_fable",
+                       "audit: fable_effort must be one of", "build: opus_effort must be one of",
+                       "writing: do not pin a tier"):
+            self.assertIn(needle, errs)
+        with self.assertRaises(nexus.NexusError):
+            nexus.route("audit", "T-001")
+
+    def test_validate_rejects_unknown_job_type_and_model(self):
+        self.sb.tasks([task("T-001", job_type="vibes")])
+        self.fail("gpt-9")
+        errs = "\n".join(nexus.validate())
+        self.assertIn("unknown job_type vibes", errs)
+        self.assertIn("model gpt-9 is not a tier", errs)
+
+    def test_cli(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(nexus.main(["route", "scope-draft", "--task", "T-001", "--json"]), 0)
+        self.assertEqual(json.loads(out.getvalue())["effort"], "high")
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(nexus.main(["route", "nope"]), 2)
+
+
 class Audit(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()

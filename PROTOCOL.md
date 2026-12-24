@@ -13,6 +13,7 @@ where memory, cost and outcomes are recorded. It does not replace any repo's rul
 |---|---|---|
 | Studio task queue | `AI-nexus/studio/tasks.json` | Studio-level and cross-repo tasks. In-game work stays in each repo's `QUEUE.md` (NOW only). |
 | Who can do what | `AI-nexus/studio/agents.json` | Capabilities per AI. A task's `needs` must be a subset. |
+| Claude model + effort per job type | `AI-nexus/studio/routing.json` | Opus first; Fable only after 2 failed Opus attempts. `nexus.py route`. |
 | Repos + dependencies + finish order | `AI-nexus/studio/repos.json` | `rank` 1 = finish first. Duff owns the order. |
 | Task leases (locks) | Git refs `lock/T-xxx` on the AI-nexus remote | Shows up as a branch in the GitHub app. |
 | Cost + usage | `AI-nexus/ledger/usage.jsonl` | Append-only. |
@@ -51,7 +52,7 @@ where memory, cost and outcomes are recorded. It does not replace any repo's rul
    `python3 tools/nexus.py handoff --repo <path> --task T-xxx --agent <you> --next "<one next action>"`
    and paste it into the handoff log (newest first) or the PR body. Fill in the next step yourself.
 3. Record the outcome when a task ends:
-   `python3 tools/nexus.py outcome add --agent <you> --task T-xxx --result pass|fail|abandoned --ci-first-try yes|no --review-blockers N --pr <url>`.
+   `python3 tools/nexus.py outcome add --agent <you> --task T-xxx --result pass|fail|abandoned --ci-first-try yes|no --review-blockers N --pr <url> --model <model>`.
 4. Record usage you can see: `python3 tools/nexus.py usage add --agent <you> --source <invoice|api-response|app-meter|estimate> ...`.
    Only `invoice` rows are real money; reports count the rest as estimates. Never guess a number and label it real.
 5. `release` your lease if you're done, or leave a heartbeat note if someone should resume.
@@ -88,6 +89,20 @@ A lease is just a branch named `lock/T-xxx` in AI-nexus. Creating a branch that 
 | Research, long documents | Gemini or Claude | long context + web |
 | Approvals, playtests, merges where required | Duff | only Duff |
 
+### Claude model + effort routing (registry #12)
+
+Claude seats pin a model and effort per job type in `studio/routing.json`. Before starting a job, run
+`python3 tools/nexus.py route <job-type> --task T-xxx` and use exactly what it prints.
+
+- **Opus goes first on every job.** Fable (`claude-fable-5-2`) is the scarce top tier.
+- **Fable only takes a problem after two failed Opus attempts on it**: two `outcome add` rows for the same
+  task with `--result fail|reverted --model claude-opus-5-5`. Record the model on every outcome row, or the
+  attempt does not count.
+- Fable-eligible job types: `audit`, `appeal`, `root-cause`, `scope-draft`, at high or xhigh effort.
+- Never Fable: `first-pass-verdict`, `deterministic-run`, `receipt`, `handoff`, `triage`, `screenshot-pass`
+  (and `build`, `writing`: a stuck build escalates as a `root-cause` job).
+- `nexus.py validate` (CI) rejects a routing file that weakens these rules. Changing a pin needs Duff's OK.
+
 ## 8. Human approval checkpoints (Duff's taps)
 
 Agents ask once, with tappable choices, and only for:
@@ -122,7 +137,8 @@ python3 tools/nexus.py locks | stale | takeover T-001 --agent codex
 python3 tools/nexus.py status                        # completion per project + milestone
 python3 tools/nexus.py deps duffquest                # what it depends on / what depends on it
 python3 tools/nexus.py handoff --repo ../duffquest --task T-007 --agent claude --next "..."
-python3 tools/nexus.py usage add|report ; outcome add ; bench
+python3 tools/nexus.py route audit --task T-007          # pinned model + effort (Opus first, Fable after 2 fails)
+python3 tools/nexus.py usage add|report ; outcome add --model <model> ; bench
 python3 tools/studio_audit.py --root <dir with clones>   # drift + gates + security
 python3 -m unittest discover -s tests -v                  # harness tests (OK)
 ```
