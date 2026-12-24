@@ -92,10 +92,12 @@ A lease is just a branch named `lock/T-xxx` in AI-nexus. Creating a branch that 
 
 Agents ask once, with tappable choices, and only for:
 - anything that costs money, can't be undone, or where a wrong guess is expensive;
-- rule changes: the `duff-ok` label (rule-lock repos). **Agents never add that label or ask a tool to add it**;
 - art approvals (fox mascot, character likeness) on a card before building;
 - merges in repos that need Duff (AI-nexus: AGENTS.md rule 7; the market repo; anything with `approval` in tasks.json).
 Game repos keep their own rule: green CI + fresh-eyes PASS merges itself.
+Rule changes: the `duff-ok` label is being retired repo by repo (Duff, Dec 23, 2026). A repo whose own check still asks
+for it keeps that gate until its own PR takes it out, and agents never add the label or work around it there.
+Everywhere, an agent never approves its own work, and rule changes go in their own PR with a cross-review.
 
 ## 9. Done means
 
