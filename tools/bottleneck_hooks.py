@@ -263,8 +263,9 @@ def render(out):
 # ---------- collecting ----------
 
 def main_history(repo):
-    with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", "--branch", "main", "--filter=tree:0",
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        # No background tidy-up: it can still be writing while the folder is removed.
+        subprocess.run(["git", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "clone", "-q", "--bare", "--single-branch", "--branch", "main", "--filter=tree:0",
                         f"https://github.com/{OWNER}/{repo}", tmp], check=True, timeout=300, capture_output=True)
         log = subprocess.run(["git", "-C", tmp, "log", "--first-parent", "--format=%H%x09%cI%x09%s"], check=True,
                              capture_output=True, text=True).stdout
