@@ -145,7 +145,7 @@ def current_builds(snap, reg, now):
             elif int(n[1]) < known["build"]:
                 rows.append(dict(item=f"{g['name']} (Android)", owner="Torque", since=page["web_at"], url=url,
                                  what=f"The download is {apk}; the browser build is {known['build']}",
-                                 next="Swap the Android file too, or say why it stays"))
+                                 next=g.get("apk_note") or "Swap the Android file too, or say why it stays"))
     return rows, unread
 
 
