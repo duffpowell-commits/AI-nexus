@@ -195,6 +195,7 @@ def owed_fixes(snap, reg, now):
             row = dict(owner=builder(pr), since=v["at"], what=f"{v['result']} on {pr['head'][:8]} and no new head",
                        next="Post the CI receipt for this head" if v["result"] == "PASS-HOLD" else "Push the fix to this PR and post the new head")
         quiet = not chased or (now - ts(chased[-1])).total_seconds() / 60 >= reg["chase_cooldown_min"]
+        row["next"] += " (chase due)" if quiet else " (chased, waiting)"
         rows.append(dict(row, item=f"{g['name']} {key}", key=key, url=v["url"], chase=quiet))
     return rows, []
 

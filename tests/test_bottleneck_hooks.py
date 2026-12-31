@@ -109,6 +109,7 @@ class Hooks(unittest.TestCase):
         self.snap["pulls"] = [self.torch(ev(bh.MARK + "\nCodex: the fix for " + HEAD + " is still owed. Evidence", "2026-12-31T17:00:00Z"))]
         row = self.rows("owed-fixes")[0]
         self.assertEqual((row["owner"], row["chase"]), ("Codex", False))
+        self.assertIn("(chased, waiting)", row["next"])
         self.snap["now"] = "2026-12-31T21:00:00Z"
         self.assertTrue(self.rows("owed-fixes")[0]["chase"])
 
