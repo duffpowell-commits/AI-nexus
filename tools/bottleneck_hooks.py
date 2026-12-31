@@ -4,10 +4,14 @@
   python3 tools/bottleneck_hooks.py collect --out snap.json [--prs FILE] [--itch DIR]
   python3 tools/bottleneck_hooks.py check snap.json [--json]
 
-collect reads main's history with git, pull requests from the GitHub API (GH_TOKEN) or --prs, and the
+collect asks for nothing a switched-off hook would need: with every switch off it makes no request at all.
+Otherwise it reads main's history with git, pull requests from the GitHub API (GH_TOKEN) or --prs, and the
 public itch pages directly or from --itch DIR (<page>.html). A source that can't be read is listed under
 "Could not read" in the report; it is never treated as clean.
 check judges a snapshot and changes nothing. It prints who owes what and for how long.
+No row is permission to swap, publish, merge or play: a build is only called approved when studio/hooks.json
+records Duff's approval of that exact build, and a head only reaches Vig's queue with an independent, signed,
+formal PASS on it, green CI and a build to play. Anything short of that is listed as waiting, with the reason.
 
 Hooks, thresholds, kill switches, page builds and exclusions are in studio/hooks.json.
 """
@@ -26,6 +30,12 @@ OWNER = "duffpowell-commits"
 MARK = "<!-- bottleneck-hook:owed-fixes -->"
 VERDICT = re.compile(r"\b(PASS|FAIL|PARTIAL|HOLD)(?=\b|\d)")
 VIG = re.compile(r"^\W*(?:[^\n]{0,40}\|\s*)?vig\b(?!['’]|:)", re.I)
+AGENTS = ("claude", "codex", "chatgpt", "grok", "gemini")
+TRAILER = re.compile(r"^\W*AI-Agent:[ \t]*([A-Za-z]+)", re.I | re.M)
+FORMAL = re.compile(r"^\W*[\w -]{0,40}\breview\W{0,3}:\W{0,4}PASS\b", re.I)
+UNSETTLED = re.compile(r"\b(pending|running|in progress|not|conditional|provisional|scoped|stage-only|await\w*|wait\w*|until|unless|subject to)\b", re.I)
+PLAYABLE = re.compile(r"(^|-)(apk|web)(-release)?$", re.I)  # the artifact names the games' build.yml files use
+PR_HOOKS = ("vig-play-queue", "owed-fixes")
 REVIEW = re.compile(r"fresh-eyes|cross-review|re-review|delta re|codex[^\n]{0,20}review:|source\W+review", re.I)
 
 
@@ -36,6 +46,14 @@ def ts(s):
 def age(minutes):
     m = int(minutes)
     return f"{m // 1440}d {m % 1440 // 60}h" if m >= 1440 else f"{m // 60}h {m % 60:02d}m"
+
+
+def is_on(reg, name):
+    """The kill switch. A hook with no switch refuses to run, and anything but a plain true is off."""
+    cfg = reg["hooks"].get(name)
+    if cfg is None:
+        raise SystemExit(f"studio/hooks.json has no entry for {name}: every hook needs a kill switch")
+    return reg.get("all_enabled") is True and cfg.get("enabled") is True
 
 
 # ---------- reading a pull request ----------
@@ -81,23 +99,70 @@ def verdict(e):
     return None
 
 
+def signer(text):
+    """Which AI signed a review: its AI-Agent line, or its name in the headline. None if absent or in conflict."""
+    first = text.strip().split("\n")[0][:300]
+    names = {n.lower() for n in TRAILER.findall(text)}
+    names |= {n.lower() for n in re.findall(r"\(\s*(%s)\s*[;,)]" % "|".join(AGENTS), first, re.I)}
+    names |= {n.lower() for n in re.findall(r"^\W*(%s)\b[\w -]*review" % "|".join(AGENTS), first, re.I)}
+    return names.pop() if len(names) == 1 and names <= set(AGENTS) else None
+
+
+def author(commit):
+    """Who made one commit from the API: its AI-Agent line, else an AI's own author name, else None."""
+    names = {n.lower() for n in TRAILER.findall(commit["commit"]["message"])} or {commit["commit"]["author"]["name"].lower()}
+    return names.pop() if len(names) == 1 and names <= set(AGENTS) else None
+
+
 def builder(pr):
-    return "Codex" if pr["branch"].startswith("codex/") else "Claude"
+    """Who owes the next push: whoever signed the newest signed commit. A branch name proves nothing."""
+    return next((b.capitalize() for b in reversed(pr.get("builders") or []) if b), "Builder (commits unsigned)")
+
+
+def not_cleared(pr, e):
+    """Why this PASS doesn't clear the head for play, or None when it does."""
+    first = e["text"].strip().split("\n")[0][:300]
+    if not e["review"]:
+        return "the PASS is a comment, not a formal review of this commit"
+    if not FORMAL.match(first) or UNSETTLED.search(first):
+        return "the headline isn't a plain 'REVIEW: PASS'"
+    shas = re.findall(r"\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b", first)
+    if shas and not any(pr["head"].startswith(x) for x in shas):
+        return "the headline names another commit"
+    who, made = signer(e["text"]), pr.get("builders") or []
+    if not who:
+        return "the review doesn't say which AI wrote it"
+    if who in made:
+        return f"{who.capitalize()} reviewed its own commits"
+    if not made or None in made:
+        return "a commit isn't signed, so nobody can tell the reviewer is independent"
+    return None
+
+
+def not_playable(ci):
+    """Why this head has nothing ready to play, or None when CI is green and a build is there."""
+    if not ci:
+        return "its CI wasn't read"
+    if ci["state"] != "green":
+        return f"CI is {ci['state']}"
+    return None if ci["build"] else "CI kept no build to play"
 
 
 def state(pr):
     """Latest source and play verdicts on the current head, and anything posted after them."""
-    st = dict(source=None, vig=None, cleared=None, later=[])
+    st = dict(source=None, vig=None, cleared=None, unverified=None, later=[])
     for e in events(pr):
         v = verdict(e)
         if v and on_head(e, pr["head"]):
             who, res = v
-            # The builder's own PASS isn't a cross-review.
-            if who == "source" and res == "PASS" and f"AI-Agent: {builder(pr).lower()}" in e["text"]:
+            why = not_cleared(pr, e) if who == "source" and res == "PASS" else None
+            if why:  # Never clears a head, and never cancels a hold.
+                st["unverified"] = dict(at=e["at"], url=e["url"], why=why)
                 continue
             st[who] = dict(result=res, at=e["at"], url=e["url"])
             st["later"] = []
             if who == "source":
+                st["unverified"] = None
                 st["cleared"] = (st["cleared"] or e["at"]) if res == "PASS" else None
         elif not v and st["source"] and not e["review"] and MARK not in e["text"]:
             st["later"].append(e)
@@ -105,6 +170,21 @@ def state(pr):
 
 
 # ---------- the three hooks ----------
+
+def swap_step(g, channel, main, live):
+    """What to do about a page behind main. Newer main is never an approval by itself."""
+    ok, hold = g.get("approved_release"), g.get("release_hold")
+    if ok and ok["channel"] == channel:
+        if live and (live.startswith(ok["commit"]) or ok["commit"].startswith(live)):
+            return "The page already runs the build Duff approved. Newer main has no release OK"
+        if any(c[0].startswith(ok["commit"]) for c in main):
+            return (f"Approved: {channel} build {ok['build']} ({ok['commit']}) only, {ok['by']}, {ok['at']}. "
+                    "Before swapping, check that still stands and the file is that build")
+        return f"The approved commit {ok['commit']} isn't on main. Ask Duff before any swap"
+    if hold:
+        return f"Release hold: {hold}"
+    return f"Drift only, not a swap order. No approved {channel} build is recorded: Duff names the exact build first"
+
 
 def current_builds(snap, reg, now):
     rows, unread = [], []
@@ -134,7 +214,7 @@ def current_builds(snap, reg, now):
         if newer:
             rows.append(dict(item=g["name"], owner="Torque", since=newer[-1][1], url=url,
                              what=f"The page runs {known.get('commit') or known['source'].split(';')[0]}; main is {main[0][0][:8]}, {len(newer)} step(s) ahead",
-                             next=g.get("swap_note") or f"Swap in the build of {main[0][0][:8]}, check it starts on the page, then record it"))
+                             next=swap_step(g, "browser", main, known.get("commit"))))
         # itch doesn't show when a download was uploaded, so an APK is judged only by the number in its name.
         for apk in page["apks"]:
             if apk in g.get("ignore_files", []):
@@ -145,8 +225,8 @@ def current_builds(snap, reg, now):
             elif int(n[1]) < known["build"]:
                 rows.append(dict(item=f"{g['name']} (Android)", owner="Torque", since=page["web_at"], url=url,
                                  what=f"The download is {apk}; the browser build is {known['build']}",
-                                 next=g.get("apk_note") or "Swap the Android file too, or say why it stays"))
-    return rows, unread
+                                 next=swap_step(g, "Android", main, None)))
+    return rows, unread, []
 
 
 def watched(snap, reg):
@@ -161,15 +241,25 @@ def held(st):
 
 
 def vig_queue(snap, reg, now):
-    rows = []
+    rows, waiting = [], []
     for pr, g in watched(snap, reg):
-        st = state(pr)
-        if g.get("no_play") or f"{pr['repo']}#{pr['number']}" in reg["no_play"] or st["vig"] or not st["cleared"] or held(st):
+        st, key = state(pr), f"{pr['repo']}#{pr['number']}"
+        if g.get("no_play") or key in reg["no_play"] or st["vig"] or held(st):
             continue
-        rows.append(dict(item=f"{g['name']} {pr['repo']}#{pr['number']}", owner="Vig", since=st["cleared"], url=pr["url"],
-                         what=f"{pr['head'][:8]} has a source PASS and no play verdict",
-                         next="Play this exact head and post the verdict on the PR"))
-    return rows, []
+        why = not_playable(pr.get("ci")) if st["cleared"] else st["unverified"] and st["unverified"]["why"]
+        if why:
+            waiting.append(f"{g['name']} {key} at {pr['head'][:8]}: {why}")
+        elif st["cleared"]:
+            since = max(st["cleared"], pr["ci"]["at"], key=ts)
+            rows.append(dict(item=f"{g['name']} {key}", owner="Vig", since=since, url=pr["url"],
+                             what=f"{pr['head'][:8]} has an independent PASS, green CI and a build, and no play verdict",
+                             next="Play this exact head and post the verdict on the PR"))
+    return rows, [], waiting
+
+
+def signer_of(pr, v):
+    who = next((signer(e["text"]) for e in events(pr) if e["url"] == v["url"]), None)
+    return who and who.capitalize()
 
 
 def owed_fixes(snap, reg, now):
@@ -187,7 +277,7 @@ def owed_fixes(snap, reg, now):
         proof = [e for e in st["later"] if pr["head"][:7] in e["text"]
                  and re.search(r"evidence|receipt|is green|CI green", e["text"][:300], re.I)]
         chased = [e["at"] for e in events(pr) if MARK in e["text"]]
-        reviewer = "Claude" if builder(pr) == "Codex" else "Codex"
+        reviewer = signer_of(pr, v) or "The reviewer"
         if v is st["source"] and proof:
             row = dict(owner=reviewer, since=proof[0]["at"], what=f"Evidence is posted for {pr['head'][:8]} after its {v['result']}, with no new verdict",
                        next="Re-review this head and post the verdict on the PR")
@@ -197,7 +287,7 @@ def owed_fixes(snap, reg, now):
         quiet = not chased or (now - ts(chased[-1])).total_seconds() / 60 >= reg["chase_cooldown_min"]
         row["next"] += " (chase due)" if quiet else " (chased, waiting)"
         rows.append(dict(row, item=f"{g['name']} {key}", key=key, url=v["url"], chase=quiet))
-    return rows, []
+    return rows, [], []
 
 
 HOOKS = {"current-builds": current_builds, "vig-play-queue": vig_queue, "owed-fixes": owed_fixes}
@@ -206,15 +296,16 @@ HOOKS = {"current-builds": current_builds, "vig-play-queue": vig_queue, "owed-fi
 def check(snap, reg):
     now = ts(snap["now"])
     order = {g["name"]: n for n, g in enumerate(reg["games"])}
-    out = dict(now=snap["now"], hooks={}, unread=list(snap.get("unread", [])))
+    out = dict(now=snap["now"], hooks={}, unread=list(snap.get("unread", [])), awaiting=[], quiet=[], not_watched=[])
     for name, fn in HOOKS.items():
-        cfg = reg["hooks"].get(name)
-        if cfg is None:
-            raise SystemExit(f"studio/hooks.json has no entry for {name}: every hook needs a kill switch")
-        if not (reg["all_enabled"] and cfg["enabled"]):
+        if not is_on(reg, name):
             out["hooks"][name] = dict(on=False, rows=[])
             continue
-        rows, unread = fn(snap, reg, now)
+        cfg = reg["hooks"][name]
+        if name not in snap.get("collected", HOOKS):
+            out["unread"].append(f"{name}: it was off when this snapshot was collected")
+        rows, unread, waiting = fn(snap, reg, now)
+        out["awaiting"] += waiting
         for r in rows:
             r["age_min"] = int((now - ts(r["since"])).total_seconds() // 60)
             r["late"] = r["age_min"] >= cfg["flag_after_min"]
@@ -225,9 +316,10 @@ def check(snap, reg):
                                  rank(r) if name == "vig-play-queue" else 0, -r["age_min"]))
         out["hooks"][name] = dict(on=True, rows=rows)
         out["unread"] += unread
+    if not any(is_on(reg, n) for n in PR_HOOKS):
+        return out
     seen = {g["repo"] for g in reg["games"]}
     owed = {r["url"].split("#")[0] for h in out["hooks"].values() for r in h["rows"]}
-    out["quiet"] = []
     for p, _ in watched(snap, reg):
         if p["url"] not in owed:
             st = state(p)
@@ -251,6 +343,8 @@ def render(out):
         elif h["on"]:
             lines.append("Nothing owed in what was read.")
         lines.append("")
+    if out["awaiting"]:
+        lines += ["## Waiting on a gate (not in Vig's queue)", ""] + [f"- {u}" for u in out["awaiting"]] + [""]
     if out["unread"]:
         lines += ["## Could not read (unknown, not clean)", ""] + [f"- {u}" for u in out["unread"]] + [""]
     if out["quiet"]:
@@ -282,40 +376,80 @@ def parse_page(html):
     return dict(web=f"{m.group(1)}@{m.group(2)}", web_at=when, apks=apks)
 
 
+def get(path):
+    req = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{path}",
+                                 headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
 def api(path):
     out, page = [], 1
     while True:
-        req = urllib.request.Request(f"https://api.github.com/repos/{OWNER}/{path}{'&' if '?' in path else '?'}per_page=100&page={page}",
-                                     headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            got = json.load(r)
+        got = get(f"{path}{'&' if '?' in path else '?'}per_page=100&page={page}")
         out += got
         if len(got) < 100:
             return out
         page += 1
 
 
-def slim_pr(repo, p, comments, reviews):
+def judge_ci(checks, statuses):
+    """green only when every check and status on the head finished well, and there is at least one check."""
+    good = {c["name"] for c in checks if c["conclusion"] == "success"}
+    # A cancelled run counts as failed unless the same check also succeeded on this head.
+    bad = [c for c in checks if c["status"] == "completed" and c["conclusion"] not in ("success", "skipped", "neutral")
+           and not (c["conclusion"] == "cancelled" and c["name"] in good)]
+    if bad or any(s["state"] in ("failure", "error") for s in statuses):
+        return "red"
+    if any(c["status"] != "completed" for c in checks) or any(s["state"] != "success" for s in statuses):
+        return "not finished"
+    return "green" if good else "missing"
+
+
+def ci_state(repo, head):
+    """CI on this exact commit, and whether a successful run still holds a build."""
+    checks = get(f"{repo}/commits/{head}/check-runs?per_page=100")
+    status = get(f"{repo}/commits/{head}/status?per_page=100")
+    if checks["total_count"] > len(checks["check_runs"]) or status["total_count"] > len(status["statuses"]):
+        return dict(state="unknown, too many checks to read", build=False, at=None)
+    ci = dict(state=judge_ci(checks["check_runs"], status["statuses"]), build=False, at=None)
+    if ci["state"] == "green":
+        ci["at"] = max(c["completed_at"] for c in checks["check_runs"])
+        for run in get(f"{repo}/actions/runs?head_sha={head}&status=success&per_page=100")["workflow_runs"]:
+            files = get(f"{repo}/actions/runs/{run['id']}/artifacts?per_page=100")["artifacts"]
+            if any(not a["expired"] and PLAYABLE.search(a["name"]) for a in files):
+                ci["build"] = True
+                break
+    return ci
+
+
+def slim_pr(repo, p, comments, reviews, commits):
     return dict(repo=repo, number=p["number"], title=p["title"], url=p["html_url"], head=p["head"]["sha"], branch=p["head"]["ref"],
+                builders=[author(c) for c in commits if len(c["parents"]) < 2],
                 comments=[{k: c[k] for k in ("body", "html_url", "created_at")} for c in comments],
                 reviews=[{k: r[k] for k in ("body", "html_url", "commit_id", "submitted_at")} for r in reviews])
 
 
 def collect(reg, prs=None, itch=None):
-    snap = dict(now=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), pulls=[], itch={}, main={}, unread=[])
-    if prs:
+    snap = dict(now=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), pulls=[], itch={}, main={}, unread=[],
+                collected=[n for n in HOOKS if is_on(reg, n)])
+    want_prs, want_pages = any(n in snap["collected"] for n in PR_HOOKS), "current-builds" in snap["collected"]
+    if prs and want_prs:
         with open(prs, encoding="utf-8") as fh:
             snap["pulls"] = json.load(fh)
     for g in reg["games"]:
         repo = g["repo"]
-        if not prs:
+        if want_prs and not prs:
             try:
                 for p in api(f"{repo}/pulls?state=open"):
-                    snap["pulls"].append(slim_pr(repo, p, api(f"{repo}/issues/{p['number']}/comments"),
-                                                 api(f"{repo}/pulls/{p['number']}/reviews")))
+                    pr = slim_pr(repo, p, api(f"{repo}/issues/{p['number']}/comments"), api(f"{repo}/pulls/{p['number']}/reviews"),
+                                 api(f"{repo}/pulls/{p['number']}/commits"))
+                    if "vig-play-queue" in snap["collected"] and state(pr)["cleared"]:
+                        pr["ci"] = ci_state(repo, pr["head"])
+                    snap["pulls"].append(pr)
             except (OSError, KeyError) as e:
                 snap["unread"].append(f"{g['name']}: pull requests ({e})")
-        if not g.get("page"):
+        if not want_pages or not g.get("page"):
             continue
         try:
             snap["main"][repo] = main_history(repo)
@@ -352,6 +486,9 @@ def main(argv=None):
         snap = collect(reg, a.prs, a.itch)
         with open(a.out, "w", encoding="utf-8") as fh:
             json.dump(snap, fh, indent=1)
+        if not snap["collected"]:
+            print("Every hook is OFF in studio/hooks.json: nothing was fetched")
+            return 0
         print(f"{len(snap['pulls'])} pull requests, {len(snap['itch'])} itch pages, {len(snap['main'])} main histories")
         return 0
     with open(a.snapshot, encoding="utf-8") as fh:

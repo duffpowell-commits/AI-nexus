@@ -1,9 +1,9 @@
 {
-  "_doc": "Kill-switch registry for tools/bottleneck_hooks.py. To stop one hook set its \"enabled\" to false; to stop them all set \"all_enabled\" to false. Every run prints what is OFF, so a stopped hook never looks like a clean one. Duff can edit this file from his phone.",
+  "_doc": "Kill-switch registry for tools/bottleneck_hooks.py. To stop one hook set its \"enabled\" to false; to stop them all set \"all_enabled\" to false. A hook that is off fetches nothing. Every run prints what is OFF, so a stopped hook never looks like a clean one. Duff can edit this file from his phone.",
   "all_enabled": true,
   "hooks": {
-    "current-builds": {"enabled": true, "flag_after_min": 60, "owner": "Torque", "what": "A public itch page runs an older build than main: name the swap, then a headline for Duff. No board ACK to wait for."},
-    "vig-play-queue": {"enabled": true, "flag_after_min": 120, "owner": "Vig", "what": "A reviewed head is waiting for Vig's play verdict. Total Foxup sorts first."},
+    "current-builds": {"enabled": true, "flag_after_min": 60, "owner": "Torque", "what": "A public itch page runs an older build than main. Drift is not an approval: only approved_release (exact build, commit and channel, in Duff's words) names a swap, and it is rechecked with him before use. release_hold says why a page waits."},
+    "vig-play-queue": {"enabled": true, "flag_after_min": 120, "owner": "Vig", "what": "A head with an independent signed PASS, green CI and a build is waiting for Vig's play verdict. Total Foxup sorts first. Anything short of that is listed as waiting on a gate."},
     "owed-fixes": {"enabled": true, "flag_after_min": 120, "owner": "the PR's builder", "what": "A FAIL, PARTIAL or HOLD on the current head with no new head after it. Chased on the PR itself."}
   },
   "chase_cooldown_min": 240,
@@ -13,8 +13,8 @@
     {"name": "Total Foxup", "repo": "Honesty", "page": "total-foxup",
      "live_builds": {"22257205@1798662320": {"commit": "28c84c6a", "source": "Dec 31 page audit; da383a5c is the same file tree"}}},
     {"name": "The Devil You Owe", "repo": "hunter", "page": "the-devil-you-owe",
-     "swap_note": "Swap in browser build 215 (main 1bf7cb06): Duff picked it on Dec 31, 12:20 PM CT. The endings build after it needs his word",
-     "apk_note": "Held for Duff: build 215's app has the dev menu, and hunter#64 makes one without it",
+     "approved_release": {"build": 215, "commit": "1bf7cb06", "channel": "browser", "by": "Duff", "at": "Dec 31, 12:20 PM CT"},
+     "release_hold": "build 215's app has the dev menu, and hunter#64 makes one without it. The endings build needs Duff's word",
      "live_builds": {"22312021@1798734359": {"commit": "53e1d63", "build": 212, "source": "build 212, Dec 31 page audit"}}},
     {"name": "Wash, Rinse, Regret", "repo": "wwr", "page": "duff-quest", "ignore_files": ["Fork-Around-and-Find-Out-Android.apk", "Fork-Around-Porch-3D-Android.apk"],
      "live_builds": {"22259262@1798664494": {"commit": "0c24f6e0", "source": "Dec 31 page audit"}}},
