@@ -1,0 +1,39 @@
+{
+  "_doc": "Kill-switch registry for tools/bottleneck_hooks.py. To stop one hook set its \"enabled\" to false; to stop them all set \"all_enabled\" to false. Every run prints what is OFF, so a stopped hook never looks like a clean one. Duff can edit this file from his phone.",
+  "all_enabled": true,
+  "hooks": {
+    "current-builds": {"enabled": true, "flag_after_min": 60, "owner": "Torque", "what": "A public itch page runs an older build than main: name the swap, then a headline for Duff. No board ACK to wait for."},
+    "vig-play-queue": {"enabled": true, "flag_after_min": 120, "owner": "Vig", "what": "A reviewed head is waiting for Vig's play verdict. Total Foxup sorts first."},
+    "owed-fixes": {"enabled": true, "flag_after_min": 120, "owner": "the PR's builder", "what": "A FAIL, PARTIAL or HOLD on the current head with no new head after it. Chased on the PR itself."}
+  },
+  "chase_cooldown_min": 240,
+  "owed_first": ["rnddnd#17"],
+  "no_play": ["hunter#54"],
+  "games": [
+    {"name": "Total Foxup", "repo": "Honesty", "page": "total-foxup",
+     "live_builds": {"22257205@1798662320": {"commit": "28c84c6a", "source": "Dec 31 page audit; da383a5c is the same file tree"}}},
+    {"name": "The Devil You Owe", "repo": "hunter", "page": "the-devil-you-owe",
+     "swap_note": "Swap in build 215 (main 1bf7cb06), web and Android: Duff picked it on Dec 31, 12:20 PM CT. The endings build after it needs his word",
+     "live_builds": {"22312021@1798734359": {"commit": "53e1d63", "build": 212, "source": "build 212, Dec 31 page audit"}}},
+    {"name": "Wash, Rinse, Regret", "repo": "wwr", "page": "duff-quest", "ignore_files": ["Fork-Around-and-Find-Out-Android.apk", "Fork-Around-Porch-3D-Android.apk"],
+     "live_builds": {"22259262@1798664494": {"commit": "0c24f6e0", "source": "Dec 31 page audit"}}},
+    {"name": "No One Owns Tomorrow", "repo": "chaosisthemotheroforder", "page": "no-one-owns-tomorrow",
+     "live_builds": {"22312153@1798734459": {"commit": "9e7ebf3", "build": 170, "source": "build 170, Dec 31 page audit"}}},
+    {"name": "Salt & Articles", "repo": "pirate-rpg", "page": "pirate-rpg",
+     "live_builds": {"21844405@1798087934": {"before": "2026-12-24T04:52:14Z", "build": 21, "source": "v0.1.21; exact commit not recorded, so its upload time is used"}}},
+    {"name": "Wildmade", "repo": "pocket-fight", "page": null},
+    {"name": "Lethemoor", "repo": "lethemoor", "page": "lethemoor",
+     "live_builds": {"20982129@1796095652": {"before": "2026-12-01T03:27:32Z", "source": "5fd09df, a branch commit; its upload time is used"}}},
+    {"name": "Rush", "repo": "Rush", "page": "rush",
+     "live_builds": {"20849705-2866854@1798255465": {"commit": "5ce1db81", "source": "Dec 31 page audit"}}},
+    {"name": "The Winter We Keep", "repo": "grandmas-house-rules", "page": "grandmas-house-rules",
+     "live_builds": {"21922089@1798218002": {"before": "2026-12-25T17:00:02Z", "source": "old Grandma's House Rules slice; exact commit not recorded, so its upload time is used"}}},
+    {"name": "Who Brought the Torch?", "repo": "rnddnd", "page": null},
+    {"name": "Studio site", "repo": "3-eyed-fox", "page": null, "no_play": true}
+  ],
+  "not_watched": {
+    "chaosisthemotheroforder#57": "jam entry, marked do not merge",
+    "wwr#63": "jam build, marked do not merge",
+    "wwr#64": "jam entry, never merges"
+  }
+}

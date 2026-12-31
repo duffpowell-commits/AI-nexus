@@ -2,6 +2,10 @@
 
 For any AI or person picking up the harness. Update this file in every PR here. Protocol: PROTOCOL.md.
 
+## Bottleneck hooks — 2026-12-31
+
+Duff asked for the studio's bottlenecks to be fixed with hooks attached (Dec 31, relayed by Torque). `tools/bottleneck_hooks.py` is read-only and has three: `current-builds` (itch page behind main), `vig-play-queue` (reviewed head with no play verdict, Total Foxup first) and `owed-fixes` (hold with no new head, Torch #17 first). `studio/hooks.json` holds the kill switches, thresholds and which commit each itch page runs. After every itch swap, add the page's new build id there, or the hook flags it as unrecorded. `.github/workflows/bottleneck_hooks.yml` runs it hourly once it's on main. It can't swap a build, reach a reviewer's own app, or read the private board.
+
 ## No One Owns Tomorrow Chapter 1 registration — 2026-12-12
 
 T-064 is registered against frozen #45, Build 79. On December 12 at 2:20 PM Central, Duff approved Medium effort for the existing NOOT Chapter 1 session only. Record the actual model and effort shown there, leaving any unverified variant unknown. The session must still verify private workspace and reviewer access, asset approvals and rights, and its own 4.8 editor and templates before taking a lease. Keep T-014 paused and T-023 separate.
