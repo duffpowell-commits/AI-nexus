@@ -1,0 +1,28 @@
+# Read-only look at what is stuck, run by hand (Actions > bottleneck-hooks > Run workflow) or when a PR changes it: old builds on itch, Vig's play queue, owed fixes.
+# Writes a report to the run's log and summary. It posts, merges, publishes and swaps nothing.
+# To stop it: studio/hooks.json (one hook or all), or Actions > bottleneck-hooks > Disable workflow.
+name: bottleneck-hooks
+on:
+  # No schedule: an hourly run needs Duff's own yes first (Codex and Vig on #64, Dec 31 2026).
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/bottleneck_hooks.py", "studio/hooks.json", ".github/workflows/bottleneck_hooks.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: bottleneck-hooks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/bottleneck_hooks.py collect --out snapshot.json
+      - name: Report
+        run: |
+          python3 tools/bottleneck_hooks.py check snapshot.json | tee report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
