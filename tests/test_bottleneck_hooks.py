@@ -150,6 +150,17 @@ class Hooks(unittest.TestCase):
                                                          ev("FRESH-EYES REVIEW: PASS\nAI-Agent: claude", "2026-12-31T13:00:00Z", HEAD)])]
         self.assertEqual([r["owner"] for r in self.rows("owed-fixes")], ["Claude"])
 
+    def test_builders_hold_after_an_unverified_pass_is_still_owed(self):
+        self.snap["pulls"] = [pull("hunter", 56, [ev("Holding this until #53 is in.", "2026-12-24T15:56:22Z")],
+                                   [ev("FRESH-EYES REVIEW: PASS", "2026-12-24T04:37:51Z", HEAD)])]
+        out = bh.check(self.snap, self.reg)
+        self.assertEqual([r["what"][:18] for r in out["hooks"]["owed-fixes"]["rows"]], ["Builder's own hold"])
+        self.assertEqual(out["awaiting"], [])
+
+    def test_quiet_list_says_when_a_pass_was_not_verified(self):
+        self.snap["pulls"] = [pull("Honesty", 2, reviews=[ev("FRESH-EYES REVIEW: PASS", "2026-12-24T04:37:51Z", HEAD)])]
+        self.assertIn("review PASS not verified", bh.check(self.snap, self.reg)["quiet"][0])
+
     def test_ci_judgement(self):
         def c(name, end="success", status="completed"):
             return dict(name=name, status=status, conclusion=end)

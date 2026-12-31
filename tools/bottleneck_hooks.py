@@ -164,7 +164,7 @@ def state(pr):
             if who == "source":
                 st["unverified"] = None
                 st["cleared"] = (st["cleared"] or e["at"]) if res == "PASS" else None
-        elif not v and st["source"] and not e["review"] and MARK not in e["text"]:
+        elif not v and (st["source"] or st["unverified"]) and not e["review"] and MARK not in e["text"]:
             st["later"].append(e)
     return st
 
@@ -323,7 +323,8 @@ def check(snap, reg):
     for p, _ in watched(snap, reg):
         if p["url"] not in owed:
             st = state(p)
-            say = [f"{n} {st[k]['result'] if st[k] else 'no verdict'}" for k, n in (("source", "review"), ("vig", "play"))]
+            none = dict(source="PASS not verified" if st["unverified"] else "no verdict", vig="no verdict")
+            say = [f"{n} {st[k]['result'] if st[k] else none[k]}" for k, n in (("source", "review"), ("vig", "play"))]
             out["quiet"].append(f"{p['repo']}#{p['number']} at {p['head'][:8]}: {', '.join(say)}")
     keys = [(p, f"{p['repo']}#{p['number']}") for p in snap["pulls"]]
     out["not_watched"] = [f"{k}: " + reg["not_watched"].get(k, "repo isn't in studio/hooks.json")
